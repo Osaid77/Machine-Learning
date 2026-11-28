@@ -278,7 +278,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - d1_spo2_min: lowest oxygen saturation measured in first 24 hours
 - h1_glucose_max: highest glucose measured in first hour
 - d1_potassium_min: lowest potassium measured in first 24 hours
-- Those features are more likely associated with mortality for original logr but NOT associated with mortality in balanced logr.
+- Those features are more likely associated with mortality for original logr but NOT associated with mortality in balanced logr. However, small sign changes close to zero may not be practically meaningful.
 
 
 ### Some of the most prominent negative features for logr and positive for logr_b are:
@@ -286,12 +286,13 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - hospital_admit_source_Emergency Department
 - apache_3j_bodysystem_Sepsis: diagnosed as sepsis case
 - Respiratory disorder, other.
-- Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr.
+- Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
 
 
 ### Gender difference is as follows:
 - Original logr: negative for both male and female, meaning neither genders is associated with increased mortality i.e. gender doesn't play a role in mortality prediction. However, male gender is more likely associated with mortality because it demonstrates less negative coefficient. 
-- Balanced logr: positive for both male and female, meaning both genders are associated with increased mortality i.e. gender plays a role in mortality prediction. However, male gender is more like associated with mortality because it demonstrates higher positive value.  
+- Balanced logr: positive for both male and female, meaning both genders are associated with increased mortality i.e. gender plays a role in mortality prediction. However, male gender is more like associated with mortality because it demonstrates higher positive value.
+- However, this is inconclusive and we still need to investigate permutation importance and tree importances. 
 
 
 ### Intracranial haemorrhage, respiratory arrest, cardiac arrest are the top 3 highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of mortality does.
