@@ -394,14 +394,18 @@ This means these features contribute a lot in purity of the decision trees and r
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
-| Acc | 0.84 |  |
-| Prc | 0.32 |  | 
-| Rec | 0.777 |  | 
-| F1 | 0.457 |  | 
-| Spc | 0.847 |  | 
-| Roc | 0.894 |  | 
-| AP | 0.56 |  | 
-| Brier | 0.054 |  |
+| Acc | 0.841 | 0.846 |
+| Prc | 0.324 | 0.334 | 
+| Rec | 0.778 | 0.788 | 
+| F1 | 0.458 | 0.469 | 
+| Spc | 0.847 | 0.852 | 
+| Roc | 0.894 | 0.904 | 
+| AP | 0.561 | 0.602 | 
+| Brier | 0.054 | 0.051 |
+| TP | 923 | 935 |
+| FP | 1923 | 1862 |
+| TN | 10647 | 10708 |
+| FN | 264 | 252 |
 
 
 ## ignore these 2 bullet lines:
