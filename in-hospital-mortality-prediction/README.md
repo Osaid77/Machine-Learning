@@ -431,6 +431,11 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 - Imbalanced dataset with the positive class representing only 8.63% of the entire dataset.
 - A historical dataset: WiDS Datathon 2020: ICU Mortality Prediction. 
 - Lack of external validation
+- Strong reliance on APACHE mortality probabilities
+- Some missingness in lab measurements
+- Some feature redundancy
+- Possible hospital-specific measurement practices
+- Limited threshold exploration
 
 
  # Future improvements
