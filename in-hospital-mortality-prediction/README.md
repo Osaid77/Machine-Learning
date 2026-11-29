@@ -222,7 +222,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - high_cardinality__apache_3j_diagnosis_1207.01: Coronary artery bypass graft (CABG) with valve repair or replacement
 - high_cardinality__apache_3j_diagnosis_209.01: Asthma
 
-### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr.
+### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr and the correlation score is 0.922 which is very strong correlation.
 
 ### logr top positive diagnoses in order are:
 
@@ -247,7 +247,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 #### logr_b top negative diagnoses are Asthma, Coronary artery bypass graft (CABG) with valve repair or replacement, CABG with single valve repair or replacement, Seizures without structural brain disease, Bleeding lower GI.
 
   
-## Both models share an extreme correlation in positive and negative features. However, they disagree on some features such as:
+## Although both models share an extreme correlation in positive and negative features. However, they disagree on some features such as:
 
 | Feature | logr_coeff | logr_b_coeff |
 | :--- | :---: | ---: |
