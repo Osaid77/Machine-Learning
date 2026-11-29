@@ -64,49 +64,6 @@ patients.loc[patients["apache_4a_icu_death_prob"] == -1, "apache_4a_icu_death_pr
 
 
 
-
-
-
-# Missing a lot but I added them due to their clinical relevance:
-# bilirubin_apache 63% missing, d1_bilirubin_max missing 58% but I put it
-# h1_glucose_max, h1_glucose_min: both missing 57% but still include them
-# h1_inr_max, h1_inr_min: both missing 63% but I still include them because maybe they're not indicated to investigate in 63% of patients 
-# d1_arterial_pco2_max, d1_arterial_pco2_min, d1_arterial_ph_max, d1_arterial_ph_min, d1_arterial_po2_max, d1_arterial_po2_min: each is missing 64% but they're relevant, I will put them
-# h1_arterial_pco2_max, h1_arterial_pco2_min, h1_arterial_ph_max, h1_arterial_ph_min, h1_arterial_po2_max, h1_arterial_po2_min: Each is missing 82, I'm confused whether to add them or not but I'm leaning way more towards not adding them due to missing a lot. NOT included
-# paco2_apache 77% missing, pao2_apache 77% missing, 
-# d1_inr_min both missing in 63% of records but I still put them because maybe they're not indicated to investigate in 63% of patients 
-# d1_lactate_max 74% missing
-
-
-# Missing a lot even though they're clinically relevant but I cannot put them due to missing a lot and having better substitutes included: 
-# d1_diasbp_invasive_max 74% missing, d1_diasbp_invasive_min 74% missing, 
-# h1_diasbp_invasive_max 81% missing, h1_diasbp_invasive_min 81% missing, 
-# ph_apache 77% missing,
-# d1_mbp_invasive_max 73% missing, d1_mbp_invasive_min 73% missing, 
-# h1_mbp_invasive_max 81% missing, h1_mbp_invasive_min 81% missing, 
-# d1_sysbp_invasive_max 74% missing, d1_sysbp_invasive_min 74% missing,
-# h1_sysbp_invasive_max 81% missing, h1_sysbp_invasive_min 81% missing,
-# h1_lactate_max missing 91%, 
-# h1_albumin_min missing 91%, 
-# h1_calcium_max 82% missing, h1_calcium_min 82% missing,
-# h1_bilirubin_max 92% missing, 
-# h1_bun_max 81%, 
-# h1_creatinine_max missing 81%, 
-# h1_hco3_max 82% missing, h1_hco3_min missing 82%, 
-# h1_hemaglobin_min missing 79%, h1_hematocrit_min missing 80%,
-# h1_platelets_min 82% missing, 
-# h1_wbc_min 82% is missing, 
-# h1_potassium_max, h1_potassium_min, 
-# h1_sodium_max, h1_sodium_min: each of these 4 is missing 78%
-
-
-
-# Missing a lot with no substitute:
-# fio2_apache 77% missing, 
-
-
-
-
 # 109 total features based on most important clinical relevance and as low missing values as possible
 categorical_features = ["gender", "hospital_admit_source", "icu_admit_source", "apache_3j_bodysystem", "apache_2_bodysystem"]
 
@@ -153,7 +110,7 @@ numerical_summary = pd.DataFrame({
     "skewness": X_train[numerical_features].skew(),
     "missing_%": X_train[numerical_features].isna().mean() * 100
 }).sort_values("skewness", ascending=False)
-# print(numerical_summary.round(3))         # I investigated correlation between features I suspect they overlap/correlate as seen below and removed some features that showed high correlation like >= 0.90
+print(numerical_summary.round(3))         # I investigated correlation between features I suspect they overlap/correlate as seen below and removed some features that showed high correlation like >= 0.90
 
 # print(X_train["d1_inr_max"].equals(X_train["h1_inr_max"]))        # True     So I removed h1 variants in both
 # print(X_train["d1_inr_min"].equals(X_train["h1_inr_min"]))        # True
@@ -402,10 +359,11 @@ joblib.dump(calibrated_pipes, "calibrated_pipes.joblib")
 
 results_df.to_csv("model_results.csv", index=False)
 
-pd.set_option("display.max_columns", None)
-pd.set_option("display.max_colwidth", None)
+pd.set_option("display.max_columns", None)        
+pd.set_option("display.max_colwidth", None)     # Prevents truncating cell contents
 pd.set_option("display.max_rows", None)
-
+pd.set_option("display.width", 1000)    # Sets the display width
+pd.set_option("display.expand_frame_repr", False) 
 
 print(results_df.round(3))
 
@@ -426,9 +384,15 @@ feature_coef = pd.DataFrame({
     "features": features,
     "logr_coeff": logr_coeff,
     "logr_b_coeff": logr_b_coeff
-}).sort_values("logr_coeff", ascending=False)
+})
 
-print(feature_coef.round(3))
+print(feature_coef.sort_values("logr_coeff", ascending=False).round(3))
+print(feature_coef.sort_values("logr_b_coeff", ascending=False).round(3))
+print("coorelation score between logr and log_b:", feature_coef["logr_coeff"].corr(feature_coef["logr_b_coeff"]))
+
+
+
+feature_coef.to_csv("logr_coeff.csv", index=False)
 
 
 ###########
@@ -455,10 +419,19 @@ tree_imp_df = pd.DataFrame({
     "dt_b_imp": dt_b_imp,
     "rf_imp": rf_imp,
     "rf_b_imp": rf_b_imp
+})
 
-}).sort_values("dt_imp", ascending=False)
+print(tree_imp_df.sort_values("dt_imp", ascending=False).round(3))
+print(tree_imp_df.sort_values("rf_imp", ascending=False).round(3))
 
-print(tree_imp_df.round(3))
+print("coorelation score between dt and dt_b:", tree_imp_df["dt_imp"].corr(tree_imp_df["dt_b_imp"]))
+print("coorelation score between rf and rf_b:", tree_imp_df["rf_imp"].corr(tree_imp_df["rf_b_imp"]))
+
+print("coorelation score between dt and rf:", tree_imp_df["dt_imp"].corr(tree_imp_df["rf_imp"]))
+print("coorelation score between dt_b and rf_b:", tree_imp_df["dt_b_imp"].corr(tree_imp_df["rf_b_imp"]))
+
+
+tree_imp_df.to_csv("tree_importances.csv", index=False)
 
 
 ###########
@@ -519,11 +492,77 @@ perm_imp_df = pd.DataFrame({
 
 print(perm_imp_df.round(3))
 
+print("coorelation score between logr and logr_b:", perm_imp_df["logr_imp_m"].corr(perm_imp_df["logr_b_imp_m"]))
+print("coorelation score between dt and dt_b:", perm_imp_df["dt_imp_m"].corr(perm_imp_df["dt_b_imp_m"]))
+print("coorelation score between rf and rf_b:", perm_imp_df["rf_imp_m"].corr(perm_imp_df["rf_b_imp_m"]))
+print("coorelation score between hgb and hgb_b:", perm_imp_df["hgb_imp_m"].corr(perm_imp_df["hgb_b_imp_m"]))
+
+print("coorelation score between logr and dt:", perm_imp_df["logr_imp_m"].corr(perm_imp_df["dt_imp_m"]))
+print("coorelation score between dt and rf:", perm_imp_df["dt_imp_m"].corr(perm_imp_df["rf_imp_m"]))
+print("coorelation score between rf and hgb:", perm_imp_df["rf_imp_m"].corr(perm_imp_df["hgb_imp_m"]))
+
+
+perm_imp_df.to_csv("permu_imp.csv", index=False)
 
 
 
 
+#####   Testing our selected model: hgb thre 0.1
 
+
+
+hgb_pipe = fitted_pipes["hgb"]
+
+
+test_proba = hgb_pipe.predict_proba(X_test)[:, 1]
+
+threshold = 0.10
+
+test_pred = np.where(test_proba >= threshold, 1, 0)
+
+cm = confusion_matrix(y_test, test_pred, labels=[0, 1])
+tn, fp, fn, tp = cm.ravel()
+
+accuracy = accuracy_score(y_test, test_pred)
+
+precision = precision_score(y_test, test_pred, zero_division=0)
+recall = recall_score(y_test, test_pred, zero_division=0)
+f1 = f1_score(y_test, test_pred, zero_division=0)
+
+specificity = tn / (tn + fp)
+
+roc_auc = roc_auc_score(y_test, test_proba)
+ap = average_precision_score(y_test, test_proba)
+y_true, y_pred = calibration_curve(y_test, test_proba, n_bins=5, strategy="quantile")
+brier = brier_score_loss(y_test, test_proba)
+
+results = []
+
+results.append({
+    "model": "hgb",
+    "thre": threshold,
+
+    "acc": accuracy,
+    "prc": precision,
+    "rec": recall,
+    "f1": f1,
+    "spc": specificity,
+    "roc": roc_auc,
+    "ap": ap,
+    "y_true": y_true.round(2),
+    "y_pred": y_pred.round(2),
+    "brier": brier,
+    "TP": tp,
+    "FP": fp,
+    "TN": tn,
+    "FN": fn,
+})
+
+results_df = pd.DataFrame(results)
+
+print(results_df.round(3))
+
+results_df.to_csv("test_results.csv", index=False)
 
 
 
