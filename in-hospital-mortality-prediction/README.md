@@ -331,7 +331,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # Decision trees and random forests feature importances
 
-#### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogenity. They both use these features the most:
+#### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They both use these same features set the most:
 - apache_4a_icu_death_prob: probabilistic prediction of in ICU mortality for the patient based on Apache 4a. Original decision tree gives it 0.445 feature importance for homogenity.
 - apache_4a_hospital_death_prob: probabilistic prediction of in-hospital mortality based on Apache 4a. Balanced decision tree gives it 0.793 feature importance for homogenity.
 - d1_lactate_max: Highest lactate concentration in first 24 hours.
@@ -341,11 +341,25 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - d1_sysbp_min: Lowest systolic bp recorded in first 24 hours.
 
 
-#### Original and balanced random forest models use the same features above for purity & homogenity and even other features including:
+#### Original and balanced random forest models use the same features above for purity & homogeneity and even other features including:
 - numerical__d1_sysbp_noninvasive_min: Lowest systolic blood pressure in first 24 hours, non-invasively measured
 - numerical__d1_sysbp_min: Lowest systolic blood pressure during in first 24 hours, either non-invasively or invasively measured
 - d1_arterial_ph_min: Lowest arterial pH in first 24 hours
 - gcs_motor_apache: motor component of the Glasgow Coma Scale
+
+
+| Model | Feature | Tree importance |
+| :--- | :---: | ---: |
+| dt | apache_4a_icu_death_prob | 0.445 |
+| dt_b | apache_4a_icu_death_prob | 0.058 |
+| rf | apache_4a_icu_death_prob | 0.083 |
+| rf_b | apache_4a_icu_death_prob | 0.091 |
+| dt | apache_4a_hospital_death_prob | 0.143 |
+| dt_b | apache_4a_hospital_death_prob | 0.793 |
+| rf | apache_4a_hospital_death_prob | 0.092 |
+| rf_b | apache_4a_hospital_death_prob | 0.093 |
+
+We can see how the balanced dt model relies on apache_4a_hospital_death_prob the most for purity, and original dt relies the most on apache_4a_icu_death_prob. Meanwhile, original and balanced rf rely on many features for purity and both of these features are relied on a little for their purity. 
 
 
 
