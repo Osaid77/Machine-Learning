@@ -161,9 +161,9 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 # Clinical deployment
 Choosing the best model depends on clinical engineering judgement and requirements like:
 - highest accepted Positive alerts number that combines TP and FP, we need to understand what makes an alert fatigue from excessive FP alerts.
-- Consequences of missing TP cases. So, we need to know total number of missed positive cases that can be accommodated especially in such a sensitive case like mortality.
+- Consequences of missing TP cases i.e. higher FN cases. So, we need to know total number of missed positive cases that can be accommodated especially in such a sensitive case like mortality.
 - External validation using patients from other hospitals.
-- Clinical deployment also relies on data quality and representativeness, security, hospital requirements and more validation procedures.
+- Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
 
 
 
@@ -370,15 +370,15 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 - dt + dt_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - d1_spo2_min - d1_lactate_max 
 - rf + rf_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache 
 - hgb + hgb_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache - d1_spo2_min
+- hgb is our model of choice and it uses apache_4a_hospital_death_prob the most for permutation importance. It's more important than any other individual feature. 
 
 
-
-However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
+#### However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
 
 | Model | Feature | Tree importance | Permutation importance |
 | :--- | :---: | :---: | ---: |
 | dt | apache_4a_hospital_death_prob | 0.143 | 0.11 |
-| dt | apache_4a_icu_death_prob | 0.445 | 0.38 |
+| dt | apache_4a_icu_death_prob | 0.445 | 0.038 |
 | dt | d1_spo2_min | 0.031 | 0.006 |
 | dt | d1_lactate_max | 0.066 | 0.006 |
 | dt | age | 0.005 | 0.000 |
@@ -389,7 +389,7 @@ However, there is an agreement between trees feature importance and permutation 
 | rf | ventilated_apache | 0.017 | 0.003 |
 
 
-This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
+#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
 
 
 
