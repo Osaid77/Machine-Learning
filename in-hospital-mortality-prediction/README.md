@@ -70,7 +70,7 @@ Lee, Meredith, et al. "WiDS (Women in Data Science) Datathon 2020: ICU Mortality
 | :--- | ---: |
 | 1 | Download the dataset | 
 | 2 | Place training_v2.csv inside the project folder | 
-| 3 | Install dependencies using pip install -r requirements.txt | 
+| 3 | Install dependencies using pip install numpy pandas scikit-learn joblib | 
 | 4 | Execute the script using Python mortality_model.py
 
 
@@ -433,3 +433,19 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
  - Additional clinical predictors
  - More thresholds to be selected like [0.07, 0.15, 0.25]
  - More feature engineering and external validation
+
+
+# Abbreviation guide
+| Abbreviation | Guide |
+| :--- | ---: |
+| logr | Logistic Regression | 
+| dt | Decision Tree | 
+| rf | Random Forest | 
+| hgb | Histogram Gradient Boosting |
+| _b | balanced |
+| _c | calibrated |
+| _b_c | balanced & calibrated |
+| imp | tree importances |
+| imp_m | mean permutation importance |
+| imp_std | standard deviation permutation importance |
+
