@@ -412,8 +412,8 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 | TN | 10647 | 10708 |
 | FN | 264 | 252 |
 
-- Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set confirming consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually average precision has increased in testing set and Brier decreased indicating better prediction quality.
-- External validation however is still required.   
+- Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
+- External validation however is still required before considering clinical deployment.
 
 
 
