@@ -393,18 +393,9 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 
 
 
-
-
-
-
-
-
-
-# I will write the test set evaluation section after you give me feedback on all what I wrote first. I plan to go with hgb thre 0.10 for testing set 
-
 # Test set evaluation
 
-### Out model of choice is: gradient boosting at threshold 0.10.
+### Our model of choice is: gradient boosting at threshold 0.10.
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
@@ -421,10 +412,10 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 | TN | 10647 | 10708 |
 | FN | 264 | 252 |
 
+- Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set confirming consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually average precision has increased in testing set and Brier decreased indicating better prediction quality.
+- External validation however is still required.   
 
-## ignore these 2 bullet lines:
-- Based on the results shown, we can see that testing and validation are pretty similar or the same confirming consistency of results and good generalization with unseen patients within the same dataset. Discrimination however remains weak despite good consistency.
-- External validation is required.   
+
 
 
 # Project limitations
