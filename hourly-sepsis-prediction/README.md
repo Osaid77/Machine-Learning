@@ -81,7 +81,11 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 # Machine Learning methodology
 
 - Preprocessing techniques including imputing and scaling
+- Patient-level stratification
+- StratifiedGroupKFold
+- Temporal leakage prevention
 - Models: DummyClassifier, Logistic regression, Decision tree, Random forest, and Gradient boosting
+- Hourly risk prediction
 - Pipelines and Columntransformers
 - Metrics including precision, recall, f1 score, ROC-AUC, and Average precision
 - Confusion Matrix
@@ -89,7 +93,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - Calibration
 - Cross validation
 - Hyperparamter tuning
-- Permutation importance
+- Dual-metric permutation importance
 - Logistic regression coefficients
 - Decision tree and Random forests feature importances
 
@@ -112,24 +116,21 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | rf | 0.01 | 0.03 | 0.90 | 0.06 | 0.49 | 0.81 | 0.10 | 0.01 |
 
 
-### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models that's why I focused on them the most.
+### Overall results are justified for our severe class imbalance of 1.79% of positive class prevalence and each row of the 1,552,210 representing an hour of patient stay which is the longitudinal nature of this ML project.
 
-| hgb_b | 0.20 | 0.02 | 0.96 | 0.04 | 0.28 | 0.82 | 0.10 | 0.15 |
+### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models that's why I focused on them the most in my chosen model list.
+
 
 ### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.96 recall, 0.02 precision, 0.04 F1, 0.28 specificity, 0.82 ROC-AUC, 0.10 Average precision, and 0.15 Brier score. 
-### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
 
-### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
-- hgb_b at thre 0.20 showing recall 0.93. Its calibrated version is so tempting to choose showing the highest precision in the list at 0.42
-- rf_b at thre 0.30 showing recall 0.89
-- logr_b at thre 0.30 showing recall 0.89
-- dt_b at thre 0.30 showing recall 0.86
-### Unfortunately, all of them show a weak precision at range of 0.18-0.20 which hgb outperforms. Also, hgb outperforms them in F1, specificity, ROC-AUC, Average precision, and Brier score. 
+### It displays the best balance of high recall, F1, ROC-AUC, Average prec, and specificity, and low Brier score among all competitor models shown. It's the model of choice as it balances all metrics the most.
 
-### Other competitor models but are outperformed by hgb in most metrics are: 
-- logr thre 0.10 
-- rf thre 0.10
-- hgb_b thre 0.50
+### Other competitor options we might consider if we care about positive alerts quality being TP and could tolerate low recall are: 
+| Model | Thresh | Prc | Rec | F1 | Spec | ROC-AUC | AvgPrc | Brier |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| hgb | 0.01 | 0.03 | 0.88 | 0.06 | 0.53 | 0.81 | 0.11 | 0.01 |
+
+
 
 ### All models however display good discrimination at ROC-AUC 0.88-0.89 for most models. 
 
