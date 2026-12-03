@@ -120,21 +120,23 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 ### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models that's why I focused on them the most in my chosen model list.
 
-
-### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.96 recall, 0.02 precision, 0.04 F1, 0.28 specificity, 0.82 ROC-AUC, 0.10 Average precision, and 0.15 Brier score. 
+### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.96 recall, 0.0246 precision, 0.04 F1, 0.28 specificity, 0.82 ROC-AUC, 0.10 Average precision, and 0.15 Brier score. 
 
 ### It displays the best balance of high recall, F1, ROC-AUC, Average prec, and specificity, and low Brier score among all competitor models shown. It's the model of choice as it balances all metrics the most.
 
-### Other competitor options we might consider if we care about positive alerts quality being TP and could tolerate low recall are: 
+### Other competitor options we might consider if we care about positive alerts quality being TP and could tolerate lower recall are: 
 | Model | Thresh | Prc | Rec | F1 | Spec | ROC-AUC | AvgPrc | Brier |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| hgb | 0.01 | 0.03 | 0.88 | 0.06 | 0.53 | 0.81 | 0.11 | 0.01 |
+| hgb | 0.05 | 0.11 | 0.39 | 0.17 | 0.94 | 0.81 | 0.11 | 0.01 |
+| hgb | 0.10 | 0.15 | 0.25 | 0.19 | 0.97 | 0.81 | 0.11 | 0.01 |
 
 
 
-### All models however display good discrimination at ROC-AUC 0.88-0.89 for most models. 
+### All models however display good discrimination at ROC-AUC 0.81-0.82 for most models. 
 
-### Dummy classifier was outperformed by all our models. Even though it displayed accuracy of 0.914 which is one of the highest accuracies among all models, it showed 0 recall and precision with 0.50 ROC-AUC which is also the lowest. That's why accuracy alone is misleading when interpreted alone. 
+### Dummy classifier was outperformed by all our models. Even though it displayed accuracy of 0.98 which is one of the highest accuracies among all models, it showed 0 recall and precision with 0.50 ROC-AUC which is also the lowest. That's why accuracy alone is misleading when interpreted alone. 
+
+
 
 
 ## Threshold Interpretation
