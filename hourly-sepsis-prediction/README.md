@@ -172,13 +172,14 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 # Hyperparamter Tuning
-- refit="ap" average precision is selected for refitting.  
-- The parameters of our top models that provided best scores are:
-- hgb threshold 0.10: 'model__max_leaf_nodes': 30, 'model__max_iter': 150, 'model__learning_rate': 0.05. indicating that the middle balance is the best balance in gradient boosting for our 10 iterations in RandomizedSearchCV.
-- All other hgb original & calibrated achieved best results at: 'model__max_leaf_nodes': 20, 'model__max_iter': 100, 'model__learning_rate': 0.1. indicating the best balance is also the middle balance.
-- rf models all achieved best results at: 'model__n_estimators': 200, 'model__min_samples_leaf': 10, 'model__max_depth': 15. All these represent the highest values except min_samples_leaf which is the lowest value tested. This indicates the increase of trees and the more depth in rf with low minimum samples per leaf, the more accurate results will be produced.
-- Most dt models all achieved best results at: 'model__max_depth': 5, 'model__min_samples_leaf': 20. This is the lowest depth and highest samples per leaf in all decision tree models for both metrics indicating that as we go with with high depth, overfitting could happen. Also, preferring mixing low depth with highest samples per leaf to learn more about the data.
-- All logr models  achieved best results at: 'model__C': 0.1. This is the smallest C value implemented and it indicates the highest regularization implemented showing that all logistic regression models produce best results when regularized more.
+### refit="ap" average precision is selected for refitting. The parameters of our top models that provided best scores are:
+- hgb models all performed best at: 'model__max_leaf_nodes': 10, 'model__max_iter': 100, 'model__learning_rate': 0.05. indicating that the lowest balance is the best balance in gradient boosting for our 8 iterations in RandomizedSearchCV.
+- rf models all achieved best results at: 'model__n_estimators': 150, 'model__min_samples_leaf': 20, 'model__max_depth': 10. All these represent the middle values. This indicates the slight increase of trees and the more depth in rf with a little higher minimum samples per leaf, the more accurate results will be produced.
+- Regarding Original dt: 'model__max_depth': 10, 'model__min_samples_leaf': 15. Original models performed best at the middle balance of dt hyperparameters 
+- Regarding Balanced dt: 'model__max_depth': 5, 'model__min_samples_leaf': 20. Balanced models performed best at the lowest balance of dt hyperparameters
+- This indicates that as we go with with high depth for dt, overfitting could happen. Also, preferring mixing low depth with higher samples per leaf to learn more about the data.
+- Original logr best C: 'model__C': 0.1. This is the smallest C value implemented and it indicates the highest regularization implemented showing that original logistic regression models produce best results when regularized more.
+- Balanced logr best C: 'model__C': 0.5. This indicates that balanced logistic regression models produce best results at middle regularization. 
 
 
 
