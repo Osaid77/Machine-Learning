@@ -11,4 +11,7 @@ A machine learning model to predict readmission within 30 days after discharge. 
 A machine learning model to Predict in-hospital mortality using clinical information collected within first 24 hours of hospitalization. I use multiple classifiers to predict our target including the dummy classifier. Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient because of unique patient_id Class imbalance is spotted as the positive class labels represents only 8.63% of the dataset. [View project](./in-hospital-mortality-prediction)
 
 
+### 3. Hourly Sepsis prediction
+A machine learning model to hourly predict in-hospital sepsis using clinical information collected every hourly stay in the hospital. I use multiple classifiers to predict our target including the dummy classifier. Data is split into 70% training, 15% validation, and 15% for testing. The project uses longitudinal data where each hour stayed in the hospital is represented in a row i.e. each row represents an hour. For example, patient who stayed 42 hours in the hospital will have 42 rows, each row is an hour and columns represent clinical information collected in that hour. patient_id is the key identifier and it is unique for each patient, no duplictes for it. Class imbalance is spotted as the positive class labels represent approx. 1.80% of the dataset. [View project](./hourly-sepsis-prediction)
+
 
