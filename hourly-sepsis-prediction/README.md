@@ -23,8 +23,8 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
-| Numerical | 38 | age, creatinine, lactate, haemoglobin, blood pressure, glucose, sodium, magnesium | 
-| Binary | 3 | Gender, Unit1, Unit2. Unit1 is binary identifier for MICU, & Unit2 is for SICU | 
+| Numerical | 38 | age, creatinine, lactate, haemoglobin, glucose, sodium, magnesium | 
+| Binary | 3 | gender, Unit1, Unit2. Unit1 is binary identifier for MICU & Unit2 is for SICU | 
 | Total | 41 |  | 
 
 - The complete list of selected features can be found in model.py.
