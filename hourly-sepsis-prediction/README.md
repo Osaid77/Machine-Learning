@@ -120,7 +120,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 ### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models that's why I focused on them the most in my chosen model list.
 
-### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.96 recall, 0.0246 precision, 0.04 F1, 0.28 specificity, 0.82 ROC-AUC, 0.10 Average precision, and 0.15 Brier score. 
+### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.96 recall, 0.0246 precision, 0.04 F1, 0.28 specificity, 0.82 ROC-AUC, 0.10 Average precision, and 0.15 Brier score. However, this 96% recall reflects positive hourly observations not necessarily 96% of patients who developed sepsis. 
 
 ### It displays the best balance of high recall, F1, ROC-AUC, Average prec, and specificity, and low Brier score among all competitor models shown. It's the model of choice as it balances all metrics the most.
 
