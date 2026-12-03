@@ -3,55 +3,52 @@
 A machine learning model to hourly predict in-hospital sepsis using clinical information collected every hourly stay in the hospital. I use multiple classifiers to predict our target including the dummy classifier.
 Data is split into 70% training, 15% validation, and 15% for testing. The project uses longitudinal data where each hour stayed in the hospital is represented in a row i.e. each row represents an hour. For example, patient who stayed 42 hours in the hospital will have 42 rows, each row is an hour and columns represent clinical information collected in that hour. 
 Patient_ID is the key identifier and it is unique for each patient, no duplictes for it. 
-Class imbalance is spotted as the positive class labels represent approx. 1.80% of the dataset.
+Class imbalance is spotted as the positive class labels represent approx. 1.79% of the dataset.
 
 
 # Clinical problem & objective
 
-In-hospital mortality is widely common after being hospitalized for certain amount of time. I built a model to predict whether a patient will experience in-hospital mortality using a variety of features including categorical, numerical, binary, ordinal, and high-cardinality features.
+Sepsis is a major issue that could happen after being hospitalized for certain amount of time. I built a model to predict whether a patient will experience in-hospital sepsis using a variety of features including numerical and categorical features.
 
 
 
 # Dataset description
 
-- Dataset: WiDS Datathon 2020: ICU Mortality Prediction. 
-- Instances: 91713
-- No duplicates exist
-- Total Features in the dataset: 186 including the target and the identifiers
-- Examined each of the 186 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions.
-- Features used in this project are 109 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, lab, vitals, probabilities, and diagnoses.
+- Dataset: Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019
+- Instances: 1,552,210
+- Each row represents an hour in hospital stay for 40,336 unique Patient_ID 
+- Total Features in the dataset: 44 including the target and the identifiers
+- Examined each of the 44 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions. 
+- Features used in this project are 41 in total including numerical and binary features. They span demographic, vitals, lab, and electrolyte values.
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
-| Categorical | 5 | gender, admission source, body system |
-| Numerical | 86 | age, creatinine, lactate, blood pressure, glucose, sodium | 
-| Binary | 14 | Ventilation, intubation, comorbidities | 
-| Ordinal | 3 | GCS eye, verbal and motor scores | 
-| High-cardinality | 1 | APACHE III diagnosis | 
-| Total | 109 |  | 
+| Numerical | 38 | age, creatinine, lactate, haemoglobin, blood pressure, glucose, sodium, magnesium | 
+| Binary | 3 | Gender, Unit1, Unit2. Unit1 is binary identifier for MICU, & Unit2 is for SICU | 
+| Total | 41 |  | 
 
-- The complete list of selected features can be found in mortality_model.py.
-- Limitation: There is a very minor redundancy within the selected features e.g. "h1_diasbp_noninvasive_max" & "h1_diasbp_max" but generally there's low correlation between them i.e. in the ranges of 0.30 - 0.60
-- Target: Mortality within hospitalization
-- Target percentage: 8.63%
-- Features like "apache_4a_icu_death_prob" and "apache_4a_hospital_death_prob" included -1 probability for approx. 2000 records for each. I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
+- The complete list of selected features can be found in model.py.
+- Limitation: There is a very minor redundancy within the selected features e.g. "Hour" & "ICULOS" but generally there's low correlation between them i.e. in the ranges of 0.30 - 0.60
+- Target: Sepsis within hospitalization
+- Target percentage: 1.79%
+- The features "FiO2" included invalid value ranges for approx. 10000 records. I replaced these abnormal values with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median value for NaN as there was some skewness spotted and mean was inappropriate to be used
 - Citation:
-Lee, Meredith, et al. "WiDS (Women in Data Science) Datathon 2020: ICU Mortality Prediction" (version 1.0.0). PhysioNet (2020). RRID:SCR_007345. https://doi.org/10.13026/vc0e-th79
+Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019" (version 1.0.0). PhysioNet (2019). RRID:SCR_007345. https://doi.org/10.13026/v64v-d857 
 
 # Data preparation & leakage prevention
 
-- No duplicates exist in the data 
-- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set. So, the positive class becomes 8.63% among all sets.
+#### As mentioned earlier, this is a longitudinal dataset and ML project where each record represents an hour in the hospital length of stay of the patient. It involves slightly different processes in its implementation from regular static tabular ML and multimodal ML.
+
+- Longitudinal ML process: First step was identifying the features as discussed earlier. Then, I implemented chronological preparation by "Patient_ID" and "Hour" features ascending so now each patient records are arranged in order of first hour stayed to last hour stayed in the hospital per patient. After that, I implemented ffill() that does forward filling of empty hours with the measured value of the feature.
+- No duplicates of "Patient_ID" and "Hour" exist in the data 
+- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set. So, the positive class becomes 1.79% among all sets.
 - fitting transformation on training data only
-- Separated the preprocessing of each of the feature categories: numerical, categorical, binary, high-cardinality, and ordinal features. Each in its own preprocessing pipeline as shown:
+- Separated the preprocessing of each of the feature categories: numerical and binary features. Each in its own preprocessing pipeline as shown:
 
 | Feature group | Preprocessing |
 | :--- | ---: |
-| Categorical | One-hot encoding |
 | Numerical | Median imputation, missing indicators & scaling | 
 | Binary | Most-frequent imputation & missing indicators | 
-| Ordinal | Most-frequent imputation & missing indicators with original ordering preserved | 
-| High-cardinality | One-hot encoding with rare-category grouping | 
 
 
 
@@ -70,9 +67,9 @@ Lee, Meredith, et al. "WiDS (Women in Data Science) Datathon 2020: ICU Mortality
 | Step | Instruction |
 | :--- | ---: |
 | 1 | Download the dataset | 
-| 2 | Place training_v2.csv inside the project folder | 
+| 2 | Place Dataset.csv inside the project folder | 
 | 3 | Install dependencies using pip install numpy pandas scikit-learn joblib | 
-| 4 | Execute the script using Python mortality_model.py
+| 4 | Execute the script using Python model.py
 
 
 
