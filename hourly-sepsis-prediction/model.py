@@ -1,3 +1,5 @@
+# Hourly sepsis prediction using longitudinal clinical data
+
 import numpy as np
 import pandas as pd
 
@@ -27,30 +29,20 @@ from sklearn.inspection import permutation_importance
 import joblib
 
 
-# longitudinal clinical machine learning.
-# groupby() -> sort_values() -> ffill()
-
-# patients = patients.sort_values(["Patient_ID", "Hour"], ascending=True).reset_index(drop=True)
-
-# numerical_features = ["Lactate", "BUN", "Calcium", "Creatinine"]    # gather all numerical features not just these but maybe +30 numerical features. 
-
-# patients[numerical_features] = patients.groupby("Patient_ID")[numerical_features].ffill()       # forward fill all of them!
-
-
-
-
-
+# longitudinal clinical ML.
 
 
 patients = pd.read_csv("Scikit-Learn/Dataset.csv")
+
+# Examining the data
 
 print(patients)
 print(patients.shape)
 print(patients.columns)
 patients.info()
 print(patients.describe())
+print(patients.dtypes)
 print(patients.size)
-print(patients["Patient_ID"].size)     # rows/records per patient      
 
 print(patients["SepsisLabel"].value_counts())
 print(patients["SepsisLabel"].value_counts(normalize=True) * 100)     # What percentage of +ve label? normalize=True makes it % and then * 100
@@ -63,114 +55,20 @@ print(patients[patients["Patient_ID"] == 1])   # Has 53 hrs/records.     Notice 
 
 print()
 
-print(patients.nunique())
-print(patients["Hour"].nunique())     # 336
-print(patients["Patient_ID"].nunique())
-
-
-print()
-
-print(patients.loc[patients["SepsisLabel"] == 1, "SepsisLabel"])
-
-
-print(patients.loc[patients["SepsisLabel"] == 1, "Patient_ID"])
-# This code tells us how many patients really had sepsis 
-
-print()
-
 
 print((patients.isna().mean() * 100).sort_values(ascending=False))        # Hourly missingness 
 
-print()
-
-print(patients["Hour"].value_counts())        # This tells you how many records exist for each observation hour.
-print(patients["Hour"].value_counts(normalize=True) * 100)     # What percentage of hourly observations are positive?
-print(patients["Patient_ID"].value_counts())        # How many observations does each patient have?
-
-
-print()
-
-
-print(patients.groupby("Patient_ID")["HR"].mean())
-print(patients.groupby("Patient_ID")[["HR", "Temp", "O2Sat"]].mean())
-
-print(patients.groupby("Patient_ID"))      # Conceptually, Pandas separates your 1.55 million observations into 40,336 patient groups. Each patient in his own hrs records
-
-print(patients.groupby("Patient_ID").size())     # counts all rows per patient         Counts missing & repeated values 
-
-print(patients.groupby("Patient_ID").size().describe())
-# This gives you the mean, standard deviation, minimum, maximum, median and quartiles of the number of observations per patient.
-# Based on your dataset dimensions, the average patient has approximately 38.48 hourly observations.
-
-
-print(patients.groupby("Patient_ID")["Lactate"].count())      # counts non-missing measurements per each pt         Doesn't count missing just repeated
-
-
-print(patients.groupby("Patient_ID")["Lactate"].nunique())    # counts distinct non-missing values per each patient    Doesn't count missing, Doesn't count repeated
-
-
-
-
-print(patients.groupby("Patient_ID")["SepsisLabel"].count())      # Every row has received a sepsis label whether 0 or 1, that's why we use max instead as we did above. Right way:
-
-print(patients.groupby("Patient_ID")["SepsisLabel"].max().value_counts())       # 37404, 2932     so only 2932 pts had sepsis
-
-
-print(patients.groupby("Patient_ID")["Lactate"].count())     # how many patients actually received a lactate investigation at least once.
-
-lactate_counts = patients.groupby("Patient_ID")["Lactate"].count()
-
-print((lactate_counts == 0).mean() * 100)    # The percentage of patients who never had a recorded lactate measurement.
-print((lactate_counts == 1).mean() * 100)
-
-
-features = ["Lactate", "BUN", "Calcium", "Creatinine"]
-
-features_count = patients.groupby("Patient_ID")[features].count()
-
-patient_missingness = ((features_count == 0).mean() * 100) 
-
-print(patient_missingness)
-
-
-######
-
-print(patients.sort_values(["Patient_ID", "Hour"]))
-
-print(patients.sort_values(["Patient_ID", "Hour"], ascending=True).reset_index(drop=True))         # grouping columns become regular columns w reset_index()
-
-patients = patients.sort_values(["Patient_ID", "Hour"], ascending=True).reset_index(drop=True)
-
-
-print(patients.duplicated(subset=["Patient_ID", "Hour"]).sum())      # 0 = No duplicates       
-
-# print(patients[patients.duplicated(subset=["Patient_ID", "Hour"])])     # see the duplicates if they exist
-
-# patients = patients.drop_duplicates(subset=["Patient_ID", "Hour"], keep="first")         # if they exist remove them with this 
-
-
-patients["Lactate"] = patients.groupby("Patient_ID")["Lactate"].ffill()      # groupby so each pt has its own Lactate, so it doesn't go to the next pt, ffill(limit=2) so only next 2 rows/hrs filled
-
-# The groupby("Patient_ID") ensures that we never carry a measurement from one patient to another.
-
-
-
-
-
-
-print()
-print()
-print("___________________________________")
 
 
 ##################
 
 # Examining the data & checking all its details
 
-print(patients.shape)
-print(patients["Patient_ID"].is_unique)       # False of course cuz each Patient_ID has multiple rows 
+print(patients.nunique())
+print(patients["Patient_ID"].nunique())
+print(patients["Patient_ID"].is_unique)         # False of course cuz each Patient_ID has multiple rows 
 
-print(patients["Patient_ID"].size)        # 1552210 records
+print(patients["Patient_ID"].size)        # 1552210 records            rows/records per patient 
 print(patients["Patient_ID"].count())     # 1552210
 print(patients["Patient_ID"].nunique())   # 40336 unique patient_ids 
 
@@ -178,7 +76,8 @@ print(patients.groupby("Patient_ID"))      # Not work
 
 print(patients.groupby("Patient_ID").size())      # records per patient
 
-print(patients.groupby("Patient_ID").size().describe())      # Number of observations per pt
+print(patients.groupby("Patient_ID").size().describe())      # Number of observations per pt. This gives the mean, std, min, max, median of the number of observations per patient.
+# Based on your dataset dimensions, the average patient has approximately 38.48 hourly observations.
 
 print(patients.groupby("Patient_ID").count())         # Goes row by row in each feature, how many rows exist for it?
 
@@ -198,7 +97,12 @@ print(patients["SepsisLabel"].value_counts(normalize=True) * 100)
 
 
 print(patients.isna().sum())
-print(patients.dtypes)
+
+
+print()
+print()
+print("___________________________________")
+
 
 # Gathering the data
 
@@ -206,8 +110,8 @@ numerical_features = ["Hour", "HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp"
                       "Calcium", "Chloride", "Creatinine", "Bilirubin_direct", "Glucose", "Lactate", "Magnesium", "Phosphate", "Potassium", "Bilirubin_total", 
                       "TroponinI", "Hct", "Hgb", "PTT", "WBC", "Fibrinogen", "Platelets", "Age", "HospAdmTime", "ICULOS"]
 
-categorical_features = []       # No features suitable here
 binary_features = ["Gender", "Unit1", "Unit2"]
+categorical_features = []       # No features suitable here
 high_cardinality_features = []     # No features suitable here
 ordinal_features = []    # No features suitable here
 
@@ -227,6 +131,7 @@ print(patients[numerical_features].isna().mean() * 100)      # missingness befor
 # Cleaning invalid values:
 
 patients.loc[(patients["FiO2"] < 0.21) | (patients["FiO2"] > 1.00), "FiO2"] = np.nan     # Cleaning invalid values, realized this below during numerical_summary
+
 
 # Filling empty rows/hours
 patients[numerical_features] = patients.groupby("Patient_ID")[numerical_features].ffill()    # make sure to check missingness before forward filling
