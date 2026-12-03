@@ -112,9 +112,11 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | rf | 0.01 | 0.03 | 0.90 | 0.06 | 0.49 | 0.81 | 0.10 | 0.01 |
 
 
-### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models. 
+### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models that's why I focused on them the most.
 
-### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
+| hgb_b | 0.20 | 0.02 | 0.96 | 0.04 | 0.28 | 0.82 | 0.10 | 0.15 |
+
+### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.96 recall, 0.02 precision, 0.04 F1, 0.28 specificity, 0.82 ROC-AUC, 0.10 Average precision, and 0.15 Brier score. 
 ### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
 
 ### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
