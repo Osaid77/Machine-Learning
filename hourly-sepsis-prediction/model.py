@@ -29,12 +29,11 @@ from sklearn.inspection import permutation_importance
 import joblib
 
 
-# longitudinal clinical ML.
-
-
 patients = pd.read_csv("Scikit-Learn/Dataset.csv")
 
-# Examining the data
+
+
+# Examining the data & checking all its details
 
 print(patients)
 print(patients.shape)
@@ -47,8 +46,7 @@ print(patients.size)
 print(patients["SepsisLabel"].value_counts())
 print(patients["SepsisLabel"].value_counts(normalize=True) * 100)     # What percentage of +ve label? normalize=True makes it % and then * 100
 
-print(patients[patients["Patient_ID"] == 1])   # Has 53 hrs/records.     Notice it shows u the number of row in the beginning
-
+print(patients[patients["Patient_ID"] == 1])   # Has 53 hrs/records.     it shows the number of row in the beginning
 # 27,916 hourly observations have positive sepsis labels
 # One pt can have many hrs wo sepsis label 1 and then label one came later, like 10 total rows and only 3 rows of label 1
 # + class label = 1.79% only and that's extremely imbalanced
@@ -62,7 +60,6 @@ print((patients.isna().mean() * 100).sort_values(ascending=False))        # Hour
 
 ##################
 
-# Examining the data & checking all its details
 
 print(patients.nunique())
 print(patients["Patient_ID"].nunique())
