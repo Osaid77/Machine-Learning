@@ -140,10 +140,10 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 ## Threshold Interpretation
-- Thresholds 0.10, and 0.30 show the best performance among all thresholds across all models especially our selected shortlisted models.
+- Best performance in general is distributed among all thresholds across all models especially our selected shortlisted models. There are no particular thresholds that outperformed others.
 - 0.10 threshold in particular shows the highest recall among other thresholds within same model e.g. hgb threshold 0.10 has higher recall than hgb thresholds 0.20, 0.30, and 0.50.
-- However, as the threshold increases, the precision increases, specificity increases, but recall decreases. This applies to all models. 
-- Generally, all balanced models achieved best results with thresholds 0.30 and 0.50. Meanwhile, original models achieved best results at thresholds 0.10 and 0.20. 
+- In general, as the threshold decreases, recall increases, precision decreases, and specificity decreases. This applies to most if not all models. 
+- Generally, balanced models achieved best results with middle thresholds of 0.20 and 0.30. Meanwhile, original models achieved best results at the low thresholds of 0.01, 0.05 and 0.10. 
 
 
 
