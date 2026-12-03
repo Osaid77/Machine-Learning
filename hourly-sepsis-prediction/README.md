@@ -37,7 +37,7 @@ Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The Physi
 
 # Data preparation & leakage prevention
 
-#### As mentioned earlier, this is a longitudinal dataset and ML project where each record represents an hour in the hospital length of stay of the patient. It involves slightly different processes in its implementation from regular static tabular ML and multimodal ML.
+#### As mentioned earlier, this is a longitudinal dataset ML project where each record represents an hour in the hospital length of stay of the patient. It involves slightly different processes in its implementation from regular static tabular ML and multimodal ML.
 
 - Longitudinal ML process: First step was identifying the features as discussed earlier. Then, I implemented chronological preparation by "Patient_ID" and "Hour" features ascending so now each patient records are arranged in order of first hour stayed to last hour stayed in the hospital per patient. After that, I implemented ffill() that does forward filling of empty hours with the measured value of the feature.
 - No duplicates of "Patient_ID" and "Hour" exist in the data 
@@ -80,7 +80,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Machine Learning methodology
 
-- Preprocessing techniques including imputing, scaling and one-hot encoding
+- Preprocessing techniques including imputing and scaling
 - Models: DummyClassifier, Logistic regression, Decision tree, Random forest, and Gradient boosting
 - Pipelines and Columntransformers
 - Metrics including precision, recall, f1 score, ROC-AUC, and Average precision
@@ -97,24 +97,24 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Results Interpretation
 
-- I prioritzed recall due to the sensitivity of missing TP alerts as this is a mortality prediction so we should prioritize not missing TP cases and minimize FN even in the expense of having excessive alerts.
-- The best models that combine highest recall, precision, specificity, f1, ROC-AUC, AP, and Brier are:
+- I prioritzed recall due to the sensitivity of missing TP alerts as this is a sepsis prediction so we should prioritize not missing TP cases and minimize FN even in the expense of having excessive alerts.
+- The best models that combine highest recall, precision, specificity, f1, ROC-AUC, AP, and lowest Brier are:
 
 
 | Model | Thresh | Prc | Rec | F1 | Spec | ROC-AUC | AvgPrc | Brier |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| logr | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
-| logr_b | 0.30 | 0.20 | 0.89 | 0.33 | 0.67 | 0.88 | 0.50 | 0.12 |
-| dt_b | 0.30 | 0.188 | 0.86 | 0.31 | 0.65 | 0.85 | 0.41 | 0.14 |
-| rf | 0.10 | 0.286 | 0.78 | 0.419 | 0.81 | 0.88 | 0.527 | 0.056 |
-| rf_c | 0.10 | 0.389 | 0.65 | 0.488 | 0.90 | 0.88 | 0.527 | 0.057 |
-| rf_b | 0.30 | 0.218 | 0.89 | 0.35 | 0.699 | 0.886 | 0.51 | 0.10 |
-| hgb | 0.10 | 0.32 | 0.777 | 0.457 | 0.847 | 0.894 | 0.56 | 0.054 |
-| hgb_b | 0.20 | 0.185 | 0.93 | 0.309 | 0.61 | 0.89 | 0.55 | 0.11 |
-| hgb_b_c | 0.20 | 0.424 | 0.636 | 0.509 | 0.918 | 0.89 | 0.548 | 0.054 |
-| hgb_b | 0.50 | 0.305 | 0.78 | 0.439 | 0.83 | 0.89 | 0.55 | 0.11 |
+| hgb | 0.01 | 0.03 | 0.88 | 0.06 | 0.53 | 0.81 | 0.11 | 0.01 |
+| hgb_b | 0.10 | 0.01 | 0.99 | 0.03 | 0.05 | 0.82 | 0.10 | 0.15 |
+| hgb_b | 0.20 | 0.02 | 0.96 | 0.04 | 0.28 | 0.82 | 0.10 | 0.15 |
+| hgb_b | 0.30 | 0.03 | 0.90 | 0.06 | 0.49 | 0.82 | 0.10 | 0.15 |
+| rf_b | 0.20 | 0.02 | 0.98 | 0.04 | 0.18 | 0.81 | 0.09 | 0.13 |
+| rf_b | 0.30 | 0.03 | 0.91 | 0.06 | 0.49 | 0.81 | 0.09 | 0.13 |
+| rf | 0.01 | 0.03 | 0.90 | 0.06 | 0.49 | 0.81 | 0.10 | 0.01 |
 
-### The choice here is difficult because there are many good models with tempting high recall values but generally the original hgb at threshold 0.10 with its calibrated version is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
+
+### Highest ROC-AUC and Avg Precision scores are demonstrated with random forests and gradient boosting models. 
+
+### The choice here is difficult because there are many good models with tempting high recall values but generally the balanced hgb at threshold 0.20 is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
 ### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
 
 ### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
