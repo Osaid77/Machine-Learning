@@ -155,8 +155,9 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 ## Calibration interpretation
 - Calibration generally produces lower Brier scores for calibrated models meaning it improves probability quality which is a good sign of making better calibration but on the expense of worsening some other metrics especially for our selected models.
-- Calibration produces lower recall and higher precision and specificity for most models. Our selected models of choice above produce better balance of metrics without calibration. Recall is the most important metric in our case and calibration lowers it for most models.
-- It doesn't generally add benefit to our model of choice: hgb at thre 0.10.
+- Calibration changes some other metrics like precision and recall sometimes it improves or worsens one of them them or both for the same model. Calibration shows significantly different performance across models.
+- Our selected models of choice above produce better balance of metrics without calibration. Recall is the most important metric in our case and calibration lowers it for most models.
+- It doesn't generally add benefit to our model of choice: hgb_b at thre 0.20.
 
 
 
@@ -164,7 +165,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 # Clinical deployment
 Choosing the best model depends on clinical engineering judgement and requirements like:
 - highest accepted Positive alerts number that combines TP and FP, we need to understand what makes an alert fatigue from excessive FP alerts.
-- Consequences of missing TP cases i.e. higher FN cases. So, we need to know total number of missed positive cases that can be accommodated especially in such a sensitive case like mortality.
+- Consequences of missing TP cases i.e. higher FN cases. So, we need to know total number of missed positive cases that can be accommodated especially in such a sensitive case like sepsis.
 - External validation using patients from other hospitals.
 - Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
 
