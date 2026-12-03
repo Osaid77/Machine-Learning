@@ -2,7 +2,7 @@
 
 A machine learning model to hourly predict in-hospital sepsis using clinical information collected every hourly stay in the hospital. I use multiple classifiers to predict our target including the dummy classifier.
 Data is split into 70% training, 15% validation, and 15% for testing. The project uses longitudinal data where each hour stayed in the hospital is represented in a row i.e. each row represents an hour. For example, patient who stayed 42 hours in the hospital will have 42 rows, each row is an hour and columns represent clinical information collected in that hour. 
-patient_id is the key identifier and it is unique for each patient, no duplictes for it. 
+Patient_ID is the key identifier and it is unique for each patient, no duplictes for it. 
 Class imbalance is spotted as the positive class labels represent approx. 1.80% of the dataset.
 
 
