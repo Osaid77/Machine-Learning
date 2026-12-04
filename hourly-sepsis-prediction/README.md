@@ -221,29 +221,33 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | binary__Unit2 | -1.897 | -0.597 |
 
 
-### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr and the correlation score is 0.922 which is very strong correlation.
+### Among all 41 features including labs, vitals, demographics and others, the missing indicators features in general share the highest percentage in logistic regression ranking. Missing indicator features are inconclusive in nature, that's why we will do an ablation study where we remove the indicators by removing the clause: ***add_indicator=True***
+Generally, there is a relatively strong correlation between the original and the balanced logr with a correlation score of 0.663 which is relatively strong correlation.
 
-### logr top positive diagnoses in order are:
+### logr top positive features in order are:
 
-- intracranial haemorrhage
-- respiratory arrest
-- cardiac arrest
-- ventilated apache/receiving ventilation
-- tumor with metastasis
-- It means they're associated with our target class of in-hospital mortality the most holding other features constant. As these features exist, so is the chance of mortality. The higher the number is, the more association with mortality. The lower the number is, the lower association.
+- missingindicator_Unit1: Unit 1 represents MICU
+- missingindicator_Unit2: Unit 2 represents SICU
+- numerical__Temp
+- numerical__HR
+- numerical__missingindicator_SBP
+- numerical__missingindicator_Glucose
+- It means they're associated with our target class of sepsis the most holding other features constant. As these features exist, so is the chance of sepsis. The higher the number is, the more association with sepsis. The lower the number is, the lower the association. 
 
   
-### logr top negative diagnoses in order are:
+### logr top negative features in order are:
 
-- seizure without structural brain disease
-- Coronary Artery Bypass Graft (CABG) with single valve repair or replacement
-- Coma/change in level of consciousness
-- elective/non-urgent surgery
-- bleeding/lower GI
-- Meaning they're the least associated with our target class of in-hospital mortality holding other features contant. The more negative the number is, the less the association with mortality. The less negative the number is, the less is the association. 
+- binary__Unit2: SICU
+- binary__Unit1: MICU
+- numerical__missingindicator_MAP
+- numerical__missingindicator_Calcium
+- numerical__missingindicator_FiO2
+- Meaning they're the least associated with our target class of sepsis holding other features contant. The more negative the number is, the less the association with mortality. The less negative the number is, the less is the association. 
 
-#### logr_b top positive diagnoses are cardiac arrest, respiratory arrest, intracranial hemorrhage, Missing/unrecorded diagnosis, and Aneurysm, thoracic.
-#### logr_b top negative diagnoses are Asthma, Coronary artery bypass graft (CABG) with valve repair or replacement, CABG with single valve repair or replacement, Seizures without structural brain disease, Bleeding lower GI.
+#### logr_b top positive features are binary__missingindicator_Unit1, binary__missingindicator_Unit2, numerical__HR, numerical__missingindicator_SBP, and numerical__Hour. 
+#### logr_b top negative features are binary__Unit2, numerical__missingindicator_MAP, numerical__missingindicator_FiO2, numerical__missingindicator_BaseExcess, and numerical__missingindicator_Calcium. 
+
+## Now, let's take a look at the ablation study after removing indicators:
 
   
 ## Although both models share an extreme correlation in positive and negative features. However, they disagree on some features such as:
