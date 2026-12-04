@@ -221,8 +221,9 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | binary__Unit2 | -1.897 | -0.597 |
 
 
-### Among all 41 features including labs, vitals, demographics and others, the missing indicators features in general share the highest percentage in logistic regression ranking. Missing indicator features are inconclusive in nature, that's why we will do an ablation study where we remove the indicators by removing the clause: ***add_indicator=True***
-Generally, there is a relatively strong correlation between the original and the balanced logr with a correlation score of 0.663 which is relatively strong correlation.
+### Among all 41 features including labs, vitals, demographics and others, the missing indicators features in general share the highest percentage in logistic regression ranking. Missing indicator features are inconclusive in nature, that's why we will do an ablation study where we remove the indicators by removing the clause: ***add_indicator=True*** from the numerical and the binary pipelines. 
+
+### Generally, there is a relatively strong correlation between the original and the balanced logr with a correlation score of 0.663 which is relatively strong correlation.
 
 ### logr top positive features in order are:
 
@@ -246,89 +247,66 @@ Generally, there is a relatively strong correlation between the original and the
 
 #### logr_b top positive features are binary__missingindicator_Unit1, binary__missingindicator_Unit2, numerical__HR, numerical__missingindicator_SBP, and numerical__Hour. 
 #### logr_b top negative features are binary__Unit2, numerical__missingindicator_MAP, numerical__missingindicator_FiO2, numerical__missingindicator_BaseExcess, and numerical__missingindicator_Calcium. 
-
-## Now, let's take a look at the ablation study after removing indicators:
-
   
 ## Although both models share an extreme correlation in positive and negative features. However, they disagree on some features such as:
 
 | Feature | logr_coeff | logr_b_coeff |
 | :--- | :---: | ---: |
-| numerical__missingindicator_apache_4a_hospital_death_prob | 0.078 | -0.044 |
-| numerical__hematocrit_apache | 0.063 | -0.010 | 
-| numerical__missingindicator_d1_spo2_min | 0.017 | -0.003 | 
-| numerical__h1_glucose_max | 0.015 | -0.027 | 
-| numerical__bilirubin_apache | 0.015 | -0.009 | 
-| numerical__d1_potassium_min | 0.011 | -0.009 | 
-| numerical__missingindicator_d1_wbc_min | 0.008 | -0.060 | 
-| numerical__missingindicator_d1_resprate_max | 0.007 | -0.001 | 
-| numerical__missingindicator_d1_resprate_min | 0.007 | -0.001 | 
-| categorical__gender_F | -0.321 | 0.041 | 
-| categorical__gender_M | -0.289 | 0.093 | 
-| high_cardinality__apache_3j_diagnosis_211.09 | -0.232 | 0.037 | 
-| categorical__apache_3j_bodysystem_Sepsis | -0.115 | 0.003 | 
-| categorical__hospital_admit_source_Emergency Department | -0.107 | 0.013 | 
-| numerical__missingindicator_apache_4a_icu_death_prob | -0.094 | 0.012 | 
-| numerical__apache_4a_icu_death_prob | -0.077 | 0.014 | 
-| high_cardinality__apache_3j_diagnosis_204.01 | -0.061 | 0.092 | 
+| numerical__Magnesium | 0.023 | -0.011 |
+| numerical__missingindicator_TroponinI | 0.010 | -0.031 | 
+| numerical__Chloride | 0.002 | -0.006 | 
+| numerical__Alkalinephos | 0.000 | -0.025 | 
+| numerical__Bilirubin_total | -0.000499 | 0.024440 | 
+| numerical__Lactate | -0.012904 | 0.006428 | 
+| numerical__missingindicator_Bilirubin_total | -0.022775 | 0.053526 | 
+| binary__Unit1 | -1.184011 | 0.095675 | 
 
-- high_cardinality__apache_3j_diagnosis_204.01: ARDS — Acute Respiratory Distress Syndrome / non-cardiogenic pulmonary edema
-- high_cardinality__apache_3j_diagnosis_211.09: Respiratory disorder, other
 
 ### Some of the most prominent positive features for logr and negative for logr_b are:
-- hematocrit_apache
-- bilirubin_apache
-- d1_spo2_min: lowest oxygen saturation measured in first 24 hours
-- h1_glucose_max: highest glucose measured in first hour
-- d1_potassium_min: lowest potassium measured in first 24 hours
-- Those features are more likely associated with mortality for original logr but NOT associated with mortality in balanced logr. However, small sign changes close to zero may not be practically meaningful.
+- numerical__Magnesium
+- numerical__missingindicator_TroponinI
+- numerical__Chloride
+- numerical__Alkalinephos
+- Those features are more likely associated with sepsis for original logr but NOT associated with sepsis in balanced logr. However, small sign changes close to zero may not be practically meaningful.
 
 
 ### Some of the most prominent negative features for logr and positive for logr_b are:
-- ARDS — Acute Respiratory Distress Syndrome / non-cardiogenic pulmonary edema
-- hospital_admit_source_Emergency Department
-- apache_3j_bodysystem_Sepsis: diagnosed as sepsis case
-- Respiratory disorder, other.
-- Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
+- binary__Unit1
+- numerical__missingindicator_Bilirubin_total
+- numerical__Lactate
+- numerical__Bilirubin_total
+- Those features are more likely associated with sepsis for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
 
 
-### Gender difference is as follows:
-- Original logr: negative for both male and female, meaning neither genders is associated with increased mortality i.e. gender doesn't play a role in mortality prediction. However, male gender is more likely associated with mortality because it demonstrates less negative coefficient. 
-- Balanced logr: positive for both male and female, meaning both genders are associated with increased mortality i.e. gender plays a role in mortality prediction. However, male gender is more like associated with mortality because it demonstrates higher positive value.
-- However, this is inconclusive and we still need to investigate permutation importance and tree importances. 
+### missing indicators of unit 1 and 2, heart rate, temperature, SBP, glucose, PaCO2, and Hgb are the top highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of sepsis does.
 
-
-### Intracranial haemorrhage, respiratory arrest, cardiac arrest are the top 3 highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of mortality does.
 
 ### Other features agreed on the most by the balanced and original models that also contribute to our positive target class are: 
-- ventilated_apache: whether the patient received ventilation or not
-- solid_tumor_with_metastasis: binary
-- Subdural/Epidural haematoma
-- Acute hepatic failure
-- Subarachnoid haemorrhage / intracranial aneurysm
-- Head (CNS) only trauma
-- arf_apache: Acute renal failure in first 24 hours of hospital admission
-- immunosuppression: binary feature
-- Head trauma +/- multi trauma
-- Acid-Base / electrolyte disturbance
+- missingindicator_Creatinine
+- numerical__WBC
+- numerical__FiO2
+- numerical__missingindicator_Glucose
+- numerical__Creatinine
+- numerical__BUN
+- numerical__missingindicator_Potassium
+- numerical__missingindicator_Temp
 
-#### Notice that all those features are mostly derived from the high cardinality "apache_3j_diagnosis" feature. The presence of any of these reflects the most association with mortality.
+#### The presence of any of these reflects the most association with mortality.
 
 
 ### On the other hand, the most negative features agreed on by both original and balanced logr are:
-- Seizures (primary-no structural brain disease)
-- Coma/change in level of consciousness
-- elective_surgery: Binary whether the patient was admitted for elective surgery
-- Bleeding, lower GI: like hemorrhoids, anal fistula/fissure
-- CABG alone, coronary artery bypass grafting
-- icu_admit_source_Operating Room / Recovery
-- Bleeding, upper GI: like Peptic ulcer disease
-- Asthma
-- Carbon monoxide, arsenic, or cyanide poisoning
-- Diabetic ketoacidosis (DKA)
+- numerical__missingindicator_MAP
+- numerical__missingindicator_Calcium
+- numerical__missingindicator_FiO2
+- numerical__missingindicator_HCO3
+- numerical__missingindicator_PTT
+- numerical__Calcium
+- numerical__missingindicator_Lactate
 
-#### These features are the least associated with in-hospital mortality and they all belong to the high cardinality "apache_3j_diagnosis" feature. 
+#### These features are the least associated with in-hospital sepsis. 
 
+
+## Now, let's take a look at the ablation study after removing indicators, this would be a more revealing part of true feature contribution:
 
 
 
