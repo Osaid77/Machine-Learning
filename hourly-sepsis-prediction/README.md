@@ -206,28 +206,20 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 | Feature | logr_coeff | logr_b_coeff |
 | :--- | :---: | ---: |
-| high_cardinality__apache_3j_diagnosis_102.01 | 0.664 | 0.858 |
-| high_cardinality__apache_3j_diagnosis_202.01 | 0.679 | 0.798 | 
-| high_cardinality__apache_3j_diagnosis_401.01 | 0.725 | 0.756 | 
-| high_cardinality__apache_3j_diagnosis_nan | 0.326 | 0.641 | 
-| high_cardinality__apache_3j_diagnosis_1204.02 | 0.370 | 0.614 | 
-| high_cardinality__apache_3j_diagnosis_306.01 | -0.511 | -0.688 | 
-| high_cardinality__apache_3j_diagnosis_407.01 | -0.728 | -0.689 | 
-| high_cardinality__apache_3j_diagnosis_1206.03 | -0.599 | -0.719 |
-| high_cardinality__apache_3j_diagnosis_1207.01 | -0.508 | -0.733 |
-| high_cardinality__apache_3j_diagnosis_209.01 | -0.414 | -0.805 |
+| binary__missingindicator_Unit1 | 0.335 | 0.349 |
+| binary__missingindicator_Unit2 | 0.335 | 0.349 | 
+| numerical__HR | 0.218 | 0.237 | 
+| numerical__missingindicator_SBP | 0.209 | 0.228 | 
+| numerical__Hour | 0.145 | 0.216 | 
+| numerical__missingindicator_PaCO2 | 0.055 | 0.206 | 
+| numerical__missingindicator_Hgb | 0.110 | 0.205 | 
+| numerical__missingindicator_EtCO2 | -0.124 | -0.164 | 
+| numerical__missingindicator_Calcium | -0.206 | -0.180 | 
+| numerical__missingindicator_BaseExcess | -0.104 | -0.189 | 
+| numerical__missingindicator_FiO2 | -0.202 | -0.257 | 
+| numerical__missingindicator_MAP | -0.224 | -0.282 |
+| binary__Unit2 | -1.897 | -0.597 |
 
-- high_cardinality__apache_3j_diagnosis_401.01: intracranial haemorrhage or haematoma
-- high_cardinality__apache_3j_diagnosis_202.01: Respiratory arrest
-- high_cardinality__apache_3j_diagnosis_102.01: Cardiac arrest
-- high_cardinality__apache_3j_diagnosis_306.01: Bleeding, lower GI
-- high_cardinality__apache_3j_diagnosis_410.01: Coma/change in level of consciousness
-- high_cardinality__apache_3j_diagnosis_1206.03: Coronary Artery Bypass Graft (CABG) with single valve repair or replacement
-- high_cardinality__apache_3j_diagnosis_407.01: Seizures (primary - no structural brain disease)
-- high_cardinality__apache_3j_diagnosis_nan: Missing/unrecorded diagnosis
-- high_cardinality__apache_3j_diagnosis_1204.02: Aneurysm, thoracic
-- high_cardinality__apache_3j_diagnosis_1207.01: Coronary artery bypass graft (CABG) with valve repair or replacement
-- high_cardinality__apache_3j_diagnosis_209.01: Asthma
 
 ### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr and the correlation score is 0.922 which is very strong correlation.
 
