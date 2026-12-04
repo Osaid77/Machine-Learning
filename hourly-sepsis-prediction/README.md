@@ -392,30 +392,31 @@ corr hgb ROC-AUC vs AP 0.9296270038888227
 
 
 ### ROC-AUC is used to measure performance changes between original validation ROC-AUC and mean shuffled ROC-AUC. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for ranking positive from negative classes including:
-- logr + logr_b: age - apache_4a_hospital_death_prob - h1_mbp_noninvasive_min - d1_bun_max - d1_hemaglobin_min - apache_3j_diagnosis - d1_mbp_min 
-- dt + dt_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - d1_spo2_min - d1_lactate_max 
-- rf + rf_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache 
-- hgb + hgb_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache - d1_spo2_min
-- hgb is our model of choice and it uses apache_4a_hospital_death_prob the most for permutation importance. It's more important than any other individual feature. 
+- logr + logr_b: Unit2 - Unit1 - HR - MAP - FiO2 - ICULOS - Calcium - WBC - Hgb - Phosphate & TroponinI especially play a major role in logr_b
+- dt + dt_b: Temp - MAP - AST - FiO2 - Alkalinephos - Hgb - Platelets - Unit1 - Gender - PaCo2 is especially important for balanced dt
+- rf + rf_b: Temp - FiO2 - Magnesium - Gender - Glucose & Potassium are especially relevant for balanced rf
+- hgb + hgb_b: Temp - BaseExcess - pH - PaCO2 - SaO2 - Magnesium - Potassium - Fibrinogen - Chloride, Bilirubin, Hct & Phosphate are especially relevant for balanced hgb
+
+- hgb_b is our model of choice and it uses PaCO2, SaO2 and BaseExcess the most for permutation importance. They're more important than any other individual feature. 
 
 
 #### However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
 
 | Model | Feature | Tree importance | Permutation importance |
 | :--- | :---: | :---: | ---: |
-| dt | apache_4a_hospital_death_prob | 0.143 | 0.11 |
-| dt | apache_4a_icu_death_prob | 0.445 | 0.038 |
-| dt | d1_spo2_min | 0.031 | 0.006 |
-| dt | d1_lactate_max | 0.066 | 0.006 |
-| dt | age | 0.005 | 0.000 |
-| dt | ventilated_apache | 0.001 | 0.000 |
-| rf | apache_4a_hospital_death_prob | 0.092 | 0.013 |
-| rf | apache_4a_icu_death_prob | 0.083 | 0.010 |
-| rf | age | 0.010 | 0.003 |
-| rf | ventilated_apache | 0.017 | 0.003 |
+| dt | MAP | 0.016 | 2.70 |
+| dt | AST | 0.011 | 4.01 |
+| dt | Hgb | 0.013 | 2.60 |
+| dt | Platelets | 0.027 | 9.82 |
+| dt | Gender | 0.002 | 8.64 |
+| dt | Unit1 | 0.002 | 1.92 |
+| rf | Magnesium | 0.012 | 7.14 |
+| rf | Gender | 0.002 | 3.39 |
+| rf | ICULOS | 0.015 | 0.022 |
+| rf | Temp | 0.051 | 0.018 |
 
 
-#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
+#### This means these features contribute in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
 
 
 
