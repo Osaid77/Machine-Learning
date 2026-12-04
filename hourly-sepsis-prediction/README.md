@@ -308,6 +308,43 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 ## Now, let's take a look at the ablation study after removing indicators, this would be a more revealing part of true logistic regression feature contribution:
 
+## Top and bottom features sorted by logr:
+
+| Feature | logr_coeff | logr_b_coeff |
+| :--- | :---: | ---: |
+| numerical__Temp | 0.263 | 0.187 |
+| numerical__HR | 0.244 | 0.245 | 
+| numerical__ICULOS | 0.190 | 0.219 | 
+| numerical__FiO2 | 0.188 | 0.210 | 
+| numerical__Hour | 0.165 | 0.241 | 
+| numerical__BUN | 0.109 | 0.148 | 
+| numerical__DBP | -0.044 | -0.026 | 
+| numerical__Calcium | -0.073 | -0.085 | 
+| numerical__MAP | -0.122 | -0.121 |
+| binary__Unit1 | -1.317 | -0.005 |
+| binary__Unit2 | -1.541 | -0.255 |
+
+
+## Top and bottom features sorted by logr_b:
+
+| Feature | logr_coeff | logr_b_coeff |
+| :--- | :---: | ---: |
+| numerical__HR | 0.244 | 0.245 | 
+| numerical__Hour | 0.165 | 0.241 | 
+| numerical__ICULOS | 0.190 | 0.219 | 
+| numerical__FiO2 | 0.188 | 0.210 | 
+| numerical__Temp | 0.263 | 0.187 |
+| numerical__BUN | 0.109 | 0.148 | 
+| numerical__HospAdmTime | -0.042 | -0.078 | 
+| numerical__Potassium | -0.044 | -0.082 |
+| numerical__Calcium | -0.073 | -0.085 | 
+| numerical__MAP | -0.122 | -0.121 |
+| binary__Unit2 | -1.541 | -0.255 |
+
+### These values are more revealing than the missing indicators ablation study that wasn't revealing as much as here. However, the features that are more associated with sepsis according to logistic regression are Temp, Hour, ICU length of stay, FiO2, Heart rate, and BUN. The features that are the least associated with sepsis are Unit1 and Unit2 representing MICU and SICU respectively, MAP, Calcium, Potassium, and hospital admission time. 
+### Correlation between original and balanced logistic regression in this ablation study is 0.574 which relatively strong correlation. 
+
+
 
 
 # Decision trees and random forests feature importances
