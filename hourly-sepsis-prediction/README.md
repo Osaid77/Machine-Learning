@@ -471,20 +471,22 @@ There is generally a strong correlation in permutation importance between models
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
-| Acc | 0.841 | 0.846 |
-| Prc | 0.324 | 0.334 | 
-| Rec | 0.778 | 0.788 | 
-| F1 | 0.458 | 0.469 | 
-| Spc | 0.847 | 0.852 | 
-| Roc | 0.894 | 0.904 | 
-| AP | 0.561 | 0.602 | 
-| Brier | 0.054 | 0.051 |
-| TP | 923 | 935 |
-| FP | 1923 | 1862 |
-| TN | 10647 | 10708 |
-| FN | 264 | 252 |
+| Acc | 0.30 | 0.28 |
+| Prc | 0.0246 | 0.024 | 
+| Rec | 0.96 | 0.96 | 
+| F1 | 0.04 | 0.04 | 
+| Spc | 0.28 | 0.26 | 
+| Roc | 0.82 | 0.81 | 
+| AP | 0.10 | 0.10 | 
+| Brier | 0.15 | 0.16 |
+| TP | 4057 | 4053 |
+| FP | 160867 | 168069 |
+| TN | 65685 | 61515 |
+| FN | 129 | 132 |
 
-- Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
+
+
+- Based on the results shown, we can see that testing and validation are pretty similar and there's a neglible worsening on the testing set supporting consistency of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong.
 - External validation however is still required before considering clinical deployment.
 
 
