@@ -467,7 +467,7 @@ There is generally a strong correlation in permutation importance between models
 
 # Test set evaluation
 
-### Our model of choice is: gradient boosting at threshold 0.10.
+### Our model of choice is: balanced gradient boosting at threshold 0.20 i.e. hgb_b 0.20.
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
@@ -493,12 +493,12 @@ There is generally a strong correlation in permutation importance between models
 
 
 # Project limitations
-- Imbalanced dataset with the positive class representing only 8.63% of the entire dataset.
-- A historical dataset: WiDS Datathon 2020: ICU Mortality Prediction. 
+- Imbalanced dataset with the positive class representing only 1.79% of the entire dataset.
+- A historical dataset: Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019
 - Lack of external validation
-- Strong reliance on APACHE mortality probabilities
-- Some missingness in lab measurements
-- Some feature redundancy
+- Strong reliance on missing indicators before removing them for logistic regression
+- Some missingness in lab measurements even after forward filling
+- Very slight feature redundancy between "HOUR" and "ICULOS"
 - Possible hospital-specific measurement practices
 - Limited threshold exploration
 
