@@ -345,18 +345,22 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
+#### We can see how the original & balanced dt, original & balanced random forests models rely on ICU length of stay the most for purity. Also, original and balanced rf rely on many features to decrease impurity including: Temp, WBC, Platelets, Hct and heart rate.  
+
 | Model | Feature | Tree importance |
 | :--- | :---: | ---: |
-| dt | apache_4a_icu_death_prob | 0.445 |
-| dt_b | apache_4a_icu_death_prob | 0.058 |
-| rf | apache_4a_icu_death_prob | 0.083 |
-| rf_b | apache_4a_icu_death_prob | 0.091 |
-| dt | apache_4a_hospital_death_prob | 0.143 |
-| dt_b | apache_4a_hospital_death_prob | 0.793 |
-| rf | apache_4a_hospital_death_prob | 0.092 |
-| rf_b | apache_4a_hospital_death_prob | 0.093 |
-
-We can see how the balanced dt model relies on apache_4a_hospital_death_prob the most for purity, and original dt relies the most on apache_4a_icu_death_prob. Meanwhile, original and balanced rf rely on many features for purity and both of these features are relied on a little for their purity. 
+| dt | numerical__ICULOS | 0.272 |
+| dt_b | numerical__ICULOS | 0.582 |
+| rf | numerical__ICULOS | 0.152 |
+| rf_b | numerical__ICULOS | 0.155 |
+| dt | numerical__Temp | 0.055 |
+| dt_b | numerical__Temp | 0.133 |
+| rf | numerical__Temp | 0.052 |
+| rf_b | numerical__Temp | 0.054 |
+| dt | numerical__WBC | 0.038 |
+| dt_b | numerical__WBC | 0.003 |
+| rf | numerical__WBC | 0.033 |
+| rf_b | numerical__WBC | 0.021 |
 
 
 
