@@ -345,7 +345,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-#### We can see how the original & balanced dt, original & balanced random forests models rely on ICU length of stay the most for purity. Also, original and balanced rf rely on many features to decrease impurity including: Temp, WBC, Platelets, Hct and heart rate.  
+#### We can see how the original & balanced dt, original & balanced rf models rely on ICU length of stay the most for purity. Also, original and balanced rf rely on many features to decrease impurity including: Temp, WBC, Platelets, Hct and heart rate.  
 
 | Model | Feature | Tree importance |
 | :--- | :---: | ---: |
@@ -361,6 +361,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | dt_b | numerical__WBC | 0.003 |
 | rf | numerical__WBC | 0.033 |
 | rf_b | numerical__WBC | 0.021 |
+
 
 
 
