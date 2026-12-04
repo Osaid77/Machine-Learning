@@ -327,11 +327,22 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 #### We can notice that missing indicators are never used by decision trees to decrease impurity unlike the case with logistic regression coefficients. 
 
 
-#### Original and balanced random forest models use the same features above for purity & homogeneity and even other features including:
-- numerical__d1_sysbp_noninvasive_min: Lowest systolic blood pressure in first 24 hours, non-invasively measured
-- numerical__d1_sysbp_min: Lowest systolic blood pressure during in first 24 hours, either non-invasively or invasively measured
-- d1_arterial_ph_min: Lowest arterial pH in first 24 hours
-- gcs_motor_apache: motor component of the Glasgow Coma Scale
+#### Original and balanced random forest models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They have a correlation score of 0.95 which indicates very strong correlation and they both use these same features set the most and like the decision trees:
+- numerical__ICULOS
+- numerical__Hour
+- numerical__Temp
+- numerical__WBC
+- numerical__HospAdmTime
+- numerical__Platelets
+- numerical__Hct
+- numerical__HR
+- numerical__BUN
+- numerical__Creatinine
+- numerical__Lactate
+- numerical__Glucose
+- numerical__Hgb
+#### We can notice that missing indicators are never used by random forests to decrease impurity unlike the case with logistic regression coefficients. 
+
 
 
 | Model | Feature | Tree importance |
