@@ -189,16 +189,18 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 | Feature | logr_coeff | logr_b_coeff |
 | :--- | :---: | ---: |
-| high_cardinality__apache_3j_diagnosis_401.01 | 0.725 | 0.756 |
-| high_cardinality__apache_3j_diagnosis_202.01 | 0.679 | 0.798 | 
-| high_cardinality__apache_3j_diagnosis_102.01 | 0.664 | 0.858 | 
-| binary__ventilated_apache | 0.594 | 0.583 | 
-| binary__solid_tumor_with_metastasis | 0.549 | 0.595 | 
-| high_cardinality__apache_3j_diagnosis_306.01 | -0.511 | -0.688 | 
-| binary__elective_surgery | -0.529 | -0.546 | 
-| high_cardinality__apache_3j_diagnosis_410.01 | -0.564 | -0.595 |
-| high_cardinality__apache_3j_diagnosis_1206.03 | -0.599 | -0.719 |
-| high_cardinality__apache_3j_diagnosis_407.01 | -0.728 | -0.689 |
+| binary__missingindicator_Unit1 | 0.335 | 0.349 |
+| binary__missingindicator_Unit2 | 0.335 | 0.349 | 
+| numerical__Temp | 0.222 | 0.173 | 
+| numerical__HR | 0.218 | 0.237 | 
+| numerical__missingindicator_SBP | 0.209 | 0.228 | 
+| numerical__missingindicator_Glucose | 0.153 | 0.118 | 
+| numerical__missingindicator_Lactate | -0.145 | -0.120 | 
+| numerical__missingindicator_FiO2 | -0.202 | -0.257 | 
+| numerical__missingindicator_Calcium | -0.206 | -0.180 | 
+| numerical__missingindicator_MAP | -0.224 | -0.282 |
+| binary__Unit1 | -1.184 | 0.096 |
+| binary__Unit2 | -1.897 | -0.597 |
 
 ## Top and bottom features sorted by logr_b:
 
