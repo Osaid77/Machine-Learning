@@ -405,28 +405,6 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 # Permutation importances
 
 
-corr logr & logr_b ROC-AUC 0.35682470247307185
-corr dt & dt_b ROC-AUC 0.9742515599764447
-corr rf & rf_b ROC-AUC 0.9589089352953483
-corr hgb & hgb_b ROC-AUC 0.9982338783040348
-corr logr & dt ROC-AUC 0.06626831980848909
-corr dt & rf ROC-AUC 0.8811103029569053
-corr rf & hgb ROC-AUC 0.8131163569117495
-
-corr logr & logr_b AP 0.3408801034760789
-corr dt & dt_b AP 0.9529699515342083
-corr rf & rf_b AP 0.8938162152278003
-corr hgb & hgb_b AP 0.975262516185206
-corr logr & dt AP 0.18771038484137123
-corr dt & rf AP 0.878931322942993
-corr rf & hgb AP 0.8799486729543432
-
-corr logr ROC-AUC vs AP 0.9356954227708454
-corr dt ROC-AUC vs AP 0.8806824666181675
-corr rf ROC-AUC vs AP 0.8635138362323175
-corr hgb ROC-AUC vs AP 0.9296270038888227
-
-
 
 ### ROC-AUC is used to measure performance changes between original validation ROC-AUC and mean shuffled ROC-AUC. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for ranking positive from negative classes including:
 - logr + logr_b: Unit2 - Unit1 - HR - MAP - FiO2 - ICULOS - Calcium - WBC - Hgb - Phosphate & TroponinI especially play a major role in logr_b
@@ -454,6 +432,36 @@ corr hgb ROC-AUC vs AP 0.9296270038888227
 
 
 #### This means these features contribute in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
+
+
+
+There is generally a strong correlation in permutation importance between models as demonstrated:
+
+| Model | Correlation score of ROC-AUC |
+| :--- | ---: |
+| logr & logr_b | 0.53 |
+| dt & dt_b | 0.97 |
+| rf & rf_b | 0.95 |
+| hgb & hgb_b | 0.99 |
+| dt & rf | 0.88 |
+| rf & hgb | 0.81 |
+
+| Model | Correlation score of Avg Prec |
+| :--- | ---: |
+| logr & logr_b | 0.34 |
+| dt & dt_b | 0.95 |
+| rf & rf_b | 0.89 |
+| hgb & hgb_b | 0.97 |
+| dt & rf | 0.87 |
+| rf & hgb | 0.87 |
+
+| Model | Correlation score ROC-AUC vs Avg Prec |
+| :--- | ---: |
+| logr | 0.93 |
+| dt | 0.88 |
+| rf | 0.86 |
+| hgb | 0.92 |
+
 
 
 
