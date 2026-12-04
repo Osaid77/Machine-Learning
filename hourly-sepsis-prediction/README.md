@@ -306,20 +306,25 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 #### These features are the least associated with in-hospital sepsis. 
 
 
-## Now, let's take a look at the ablation study after removing indicators, this would be a more revealing part of true feature contribution:
+## Now, let's take a look at the ablation study after removing indicators, this would be a more revealing part of true logistic regression feature contribution:
 
 
 
 # Decision trees and random forests feature importances
 
-#### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They both use these same features set the most:
-- apache_4a_icu_death_prob: probabilistic prediction of in ICU mortality for the patient based on Apache 4a. Original decision tree gives it 0.445 feature importance for homogenity.
-- apache_4a_hospital_death_prob: probabilistic prediction of in-hospital mortality based on Apache 4a. Balanced decision tree gives it 0.793 feature importance for homogenity.
-- d1_lactate_max: Highest lactate concentration in first 24 hours.
-- d1_heartrate_min: Lowest heart rate in first 24 hours.
-- d1_spo2_min: Lowest o2 saturation in first 24 hours.
-- d1_temp_max: Highest temperature recorded in first 24 hours.
-- d1_sysbp_min: Lowest systolic bp recorded in first 24 hours.
+#### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They have a correlation score of 0.93 which indicates very strong correlation and they both use these same features set the most:
+- numerical__ICULOS
+- numerical__Temp
+- numerical__WBC
+- numerical__Phosphate
+- numerical__HospAdmTime
+- numerical__Creatinine
+- numerical__pH
+- numerical__Age
+- numerical__Platelets
+- numerical__Alkalinephos
+- numerical__Lactate
+#### We can notice that missing indicators are never used by decision trees to decrease impurity unlike the case with logistic regression coefficients. 
 
 
 #### Original and balanced random forest models use the same features above for purity & homogeneity and even other features including:
