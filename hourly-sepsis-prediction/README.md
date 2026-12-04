@@ -404,9 +404,9 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # Permutation importances
 
+### Used both ROC-AUC and Average Precision for permutation importance scoring. ROC-AUC to measure feature contribution to overall discrimination, average precision to measure feature contribution to precision-recall ranking performance. Both of which are necessary for sepsis prediction in a severely imbalanced dataset like ours.
 
-
-### ROC-AUC is used to measure performance changes between original validation ROC-AUC and mean shuffled ROC-AUC. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for ranking positive from negative classes including:
+## ROC-AUC is used to measure performance changes between original validation ROC-AUC and mean shuffled ROC-AUC. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for ranking positive from negative classes & overall discrimination including:
 - logr + logr_b: Unit2 - Unit1 - HR - MAP - FiO2 - ICULOS - Calcium - WBC - Hgb - Phosphate & TroponinI especially play a major role in logr_b
 - dt + dt_b: Temp - MAP - AST - FiO2 - Alkalinephos - Hgb - Platelets - Unit1 - Gender - PaCo2 is especially important for balanced dt
 - rf + rf_b: Temp - FiO2 - Magnesium - Gender - Glucose & Potassium are especially relevant for balanced rf
@@ -463,6 +463,14 @@ There is generally a strong correlation in permutation importance between models
 | hgb | 0.92 |
 
 
+
+## Average precision was also used to measure performance changes between original validation AP and mean shuffled AP. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features to asses precision-recall ranking performance, including:
+- logr + logr_b: SaO2 - Unit1 - Unit2 - Temp - Hour - SBP - MAP - BaseExcess - FiO2 - Calcium - ICULOS - Platelets & Bilirubin total are relied on the most for the balanced logr. 
+- dt + dt_b: Magnesium - Gender - Temp - FiO2 - ICULOS - Hour - Alkalinephosph - WBC - PTT, Platelets, PaCO2 & SaO2 are relied on the most by balanced dt
+- rf + rf_b: Temp - Phosphate - ICULOS - Hour - PTT is important for balanced rf
+- hgb + hgb_b: Temp - BUN - Unit2 - Heart rate - Hour - MAP - SBP - FiO2 - ICULOS - Bilirubin_total, TroponinI, Unit2 are relied on the most by balanced hgb
+
+- hgb_b is our model of choice and it uses Bilirubin_total, TroponinI and Unit2, Temp, SBP and MAP the most for permutation importance. They're more important than any other individual feature. 
 
 
 # Test set evaluation
