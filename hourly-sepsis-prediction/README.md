@@ -23,7 +23,7 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
-| Numerical | 38 | age, creatinine, lactate, haemoglobin, glucose, sodium, magnesium | 
+| Numerical | 38 | age, creatinine, lactate, haemoglobin, glucose, magnesium | 
 | Binary | 3 | gender, Unit1, Unit2. Unit1 is binary identifier for MICU & Unit2 is for SICU | 
 | Total | 41 |  | 
 
@@ -52,7 +52,7 @@ Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The Physi
 
 - Longitudinal ML process: First step was identifying the features as discussed earlier. Then, I implemented chronological preparation by "Patient_ID" and "Hour" features ascending so now each patient records are arranged in order of first hour stayed to last hour stayed in the hospital per patient. After that, I implemented ffill() that does forward filling of empty hours with the measured value of the feature.
 - No duplicates of "Patient_ID" and "Hour" exist in the data 
-- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set. So, the positive class becomes 1.79% among all sets.
+- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set. So, the positive class becomes 1.79% among all sets. 
 - fitting transformation on training data only
 - Separated the preprocessing of each of the feature categories: numerical and binary features. Each in its own preprocessing pipeline as shown:
 
@@ -85,7 +85,7 @@ Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The Physi
 
 
 # Reproducibility
-rnadom_state=42 was implemented across training, validation, and testing splitting. It's also implemented in all models training, hyperparameter tuning and stratification, and permutation importance.
+random_state=42 was implemented across training, validation, and testing splitting. It's also implemented in all models training, hyperparameter tuning and stratification, and permutation importance.
 
 
 
@@ -103,7 +103,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - Dealing with an imbalanced dataset
 - Calibration
 - Cross validation
-- Hyperparamter tuning
+- Hyperparameter tuning
 - Dual-metric permutation importance
 - Logistic regression coefficients
 - Decision tree and Random forests feature importances
@@ -182,7 +182,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-# Hyperparamter Tuning
+# Hyperparameter Tuning
 ### refit="ap" average precision is selected for refitting. The parameters of our top models that provided best scores are:
 - hgb models all performed best at: 'model__max_leaf_nodes': 10, 'model__max_iter': 100, 'model__learning_rate': 0.05. indicating that the lowest balance is the best balance in gradient boosting for our 8 iterations in RandomizedSearchCV.
 - rf models all achieved best results at: 'model__n_estimators': 150, 'model__min_samples_leaf': 20, 'model__max_depth': 10. All these represent the middle values. This indicates the slight increase of trees and the more depth in rf with a little higher minimum samples per leaf, the more accurate results will be produced.
@@ -254,7 +254,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - numerical__missingindicator_MAP
 - numerical__missingindicator_Calcium
 - numerical__missingindicator_FiO2
-- Meaning they're the least associated with our target class of sepsis holding other features contant. The more negative the number is, the less the association with mortality. The less negative the number is, the less is the association. 
+- Meaning they're the least associated with our target class of sepsis holding other features contant. The more negative the number is, the less the association with sepsis. The less negative the number is, the less is the association. 
 
 #### logr_b top positive features are binary__missingindicator_Unit1, binary__missingindicator_Unit2, numerical__HR, numerical__missingindicator_SBP, and numerical__Hour. 
 #### logr_b top negative features are binary__Unit2, numerical__missingindicator_MAP, numerical__missingindicator_FiO2, numerical__missingindicator_BaseExcess, and numerical__missingindicator_Calcium. 
@@ -286,7 +286,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - numerical__missingindicator_Bilirubin_total
 - numerical__Lactate
 - numerical__Bilirubin_total
-- Those features are more likely associated with sepsis for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
+- Those features are more likely associated with sepsis for balanced logr but NOT associated with sepsis in original logr. However, small sign changes close to zero may not be practically meaningful.
 
 
 ### missing indicators of unit 1 and 2, heart rate, temperature, SBP, glucose, PaCO2, and Hgb are the top highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of sepsis does.
@@ -302,7 +302,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - numerical__missingindicator_Potassium
 - numerical__missingindicator_Temp
 
-#### The presence of any of these reflects the most association with mortality.
+#### The presence of any of these reflects the most association with sepsis.
 
 
 ### On the other hand, the most negative features agreed on by both original and balanced logr are:
@@ -317,7 +317,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 #### These features are the least associated with in-hospital sepsis. 
 
 
-## Now, let's take a look at the ablation study after removing indicators, this would be a more revealing part of true logistic regression feature contribution:
+## Now, let's take a look at the ablation study after removing missing indicators, this would be a more revealing part of logistic regression feature contribution:
 
 ## Top and bottom features sorted by logr:
 
@@ -510,14 +510,15 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-- Based on the results shown, we can see that testing and validation are pretty similar and there's a neglible worsening on the testing set supporting consistency of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong.
-- External validation however is still required before considering clinical deployment.
+- Based on the results shown, we can see that testing and validation are pretty similar and there's a neglible worsening on the testing set supporting consistency of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong. However, the model is still unsuitable for clinical deployment without refinement
+- External validation is also still required before considering clinical deployment.
 
 
 
 
 # Project limitations
-- Imbalanced dataset with the positive class representing only 1.79% of the entire dataset.
+- Low precision and high FP alerts
+- Imbalanced dataset with the positive class representing only 1.79% of the entire dataset
 - A historical dataset: Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019
 - Lack of external validation
 - Strong reliance on missing indicators before removing them for logistic regression
