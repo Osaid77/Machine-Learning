@@ -31,7 +31,7 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 - Limitation: There is a very minor redundancy within the selected features. Actually, the only redundancy that exists within features is between "Hour" and "ICULOS" at 0.99 correlation score.
 - Target: Sepsis within hospitalization
 - Target percentage: 1.79%
-- The features "FiO2" included invalid value ranges for approx. 10000 records. I replaced these abnormal values with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median value for NaN as there was some skewness spotted and mean was inappropriate to be used
+- The features "FiO2" included invalid value ranges for approx. 395 records. I replaced these abnormal values with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median value for NaN as there was some skewness spotted and mean was inappropriate to be used
 - Citation:
 Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019" (version 1.0.0). PhysioNet (2019). RRID:SCR_007345. https://doi.org/10.13026/v64v-d857
 - Summary
