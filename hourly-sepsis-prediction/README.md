@@ -34,8 +34,9 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 - The features "FiO2" included invalid value ranges for approx. 395 records. I replaced these abnormal values with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median value for NaN as there was some skewness spotted and mean was inappropriate to be used
 - Citation:
 Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019" (version 1.0.0). PhysioNet (2019). RRID:SCR_007345. https://doi.org/10.13026/v64v-d857
+
 - Summary
-| Dataset characteristics | Value |
+| Dataset characteristic | Value |
 | :--- | ---: |
 | Hourly observations | 1,552,210 | 
 | Unique patients | 40,336 | 
