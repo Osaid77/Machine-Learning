@@ -1,7 +1,7 @@
 # Project overview
 
 A machine learning model to hourly predict in-hospital sepsis using clinical information collected every hourly stay in the hospital. I use multiple classifiers to predict our target including the dummy classifier.
-Data is split into 70% training, 15% validation, and 15% for testing. The project uses longitudinal data where each hour stayed in the hospital is represented in a row i.e. each row represents an hour. For example, patient who stayed 42 hours in the hospital will have 42 rows, each row is an hour and columns represent clinical information collected in that hour. 
+Data is split into 70% training, 15% validation, and 15% for testing. The project uses longitudinal data where each hour stayed in the hospital is represented in a row i.e. each row represents an hour. For example, patient who stayed 42 hours in the hospital will have 42 rows, each row is an hour and columns represent features/clinical information collected in that hour. 
 Patient_ID is the key identifier and it is unique for each patient, no duplictes for it. 
 Class imbalance is spotted as the positive class labels represent approx. 1.79% of the dataset.
 
@@ -33,7 +33,16 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 - Target percentage: 1.79%
 - The features "FiO2" included invalid value ranges for approx. 10000 records. I replaced these abnormal values with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median value for NaN as there was some skewness spotted and mean was inappropriate to be used
 - Citation:
-Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019" (version 1.0.0). PhysioNet (2019). RRID:SCR_007345. https://doi.org/10.13026/v64v-d857 
+Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019" (version 1.0.0). PhysioNet (2019). RRID:SCR_007345. https://doi.org/10.13026/v64v-d857
+- Summary
+| Dataset characteristics | Value |
+| :--- | ---: |
+| Hourly observations | 1,552,210 | 
+| Unique patients | 40,336 | 
+| Positive hourly prevalence | 1.79% | 
+| Sepsis positive patient prevalence | 7.26% | 
+| Duplicate patients or patient-hour combination | 0 | 
+
 
 # Data preparation & leakage prevention
 
