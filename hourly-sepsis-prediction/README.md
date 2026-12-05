@@ -28,7 +28,7 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 | Total | 41 |  | 
 
 - The complete list of selected features can be found in model.py.
-- Limitation: There is a very minor redundancy within the selected features e.g. "Hour" & "ICULOS" but generally there's low correlation between them i.e. in the ranges of 0.30 - 0.60
+- Limitation: There is a very minor redundancy within the selected features. Actually, the only redundancy that exists within features is between "Hour" and "ICULOS" at 0.99 correlation score.
 - Target: Sepsis within hospitalization
 - Target percentage: 1.79%
 - The features "FiO2" included invalid value ranges for approx. 10000 records. I replaced these abnormal values with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median value for NaN as there was some skewness spotted and mean was inappropriate to be used
@@ -410,9 +410,9 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - logr + logr_b: Unit2 - Unit1 - HR - MAP - FiO2 - ICULOS - Calcium - WBC - Hgb - Phosphate & TroponinI especially play a major role in logr_b
 - dt + dt_b: Temp - MAP - AST - FiO2 - Alkalinephos - Hgb - Platelets - Unit1 - Gender - PaCo2 is especially important for balanced dt
 - rf + rf_b: Temp - FiO2 - Magnesium - Gender - Glucose & Potassium are especially relevant for balanced rf
-- hgb + hgb_b: Temp - BaseExcess - pH - PaCO2 - SaO2 - Magnesium - Potassium - Fibrinogen - Chloride, Bilirubin, Hct & Phosphate are especially relevant for balanced hgb
+- hgb + hgb_b: Temp - BaseExcess - pH - PaCO2 - SaO2 - Magnesium - Potassium - Fibrinogen - Chloride
 
-- hgb_b is our model of choice and it uses PaCO2, SaO2 and BaseExcess the most for permutation importance. They're more important than any other individual feature. 
+- hgb_b is our model of choice and it uses pH, Chloride, Phosphate, Bilirubin, PaCO2, SaO2 and BaseExcess the most for permutation importance. They're more important than any other individual feature. 
 
 
 #### However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
