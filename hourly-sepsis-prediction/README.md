@@ -36,6 +36,7 @@ Sepsis is a major issue that could happen after being hospitalized for certain a
 Reyna, Matthew, et al. "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019" (version 1.0.0). PhysioNet (2019). RRID:SCR_007345. https://doi.org/10.13026/v64v-d857
 
 - Summary
+
 | Dataset characteristic | Value |
 | :--- | ---: |
 | Hourly observations | 1,552,210 | 
