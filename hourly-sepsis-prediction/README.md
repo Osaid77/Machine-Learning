@@ -361,7 +361,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - numerical__Platelets
 - numerical__Alkalinephos
 - numerical__Lactate
-#### We can notice that missing indicators are never used by decision trees to decrease impurity unlike the case with logistic regression coefficients. 
+#### When looking at full tree_importances.csv, we can notice that missing indicators are very rarely used by decision trees to decrease impurity unlike the case with logistic regression coefficients. 
 
 
 #### Original and balanced random forest models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They have a correlation score of 0.95 which indicates very strong correlation and they both use these same features set the most and like the decision trees:
@@ -378,7 +378,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - numerical__Lactate
 - numerical__Glucose
 - numerical__Hgb
-#### We can notice that missing indicators are never used by random forests to decrease impurity unlike the case with logistic regression coefficients. 
+#### We can also notice that missing indicators are rarely used by random forests to decrease impurity just like with the decision trees, unlike the case with logistic regression coefficients. 
 
 
 
