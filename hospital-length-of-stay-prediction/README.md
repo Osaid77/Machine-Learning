@@ -11,7 +11,7 @@ Data is split into 70% training, 15% validation, and 15% for testing and data is
 | Application | Retrospective analysis | Prospective clinical decision support | 
 | Relevance | Operational analytics | Predictions | 
 
-### Preserved the same partitions split, metrics, models, parameter grids, and cross validation to make it a fair comparison
+### To ensure fair comparison, I preserved the same partitions split, metrics, models, parameter grids, and cross validation. 
 
 
 # Clinical problem & objective
@@ -41,12 +41,24 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 
 
 - The complete list of selected features can be found in model.py.
-- Limitation: There is a minor redundancy within the selected features e.g. "h1_diasbp_noninvasive_max" & "h1_diasbp_max" but generally there's low correlation between them i.e. in the ranges of 0.30 - 0.60
 - Target: length of stay
 - Our target feature is "length of stay" and it is a str dtype in the original dataset. Its values that are above 120 days were aggregated on "120+" str value, that's top-coding. I had to replace this str into "120" and convert str dtype into int using Pandas data engineering techniques. 
 
-- Features like "apache_4a_icu_death_prob" and "apache_4a_hospital_death_prob" included -1 probability for approx. 2000 records for each. I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
-- These features carry the same meaning although their values are different:
+- I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
+
+- Limitation: There is redundancy within the selected features e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation. Here is the full list of such features:
+
+| Feature | Equivalent | Unique values |
+| :--- | :---: | ---: |
+| CCSR Diagnosis Code | CCSR Diagnosis Description | 478 |
+| CCSR Procedure Code | CCSR Procedure Description | 320 | 
+| APR DRG Code | APR DRG Description | 336 | 
+| APR MDC Code | APR MDC Description | 26 | 
+| APR Severity of Illness Code | APR Severity of Illness Description | 5 | 
+
+- I decided to keep only the Equivalent section as it is more descriptive and we really need to minimize redundancy in such a huge dataset of +2 million records. I confirmed a one to one correspondence between each code and its description.
+
+
 - Citation:
 New York State Department of Health. (2025). Hospital inpatient discharges (SPARCS De-Identified): 2024 [Dataset]. Health Data NY. https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay
 
@@ -70,12 +82,12 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | 99th_percentile | 42.000 | 
 
 ### these information tell us:
-- average hospital stay is 5 days
-- median tell us at least 50% of encounters last 3 days. We can notice how long stays affect the mean/average above by making it higher than the median.
-- std tells us there's a high variation in LOS 
-- minimum stay is 1 day
-- maximum stay is 120 days
-- skewness tells us there is an extremely right skewed distribution
+- Average hospital stay is 5 days
+- Median tell us at least 50% of encounters last 3 days. We can notice how long stays affect the mean/average above by making it higher than the median.
+- Std tells us there's a high variation in LOS 
+- Minimum stay is 1 day
+- Maximum stay is 120 days
+- Skewness tells us there is an extremely right skewed distribution
 - 25th percentile: at least 25% of stays last 2 days or less
 - 75th percentile: at least 75% of stays last 6 days or less
 - 95th percentile: at least 95% of stays last 19 days or less
