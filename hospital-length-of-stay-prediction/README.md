@@ -32,12 +32,12 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
-| Categorical | 13 | gender, race, type of admission, patient disposition |
+| Categorical | 12 | gender, race, type of admission, patient disposition |
 | Numerical | 3 | total charges, total costs | 
 | Binary | 1 | Emergency Department Indicator | 
-| Ordinal | 4 | Age group, APR Severity of Illness Code, APR Risk of Mortality | 
-| High-cardinality | 10 | Hospital County, CCSR Diagnosis Code, CCSR Procedure Code | 
-| Total | 31 |  | 
+| Ordinal | 3 | Age group, APR Severity of Illness Description, APR Risk of Mortality | 
+| High-cardinality | 7 | Hospital County, CCSR Diagnosis Description, CCSR Procedure Description | 
+| Total | 26 |  | 
 
 
 - The complete list of selected features can be found in model.py.
@@ -46,7 +46,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 
 - I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
 
-- Limitation: There is redundancy within the selected features e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation. Here is the full list of such features:
+- Notice: There was redundancy within the features in the dataset e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation, one features represent category as a code and the other feature describes the meaning of the code. Here is the full list of such features:
 
 | Feature | Equivalent | Unique values |
 | :--- | :---: | ---: |
