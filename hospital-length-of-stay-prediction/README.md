@@ -46,7 +46,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 
 - I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
 
-- Notice: There was redundancy within the features in the dataset e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation, one features represent category as a code and the other feature describes the meaning of the code. Here is the full list of such features:
+- Notice: There was redundancy within the features in the dataset e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation, one feature represent the category as a code and the other feature describes the meaning of the code. Here is the full table of such features:
 
 | Feature | Equivalent | Unique values |
 | :--- | :---: | ---: |
