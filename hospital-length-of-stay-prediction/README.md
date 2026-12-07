@@ -74,11 +74,11 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Testing | 15% | 329,510 | 
 
 
-### To manage a dataset of 2,196,737 instances in a 16GB MacBook device, several methods were implemented to manage computation. Let's examine dataset first:
+### To manage computation in such a huge dataset of 2,196,737 instances in a 16GB RAM MacBook device, several optimisations were implemented:
 
-| Optimisation | Effect |
+| Optimisation | Rationale |
 | :--- | ---: |
-| Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only |
+| Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only as discussed earlier |
 | Target encoding for high-cardinality features |  |
 | random forest: max_features=0.6 |  |
 | random forest: max_samples=0.5 |  | 
