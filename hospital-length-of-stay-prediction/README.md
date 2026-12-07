@@ -1,12 +1,22 @@
 # Project overview
 
-A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission only, no other features were used to prevent temporal leakage. I use multiple regressors to predict our target including the dummy regressor.
+A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset in this experiment. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission only, no other features were used to prevent temporal leakage. I use multiple regressors to predict our target including the dummy regressor.
 Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient.
+
+| | Experiment 1 | Experiment 2 |
+| :--- | :---: | ---: |
+| Name | Retrospective LOS | Admission-time LOS |
+| Features | All features in the dataset incl discharge info | Only features available at admission | 
+| Objective | Investigate factors associated with LOS | Predict LOS at admission | 
+| Application | Retrospective analysis | Prospective clinical decision support | 
+| Relevance | Operational analytics | Predictions | 
+
+### Preserved the same partitions split, metrics, models, parameter grids, and cross validation to make it a fair comparison
 
 
 # Clinical problem & objective
 
-Hospital LOS should be predicted because it assists a lot in hospital logistics, dynamics, resource allocation, and management. I built a model to predict LOS using a variety of features including categorical, numerical, binary, ordinal, and high-cardinality features.
+Hospital LOS should be predicted because it assists in hospital planning, logistics, dynamics, resource allocation, and management. I built a model to predict LOS using a variety of features including categorical, numerical, binary, ordinal, and high-cardinality features.
 
 
 
@@ -16,7 +26,8 @@ Hospital LOS should be predicted because it assists a lot in hospital logistics,
 - Instances: 2,196,737
 - No duplicates exist
 - Total Features in the dataset: 33 including the target and the identifiers
-- Examined each of the 33 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions.
+- Examined each of the 33 features based on which ones are appropriate from clinical sense perspective, value counts, nunique, missingness percentage, skewness, equality, correlation, and mode i.e. most frequent category for each feature. Only kept the most relevant features for predictions.
+
 - Features used in this project are 31 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, statistics, scores, severity of illness, and diagnoses.
 
 | Feature group | Count | Examples |
@@ -28,13 +39,57 @@ Hospital LOS should be predicted because it assists a lot in hospital logistics,
 | High-cardinality | 10 | Hospital County, CCSR Diagnosis Code, CCSR Procedure Code | 
 | Total | 31 |  | 
 
+
 - The complete list of selected features can be found in model.py.
 - Limitation: There is a minor redundancy within the selected features e.g. "h1_diasbp_noninvasive_max" & "h1_diasbp_max" but generally there's low correlation between them i.e. in the ranges of 0.30 - 0.60
 - Target: length of stay
+- Our target feature is "length of stay" and it is a str dtype in the original dataset. Its values that are above 120 days were aggregated on "120+" str value, that's top-coding. I had to replace this str into "120" and convert str dtype into int using Pandas data engineering techniques. 
+
 - Features like "apache_4a_icu_death_prob" and "apache_4a_hospital_death_prob" included -1 probability for approx. 2000 records for each. I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
+- These features carry the same meaning although their values are different:
 - Citation:
 New York State Department of Health. (2025). Hospital inpatient discharges (SPARCS De-Identified): 2024 [Dataset]. Health Data NY. https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay
 
+
+
+
+# Target analysis reveals the following 
+
+
+| Statistic | Value |
+| :--- | ---: |
+| mean | 5.804 |
+| median | 3.000 | 
+| std | 8.821 | 
+| min | 1.000 | 
+| max | 120.000 | 
+| skewness | 6.152 | 
+| 25th_percentile | 2.000 | 
+| 75th_percentile | 6.000 | 
+| 95th_percentile | 19.000 | 
+| 99th_percentile | 42.000 | 
+
+### these information tell us:
+- average hospital stay is 5 days
+- median tell us at least 50% of encounters last 3 days. We can notice how long stays affect the mean/average above by making it higher than the median.
+- std tells us there's a high variation in LOS 
+- minimum stay is 1 day
+- maximum stay is 120 days
+- skewness tells us there is an extremely right skewed distribution
+- 25th percentile: at least 25% of stays last 2 days or less
+- 75th percentile: at least 75% of stays last 6 days or less
+- 95th percentile: at least 95% of stays last 19 days or less
+- 99th percentile: at least 99% of stays last 42 days or less
+- This suggests that most hospital LOS are short while a small proportion involves long hospitalization. long stays should be retained as we did because they carry meaningful clinical observations.
+- The target statistics motivate us to use multiple regression metrics like MAE and RMSE, to assess prediction error and sensitivity to large errors in prolonged hospitalisations.
+- All statistics were calculated using the training partition.
+
+
+# Numerical features summary:
+   mean    median   skewness  missing_%
+Total Costs    26388.542127  14098.95  21.496730   0.000000
+Total Charges  90613.453145  47225.00  17.316512   0.000000
+Birth Weight    3176.034822   3200.00  -0.736554  90.527959
 
 
 
