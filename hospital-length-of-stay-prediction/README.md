@@ -56,7 +56,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 | APR MDC Code | APR MDC Description | 26 | 
 | APR Severity of Illness Code | APR Severity of Illness Description | 5 | 
 
-- I decided to keep only the Equivalent section as it is more descriptive and we really need to minimize redundancy in such a huge dataset of +2 million records. I confirmed a one to one correspondence between each code and its description.
+- I decided to keep only the Equivalent section as it is more descriptive and we really need to minimize redundancy in such a huge dataset of +2 million records. I confirmed a one to one correspondence between each code and its description. Reduced memory consumption is needed for such a project especially in a 16GB RAM device like mine. So, redundant features are better removed.  
 
 
 - Citation:
