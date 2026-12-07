@@ -63,6 +63,30 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 New York State Department of Health. (2025). Hospital inpatient discharges (SPARCS De-Identified): 2024 [Dataset]. Health Data NY. https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay
 
 
+# Computational methods
+
+### Dataset details 
+
+| Partition | Percentage | Observations |
+| :--- | :---: | ---: |
+| Training | 70% | 1,537,715 |
+| Validation | 15% | 329,510 | 
+| Testing | 15% | 329,510 | 
+
+
+### To manage a dataset of 2,196,737 instances in a 16GB MacBook device, several methods were implemented to manage computation. Let's examine dataset first:
+
+| Optimisation | Effect |
+| :--- | ---: |
+| Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only |
+| Target encoding for high-cardinality features |  |
+| random forest: max_features=0.6 |  |
+| random forest: max_samples=0.5 |  | 
+| random forest: bootstrap=True by default |  | 
+| cv folds = 3 | 3 folds for cross validation | 
+| permutation importance max_samples=0.4 |  | 
+| n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU  | 
+
 
 
 # Target analysis reveals the following 
