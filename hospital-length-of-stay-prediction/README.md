@@ -272,13 +272,15 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 
-### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. 
+### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. When looking at training & validation metrics, we can see that no overfitting occured at any metric. Also, this indicates good generalisation on unseen data within the same dataset.
 
 ### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that model's predictions are on average only 1.45 days away from actual LOS. Due to its lowest RMSE, rf reflects that it has the least big errors. It also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
 
+### Random forest displays the lowest MAE, RMSE, and highest R² for training and validation sets among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
 
+### Non-linear models performed better than linear models in our results. All models are also better than the dummy regressor. 
+### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization. The higher the alpha value the more regularization will be implemented. 
 
-### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
 
 ### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
 - hgb_b at thre 0.20 showing recall 0.93. Its calibrated version is so tempting to choose showing the highest precision in the list at 0.42
