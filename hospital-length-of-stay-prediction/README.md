@@ -259,7 +259,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Results Interpretation
 
-- I prioritze RMSE due to the sensitivity to over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases
+- I prioritize RMSE due to its greater sensitivity to large errors of over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases.
 - The best models that combine lowest MAE, RMSE, and highest R² are:
 
 
@@ -268,14 +268,15 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | ridge | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
 | dt | 1.53 | 3.46 | 0.84 | 1.45 | 3.09 | 0.87 | 0.015 | -0.06 | 3.46 | 43.85 | 55.19 | 
 | rf | 1.45 | 3.21 | 0.86 | 1.41 | 3.05 | 0.87 | 0.021 | -0.10 | 3.21 | 43.74 | 56.25 | 
-| hgb | 1.73 | 3.55 | 0.83 | 1.72 | 3.53 | 0.83 | 0.012 | -0.17 | 3.55 | 44.88 | 55.1 | 
-
+| hgb | 1.73 | 3.55 | 0.83 | 1.72 | 3.53 | 0.83 | 0.012 | -0.17 | 3.55 | 44.88 | 55.11 | 
 
 
 
 ### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. 
 
-### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that prediction is only 1.45 days away from true value.
+### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that model's predictions are on average only 1.45 days away from actual LOS. Due to its lowest RMSE, rf reflects that it has the least big errors. It also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
+
+
 
 ### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
 
