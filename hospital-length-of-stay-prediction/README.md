@@ -20,6 +20,8 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 
 
 
+
+
 # Dataset description
 
 - Dataset: Hospital Inpatient Discharges (SPARCS De-Identified): 2024. Data Provided By: New York State Department of Health
@@ -55,12 +57,16 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 | APR DRG Code | APR DRG Description | 336 | 
 | APR MDC Code | APR MDC Description | 26 | 
 | APR Severity of Illness Code | APR Severity of Illness Description | 5 | 
+| Total | | 1165 | 
 
 - I decided to keep only the Equivalent section as it is more descriptive and we really need to minimize redundancy in such a huge dataset of +2 million records. I confirmed a one to one correspondence between each code and its description. Reduced memory consumption is needed for such a project especially in a 16GB RAM device like mine. So, redundant features are better removed.  
 
+- I used TargetEncoder for such a case of +1000 unique categories for high-cardinality features to avoid 1165 one-hot-encoded columns and I give more details below in Computational optimisation section.
 
 - Citation:
 New York State Department of Health. (2025). Hospital inpatient discharges (SPARCS De-Identified): 2024 [Dataset]. Health Data NY. https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay
+
+
 
 
 # Computational optimisation
