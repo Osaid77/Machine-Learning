@@ -174,18 +174,17 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Machine Learning methodology
 
-- Preprocessing techniques including imputing, scaling and one-hot encoding
-- Models: DummyClassifier, Logistic regression, Decision tree, Random forest, and Gradient boosting
+- Preprocessing techniques including imputing, scaling, one-hot encoding, target encoding, and ordinal encoding
+- Models: DummyRegressor, Linear regression, Ridge Decision tree, Random forest, and Gradient boosting
 - Pipelines and Columntransformers
-- Metrics including precision, recall, f1 score, ROC-AUC, and Average precision
-- Confusion Matrix
-- Dealing with an imbalanced dataset
-- Calibration
+- Metrics including Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R squared
+- Dealing with a huge dataset of +2 million records
 - Cross validation
 - Hyperparamter tuning
+- Computational optimization
 - Permutation importance
-- Logistic regression coefficients
-- Decision tree and Random forests feature importances
+- Linear regression coefficients
+- Decision tree and Random forests feature importances for impurity reduction
 
 
 
