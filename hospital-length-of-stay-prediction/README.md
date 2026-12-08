@@ -131,14 +131,14 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 # Numerical features summary:
 
-                  mean    median   skewness  missing_%
-         Total Costs    26388.542127  14098.95  21.496730   0.000000
+                      mean          median      skewness     missing_%
+    Total Costs    26388.542127    14098.95    21.496730     0.000000
 
 
-       Total Charges  90613.453145  47225.00  17.316512   0.000000
+    Total Charges  90613.453145    47225.00    17.316512     0.000000
 
 
-        Birth Weight    3176.034822   3200.00  -0.736554  90.527959
+    Birth Weight   3176.034822     3200.00     -0.736554     90.527959
 
 | Feature | mean | median | skewness | missing_%
 | :--- | :---: | :---: | :---: | ---: |
