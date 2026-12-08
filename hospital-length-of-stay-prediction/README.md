@@ -266,11 +266,11 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
 | ridge | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
+| dt | 1.53 | 3.46 | 0.84 | 1.45 | 3.09 | 0.87 | 0.015 | -0.06 | 3.46 | 43.85 | 55.19 | 
+| rf | 1.45 | 3.21 | 0.86 | 1.41 | 3.05 | 0.87 | 0.021 | -0.10 | 3.21 | 43.74 | 56.25 | 
+| hgb | 1.73 | 3.55 | 0.83 | 1.72 | 3.53 | 0.83 | 0.012 | -0.17 | 3.55 | 44.88 | 55.1 | 
 
 
-| dt | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
-| rf | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
-| hgb | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
 
 
 ### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. 
