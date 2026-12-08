@@ -84,8 +84,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | random forest and gradient boosting: max_features=0.5 | Using only half of the total features available randomly. So, total features: 26, here only 13 random features will be used at each split |
 | random forest and gradient boosting: max_samples=0.25 | Each tree in the random forest takes random observations from training partition that equal 25% of the training partitions i.e. Training set = 1,537,715 instances. Take 0.25 x 1,537,715 = 384,428 instances will be taken randomly from the full partition and used for training each random forest. Default is taking the whole training partition which is computationally expensive for our case | 
 | random forest: bootstrap=True | Ensured default bootstrapping technique of randomly sampled observations for each tree in the random forest | 
-| random forest: bootstrap=True by default |  | 
-| cv folds = 3 | reduced to 3 folds for cross validation fits  | 
+| cross validation folds = 3 | reduced to 3 folds for cross validation fits using KFold | 
 | permutation importance max_samples=0.4 |  | 
 | n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU to avoid excessive memory consumption  | 
 
@@ -133,10 +132,11 @@ Birth Weight    3176.034822   3200.00  -0.736554  90.527959
 
 
 
-# Data preparation & leakage prevention
+# Data engineering, preparation & leakage prevention
 
-- No duplicates exist in the data 
-- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set. So, the positive class becomes 8.63% among all sets.
+- No duplicates exist in the data
+- The binary feature "Emergency Department Indicator" values are normally Y/N. I switched them into 1/0 using Pandas data engineering techniques.
+- Feature "Birth Weight" included a value called "UNKN". I replaced it with NaN and filled it with the median during preprocessing as with other numerical features.
 - fitting transformation on training data only
 - Separated the preprocessing of each of the feature categories: numerical, categorical, binary, high-cardinality, and ordinal features. Each in its own preprocessing pipeline as shown:
 
