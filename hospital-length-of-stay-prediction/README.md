@@ -3,6 +3,8 @@
 A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset in this experiment. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission only, no other features were used to prevent temporal leakage. I use multiple regressors to predict our target including the dummy regressor.
 Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient.
 
+
+
 | | Experiment 1 | Experiment 2 |
 | :--- | :---: | ---: |
 | Name | Retrospective LOS | Admission-time LOS |
@@ -79,20 +81,21 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Total | 100% | 2,196,737 | 
 
 
-### To manage computation in such a huge dataset of 2,196,737 instances in a 16GB RAM MacBook device, several optimisations were implemented:
+### To manage computation in such a huge dataset of 2,196,737 hospital encounters in a 16GB RAM MacBook device, several optimisations were implemented for efficiency:
 
 | Optimisation | Rationale |
 | :--- | ---: |
 | Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only as discussed earlier |
-| Target encoding for high-cardinality features | We have 7 high-cardinality features with like +1000 categories in all of them when combined. TargetEncoder preprocessing is used in such a case to minimize computational cost instead of one-hot-encoding thousands of columns |
-| random forest and gradient boosting: max_features=0.5 | Using only half of the total features available randomly. So, total features: 26, here only 13 random features will be used at each split |
+| Target encoding for high-cardinality features | We have 7 high-cardinality features with +1000 categories in all of them when combined. TargetEncoder preprocessing is used in such a case to minimize computational cost instead of one-hot-encoding thousands of columns |
+| random forest and gradient boosting: max_features=0.5 | Using only half of the total features available randomly. So, total features: 26, here only 13 random features will be used at each split. This also enhances generalization by reducing correlation between trees |
 | random forest and gradient boosting: max_samples=0.25 | Each tree in the random forest takes random observations from training partition that equal 25% of the training partitions i.e. Training set = 1,537,715 instances. Take 0.25 x 1,537,715 = 384,428 instances will be taken randomly from the full partition and used for training each random forest. Default is taking the whole training partition which is computationally expensive for our case | 
-| random forest: bootstrap=True | Ensured default bootstrapping technique of randomly sampled observations for each tree in the random forest | 
+| random forest: bootstrap=True | Ensured the default bootstrapping technique of randomly sampling observations for each tree in the random forest | 
 | cross validation folds = 3 | reduced to 3 folds for cross validation fits using KFold | 
 | permutation importance max_samples=0.4 |  | 
 | n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU and implementing single process execution to avoid excessive memory consumption  | 
+| Controlled hyperparameter randomized search | Lowered the number of iterations for the ensemble models rf and hgb in RandomizedSearchCV | 
 
-### However, a potential disadvantage of these optimizations is reduction of predictive performance and quality especially for rare patient groups
+### However, a potential disadvantage of these optimizations that could happen is reduction of predictive performance and quality especially for rare patient groups. 
 
 
 
