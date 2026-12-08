@@ -96,6 +96,26 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 
+
+# Data engineering, preparation & leakage prevention
+
+- No duplicates exist in the data
+- The binary feature "Emergency Department Indicator" values are normally Y/N. I switched them into 1/0 using Pandas data engineering techniques.
+- Feature "Birth Weight" included a value called "UNKN". I replaced it with NaN and filled it with the median during preprocessing as with other numerical features.
+- fitting transformation on training data only
+- Separated the preprocessing of each of the feature categories: numerical, categorical, binary, high-cardinality, and ordinal features. Each in its own preprocessing pipeline as shown:
+
+| Feature group | Preprocessing |
+| :--- | ---: |
+| Categorical | One-hot encoding |
+| Numerical | Median imputation, missing indicators & scaling | 
+| Binary | Most-frequent imputation & missing indicators | 
+| Ordinal | Most-frequent imputation & missing indicators with original ordering preserved | 
+| High-cardinality | One-hot encoding with rare-category grouping | 
+
+
+
+
 # Target feature (LOS) analysis reveals the following 
 
 
@@ -129,7 +149,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 
-# Numerical features summary:
+# Numerical features summary
 
                       mean          median     skewness      missing_%
                       
@@ -146,7 +166,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 - Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset
 
 
-# Categorical features summary:
+# Categorical features summary
 
                                          nunique                                              mode        missing_%
     Health Service Area                     8                                           New York City     0.240682
@@ -162,23 +182,31 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
     Payment Typology 2                      9                                                Medicaid     54.782973
     Payment Typology 3                      9                                                Self-Pay     89.051287
 
+- Number of unique values for each is <= 50, that's why they are not high-cardinality features. Mode tells us the most frequent value for each feature.
 
 
-# Data engineering, preparation & leakage prevention
+# High-cardinality features summary
 
-- No duplicates exist in the data
-- The binary feature "Emergency Department Indicator" values are normally Y/N. I switched them into 1/0 using Pandas data engineering techniques.
-- Feature "Birth Weight" included a value called "UNKN". I replaced it with NaN and filled it with the median during preprocessing as with other numerical features.
-- fitting transformation on training data only
-- Separated the preprocessing of each of the feature categories: numerical, categorical, binary, high-cardinality, and ordinal features. Each in its own preprocessing pipeline as shown:
+                                     nunique                                          mode                   missing_%
+    Hospital County                    57                                           New York                  0.240682
+    Operating Certificate Number      158                                          7002054.0                  0.240682
+    Permanent Facility Id             205                                             1456.0                  0.240682
+    Facility Name                     203                               MOUNT SINAI HOSPITAL                  0.000000
+    CCSR Diagnosis Description        475                                           LIVEBORN                  0.000000
+    CCSR Procedure Description        320                       SPONTANEOUS VAGINAL DELIVERY                  29.322989
+    APR DRG Description               336  NEONATE BIRTH WEIGHT > 2499 GRAMS, NORMAL NEWB...                  0.000000
 
-| Feature group | Preprocessing |
-| :--- | ---: |
-| Categorical | One-hot encoding |
-| Numerical | Median imputation, missing indicators & scaling | 
-| Binary | Most-frequent imputation & missing indicators | 
-| Ordinal | Most-frequent imputation & missing indicators with original ordering preserved | 
-| High-cardinality | One-hot encoding with rare-category grouping | 
+- They all have + 50 unique values, that's why I categorized them as high-cardinality categorical features. Mode tells us the most frequent value for each feature.
+
+# Binary feature summary
+
+                                       nunique    count_0    count_1    percentage_0    percentage_1    missing_%
+    Emergency Department Indicator        2       574169      963546       37.339          62.661          0.0
+
+- There is only 1 binary feature I'm using. Summary shows us sum of 0 and 1 values, as well as each one's percentage.    
+
+
+
 
 
 
