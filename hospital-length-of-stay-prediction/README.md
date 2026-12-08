@@ -244,7 +244,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 # Machine Learning methodology
 
 - Preprocessing techniques including imputing, scaling, one-hot encoding, target encoding, and ordinal encoding
-- Models: DummyRegressor, Linear regression, Ridge Decision tree, Random forest, and Gradient boosting
+- Models: DummyRegressor, Linear regression, Ridge, Decision tree, Random forest, and Gradient boosting
 - Pipelines and Columntransformers
 - Metrics including Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R squared
 - Dealing with a huge dataset of +2 million records
@@ -259,24 +259,22 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Results Interpretation
 
-- I prioritzed recall due to the sensitivity of missing TP alerts as this is a mortality prediction so we should prioritize not missing TP cases and minimize FN even in the expense of having excessive alerts.
-- The best models that combine highest recall, precision, specificity, f1, ROC-AUC, AP, and Brier are:
+- I prioritze RMSE due to the sensitivity to over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases
+- The best models that combine lowest MAE, RMSE, and highest R² are:
 
 
-| Model | Thresh | Prc | Rec | F1 | Spec | ROC-AUC | AvgPrc | Brier |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| logr | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
-| logr_b | 0.30 | 0.20 | 0.89 | 0.33 | 0.67 | 0.88 | 0.50 | 0.12 |
-| dt_b | 0.30 | 0.188 | 0.86 | 0.31 | 0.65 | 0.85 | 0.41 | 0.14 |
-| rf | 0.10 | 0.286 | 0.78 | 0.419 | 0.81 | 0.88 | 0.527 | 0.056 |
-| rf_c | 0.10 | 0.389 | 0.65 | 0.488 | 0.90 | 0.88 | 0.527 | 0.057 |
-| rf_b | 0.30 | 0.218 | 0.89 | 0.35 | 0.699 | 0.886 | 0.51 | 0.10 |
-| hgb | 0.10 | 0.32 | 0.777 | 0.457 | 0.847 | 0.894 | 0.56 | 0.054 |
-| hgb_b | 0.20 | 0.185 | 0.93 | 0.309 | 0.61 | 0.89 | 0.55 | 0.11 |
-| hgb_b_c | 0.20 | 0.424 | 0.636 | 0.509 | 0.918 | 0.89 | 0.548 | 0.054 |
-| hgb_b | 0.50 | 0.305 | 0.78 | 0.439 | 0.83 | 0.89 | 0.55 | 0.11 |
+| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | underpred_% | overpred_% |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| ridge | 2.59 |  | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
+| dt | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
+| rf | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
+| hgb | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
 
-### The choice here is difficult because there are many good models with tempting high recall values but generally the original hgb at threshold 0.10 with its calibrated version is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
+
+### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. 
+
+### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that prediction is only 1.45 days away from true value.
+
 ### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
 
 ### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
@@ -294,27 +292,6 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 ### All models however display good discrimination at ROC-AUC 0.88-0.89 for most models. 
 
 ### Dummy classifier was outperformed by all our models. Even though it displayed accuracy of 0.914 which is one of the highest accuracies among all models, it showed 0 recall and precision with 0.50 ROC-AUC which is also the lowest. That's why accuracy alone is misleading when interpreted alone. 
-
-
-## Threshold Interpretation
-- Thresholds 0.10, and 0.30 show the best performance among all thresholds across all models especially our selected shortlisted models.
-- 0.10 threshold in particular shows the highest recall among other thresholds within same model e.g. hgb threshold 0.10 has higher recall than hgb thresholds 0.20, 0.30, and 0.50.
-- However, as the threshold increases, the precision increases, specificity increases, but recall decreases. This applies to all models. 
-- Generally, all balanced models achieved best results with thresholds 0.30 and 0.50. Meanwhile, original models achieved best results at thresholds 0.10 and 0.20. 
-
-
-
-## Class balancing Interpretation
-- Even though class balance gives more attention & weight contribution to minority positive class which only represents 8.63% in our dataset, balanced models tend to perform pretty similar to original models in our project. Balanced models however tend to produce higher recall but in the expense of lower precision.  
-
-
-
-
-## Calibration interpretation
-- Calibration generally produces lower Brier scores for calibrated models meaning it improves probability quality which is a good sign of making better calibration but on the expense of worsening some other metrics especially for our selected models.
-- Calibration produces lower recall and higher precision and specificity for most models. Our selected models of choice above produce better balance of metrics without calibration. Recall is the most important metric in our case and calibration lowers it for most models.
-- It doesn't generally add benefit to our model of choice: hgb at thre 0.10.
-
 
 
 
@@ -338,7 +315,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-# logistic regression coef interpretation
+# Linear regression coef interpretation
 
 ## Top and bottom features sorted by logr:
 
@@ -489,6 +466,8 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
+
+
 # Decision trees and random forests feature importances
 
 #### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They both use these same features set the most:
@@ -520,6 +499,10 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | rf_b | apache_4a_hospital_death_prob | 0.093 |
 
 We can see how the balanced dt model relies on apache_4a_hospital_death_prob the most for purity, and original dt relies the most on apache_4a_icu_death_prob. Meanwhile, original and balanced rf rely on many features for purity and both of these features are relied on a little for their purity. 
+
+
+
+
 
 
 
@@ -579,19 +562,17 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 
 
 # Project limitations
-- Imbalanced dataset with the positive class representing only 8.63% of the entire dataset.
-- A historical dataset: WiDS Datathon 2020: ICU Mortality Prediction. 
+- A historical dataset: Hospital Inpatient Discharges (SPARCS De-Identified): 2024 
 - Lack of external validation
-- Strong reliance on APACHE mortality probabilities
 - Some missingness in lab measurements
 - Some feature redundancy
 - Possible hospital-specific measurement practices
-- Limited threshold exploration
+
+
 
 
  # Future improvements
  - Additional clinical predictors
- - More thresholds to be selected like [0.07, 0.15, 0.25]
  - More feature engineering and external validation
 
 
