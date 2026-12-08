@@ -263,9 +263,11 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - The best models that combine lowest MAE, RMSE, and highest R² are:
 
 
-| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | underpred_% | overpred_% |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| ridge | 2.59 |  | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
+| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| ridge | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
+
+
 | dt | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
 | rf | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
 | hgb | 0.10 | 0.31 | 0.74 | 0.44 | 0.84 | 0.88 | 0.52 | 0.056 |
