@@ -81,6 +81,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Total | 100% | 2,196,737 | 
 
 
+
 ### To manage computation in such a huge dataset of 2,196,737 hospital encounters in a 16GB RAM MacBook device, several optimisations were implemented for efficiency:
 
 | Optimisation | Rationale |
@@ -88,10 +89,11 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only as discussed earlier |
 | Target encoding for high-cardinality features | We have 7 high-cardinality features with +1000 categories in all of them when combined. TargetEncoder preprocessing is used in such a case to minimize computational cost instead of one-hot-encoding thousands of columns |
 | random forest and gradient boosting: max_features=0.5 | Using only half of the total features available randomly. So, total features: 26, here only 13 random features will be used at each split. This also enhances generalization by reducing correlation between trees |
-| random forest and gradient boosting: max_samples=0.25 | Each tree in the random forest takes random observations from training partition that equal 25% of the training partitions i.e. Training set = 1,537,715 instances. Take 0.25 x 1,537,715 = 384,428 instances will be taken randomly from the full partition and used for training each random forest. Default is taking the whole training partition which is computationally expensive for our case | 
+| gradient boosting early_stopping=True | reduces unnecessary training iterations. It terminates boosting when validation performance no longer improves, reducing unnecessary computational costs and helping mitigate overfitting. |
+| random forest: max_samples=0.25 | Each tree in the random forest takes random observations from training partition that equal 25% of the training partitions i.e. Training set = 1,537,715 instances. Take 0.25 x 1,537,715 = 384,428 instances will be taken randomly from the full partition and used for training each random forest. Default is taking the whole training partition which is computationally expensive for our case instead of the random 384,428 which is more reasonable | 
 | random forest: bootstrap=True | Ensured the default bootstrapping technique of randomly sampling observations for each tree in the random forest | 
 | cross validation folds = 3 | reduced to 3 folds for cross validation fits using KFold | 
-| permutation importance max_samples=0.4 |  | 
+| permutation importance: max_samples=0.4 | The reduction is in validation partition which is 15% of the dataset. Applying max_samples=0.4 will only use 0.4 of the validation partition for permuted evaluation. So, 0.4 x 329,510 = 131,804 observations used in permuted evaluations | 
 | n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU and implementing single process execution to avoid excessive memory consumption  | 
 | Controlled hyperparameter randomized search | Lowered the number of iterations for the ensemble models rf and hgb in RandomizedSearchCV | 
 
@@ -228,9 +230,9 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Step | Instruction |
 | :--- | ---: |
 | 1 | Download the dataset | 
-| 2 | Place training_v2.csv inside the project folder | 
+| 2 | Place Hospital_Inpatient_Discharges_(SPARCS_De-Identified)__2024_20261205.csv inside the project folder | 
 | 3 | Install dependencies using pip install numpy pandas scikit-learn joblib | 
-| 4 | Execute the script using Python mortality_model.py
+| 4 | Execute the script using Python model.py
 
 
 
