@@ -141,15 +141,26 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
     Birth Weight   3176.034822     3200.00     -0.736554     90.527959
 
-| Feature | mean | median | skewness | missing_%
-| :--- | :---: | :---: | :---: | ---: |
-| Total Costs | 26388.542127 | 14098.95 | 21.496730 | 0.000000 |
-| Total Charges | 90613.453145 | 47225.00 | 17.316512 | 0.000000 |
-| Birth Weight | 3176.034822 | 3200.00 | -0.736554 | 90.527959 |
-
 
 - Imputation is unnecessary for total costs and charges since they're missing 0% each. However, they're both extremely right skewed and would benefit from median imputation if they had missing values.
-- Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset 
+- Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset
+
+
+# Categorical features summary:
+
+                                         nunique                                              mode        missing_%
+    Health Service Area                     8                                           New York City     0.240682
+    Gender                                  3                                                   F         0.000000
+    Race                                    4                                                 White       0.000000
+    Ethnicity                               4                                        Not Span/Hispanic    0.000000
+    Zip Code                               50                                                 112         1.900677
+    Type of Admission                       6                                              Emergency      0.000000
+    Patient Disposition                    19                                         Home or Self Care   0.000000
+    APR MDC Description                    26          DISEASES AND DISORDERS OF THE CIRCULATORY SYSTEM   0.000000
+    APR Medical Surgical Description        3                                                Medical      0.000000
+    Payment Typology 1                      9                                                Medicare     0.010665
+    Payment Typology 2                      9                                                Medicaid     54.782973
+    Payment Typology 3                      9                                                Self-Pay     89.051287
 
 
 
