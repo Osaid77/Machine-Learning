@@ -63,7 +63,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 New York State Department of Health. (2025). Hospital inpatient discharges (SPARCS De-Identified): 2024 [Dataset]. Health Data NY. https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay
 
 
-# Computational methods
+# Computational optimisation
 
 ### Dataset details 
 
@@ -72,6 +72,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Training | 70% | 1,537,715 |
 | Validation | 15% | 329,510 | 
 | Testing | 15% | 329,510 | 
+| Total | 100% | 2,196,737 | 
 
 
 ### To manage computation in such a huge dataset of 2,196,737 instances in a 16GB RAM MacBook device, several optimisations were implemented:
@@ -79,13 +80,16 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Optimisation | Rationale |
 | :--- | ---: |
 | Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only as discussed earlier |
-| Target encoding for high-cardinality features |  |
-| random forest: max_features=0.6 |  |
-| random forest: max_samples=0.5 |  | 
+| Target encoding for high-cardinality features | We have 7 high-cardinality features with like +1000 categories in all of them when combined. TargetEncoder preprocessing is used in such a case to minimize computational cost instead of one-hot-encoding thousands of columns |
+| random forest and gradient boosting: max_features=0.5 | Using only half of the total features available randomly. So, total features: 26, here only 13 random features will be used at each split |
+| random forest and gradient boosting: max_samples=0.25 | Each tree in the random forest takes random observations from training partition that equal 25% of the training partitions i.e. Training set = 1,537,715 instances. Take 0.25 x 1,537,715 = 384,428 instances will be taken randomly from the full partition and used for training each random forest. Default is taking the whole training partition which is computationally expensive for our case | 
+| random forest: bootstrap=True | Ensured default bootstrapping technique of randomly sampled observations for each tree in the random forest | 
 | random forest: bootstrap=True by default |  | 
-| cv folds = 3 | 3 folds for cross validation | 
+| cv folds = 3 | reduced to 3 folds for cross validation fits  | 
 | permutation importance max_samples=0.4 |  | 
-| n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU  | 
+| n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU to avoid excessive memory consumption  | 
+
+### However, a potential disadvantage of these optimizations is reduction of predictive performance and quality especially for rare patient groups
 
 
 
