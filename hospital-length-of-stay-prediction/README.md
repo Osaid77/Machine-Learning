@@ -46,9 +46,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 - Target: length of stay
 - Our target feature is "length of stay" and it is a str dtype in the original dataset. Its values that are above 120 days were aggregated on "120+" str value, that's top-coding. I had to replace this str into "120" and convert str dtype into int using Pandas data engineering techniques. 
 
-- I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
-
-- Notice: There was redundancy within the features in the dataset e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation, one feature represent the category as a code and the other feature describes the meaning of the code. Here is the full table of such features:
+- There was redundancy within the features in the dataset e.g. features like "CCSR Diagnosis Code" and "CCSR Diagnosis Description" carry the same meaning but in a different categorical representation, one feature represent the category as a code and the other feature describes the meaning of the code. Here is the full table of such features:
 
 | Feature | Equivalent | Unique values |
 | :--- | :---: | ---: |
@@ -59,9 +57,9 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 | APR Severity of Illness Code | APR Severity of Illness Description | 5 | 
 | Total | | 1165 | 
 
-- I decided to keep only the Equivalent section as it is more descriptive and we really need to minimize redundancy in such a huge dataset of +2 million records. I confirmed a one to one correspondence between each code and its description. Reduced memory consumption is needed for such a project especially in a 16GB RAM device like mine. So, redundant features are better removed.  
+- I decided to keep only the Equivalent section as it is more descriptive and we really need to minimize redundancy in such a huge dataset of +2 million records. I confirmed a one to one correspondence between each code and its description. Reduced memory consumption and computation optimisation is crucially needed for such a project especially in a 16GB RAM device like mine. So, redundant features are better removed.  
 
-- I used TargetEncoder for such a case of +1000 unique categories for high-cardinality features to avoid 1165 one-hot-encoded columns and I give more details below in Computational optimisation section.
+- I used TargetEncoder for such a case of 1165 unique categories for high-cardinality features to avoid 1165 one-hot-encoded columns and I give more details below in Computational optimisation section.
 
 - Citation:
 New York State Department of Health. (2025). Hospital inpatient discharges (SPARCS De-Identified): 2024 [Dataset]. Health Data NY. https://health.data.ny.gov/Health/Hospital-Inpatient-Discharges-SPARCS-De-Identified/sf4k-39ay
@@ -92,13 +90,13 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | random forest: bootstrap=True | Ensured default bootstrapping technique of randomly sampled observations for each tree in the random forest | 
 | cross validation folds = 3 | reduced to 3 folds for cross validation fits using KFold | 
 | permutation importance max_samples=0.4 |  | 
-| n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU to avoid excessive memory consumption  | 
+| n_jobs= 1 across hyperparameter tuning, random forest training, and permutation importance | limiting the use to one CPU and implementing single process execution to avoid excessive memory consumption  | 
 
 ### However, a potential disadvantage of these optimizations is reduction of predictive performance and quality especially for rare patient groups
 
 
 
-# Target analysis reveals the following 
+# Target feature (LOS) analysis reveals the following 
 
 
 | Statistic | Value |
@@ -115,7 +113,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | 99th_percentile | 42.000 | 
 
 ### these information tell us:
-- Average hospital stay is 5 days
+- Average hospital stay in the dataset is 5 days
 - Median tell us at least 50% of encounters last 3 days. We can notice how long stays affect the mean/average above by making it higher than the median.
 - Std tells us there's a high variation in LOS 
 - Minimum stay is 1 day
@@ -130,11 +128,27 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 - All statistics were calculated using the training partition.
 
 
+
 # Numerical features summary:
-   mean    median   skewness  missing_%
+
+                      mean    median   skewness  missing_%
 Total Costs    26388.542127  14098.95  21.496730   0.000000
+
+
 Total Charges  90613.453145  47225.00  17.316512   0.000000
+
+
 Birth Weight    3176.034822   3200.00  -0.736554  90.527959
+
+| Feature | mean | median | skewness | missing_%
+| :--- | :---: | :---: | :---: | ---: |
+| Total Costs | 26388.542127 | 14098.95 | 21.496730 | 0.000000 |
+| Total Charges | 90613.453145 | 47225.00 | 17.316512 | 0.000000 |
+| Birth Weight | 3176.034822 | 3200.00 | -0.736554 | 90.527959 |
+
+
+- Imputation is unnecessary for total costs and charges since they're missing 0% each. However, they're both extremely right skewed and would benefit from median imputation if they had missing values.
+- Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset 
 
 
 
