@@ -110,8 +110,8 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | Categorical | One-hot encoding |
 | Numerical | Median imputation, missing indicators & scaling | 
 | Binary | Most-frequent imputation & missing indicators | 
-| Ordinal | Most-frequent imputation & missing indicators with original ordering preserved | 
-| High-cardinality | One-hot encoding with rare-category grouping | 
+| Ordinal | Most-frequent imputation & ordinal-encoding with original ordering preserved | 
+| High-cardinality | Target encoding to replace categories with smoothed target statistics. Used 3 folds cross validation to help prevent target leakage & overfitting | 
 
 
 
@@ -203,7 +203,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
                                        nunique    count_0    count_1    percentage_0    percentage_1    missing_%
     Emergency Department Indicator        2       574169      963546       37.339          62.661          0.0
 
-- There is only 1 binary feature I'm using. Summary shows us sum of 0 and 1 values, as well as each one's percentage.    
+- There is only 1 binary feature I'm using. Summary shows us sum of 0 and 1 values, as well as each one's percentage prevalence. 
 
 
 
