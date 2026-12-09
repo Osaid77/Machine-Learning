@@ -518,7 +518,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-- Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
+- Based on the results shown, we can see that testing and validation are pretty similar supporting consistency of results and good generalization with unseen patients within the same dataset.
 - External validation however is still required before considering clinical deployment.
 
 
