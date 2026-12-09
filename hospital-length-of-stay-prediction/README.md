@@ -503,22 +503,25 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # Test set evaluation
 
-### Our model of choice is: gradient boosting at threshold 0.10.
+### Our model of choice is: random forest regressor.
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
-| Acc | 0.841 | 0.846 |
-| Prc | 0.324 | 0.334 | 
-| Rec | 0.778 | 0.788 | 
-| F1 | 0.458 | 0.469 | 
-| Spc | 0.847 | 0.852 | 
-| Roc | 0.894 | 0.904 | 
-| AP | 0.561 | 0.602 | 
-| Brier | 0.054 | 0.051 |
-| TP | 923 | 935 |
-| FP | 1923 | 1862 |
-| TN | 10647 | 10708 |
-| FN | 264 | 252 |
+| MAE | 1.45 |  | 
+| RMSE | 3.21 |  | 
+| R² | 0.86 |  | 
+| MAE_T | 1.41 |  | 
+| RMSE_T | 3.05 |  | 
+| R²_T | 0.87 |  | 
+| mean_resid | 0.021 |  |
+| med_resid | -0.10 |  |
+| std_resid | 3.21 |  |
+| underpred_% | 43.74 |  |
+| overpred_% | 56.25 |  |
+
+| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| rf | 1.45 | 3.21 | 0.86 | 1.41 | 3.05 | 0.87 | 0.021 | -0.10 | 3.21 | 43.74 | 56.25 | 
 
 - Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
 - External validation however is still required before considering clinical deployment.
