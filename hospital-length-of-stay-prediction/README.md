@@ -290,7 +290,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | dummy_med | 3.94 | 9.20 | -0.10 | 3.94 | 9.25 | -0.10 | 2.81 | 0 | 8.76 | 45.88 | 38.88 | 
 | dummy_mean | 4.64 | 8.76 | -2.12 | 4.64 | 8.82 | 0 | 0.012 | -2.80 | 8.76 | 29.28 | 70.71 | 
 
-- We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike the training set mean which they both approx. gave equal prediction to the validation set mean
+- We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike R² of training set R²_T mean which they both approx. gave equal prediction to the training set mean demonstarted by 0 R² in the training set R²_T. Also, they both don't demonstrate overfitting 
 - However, they were both significantly outperformed by linear regression which shows an identical performance to the Ridge as discussed earlier 
 
 
