@@ -507,17 +507,14 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
-| MAE | 1.45 |  | 
-| RMSE | 3.21 |  | 
-| R² | 0.86 |  | 
-| MAE_T | 1.41 |  | 
-| RMSE_T | 3.05 |  | 
-| R²_T | 0.87 |  | 
-| mean_resid | 0.021 |  |
-| med_resid | -0.10 |  |
-| std_resid | 3.21 |  |
-| underpred_% | 43.74 |  |
-| overpred_% | 56.25 |  |
+| MAE | 1.45 | 1.46 | 
+| RMSE | 3.21 | 3.26 | 
+| R² | 0.86 | 0.86 | 
+| mean_resid | 0.021 | 0.014 |
+| med_resid | -0.10 | -0.11 |
+| std_resid | 3.21 | 3.26 |
+| underpred_% | 43.74 | 43.49 |
+| overpred_% | 56.25 | 56.50 |
 
 
 
