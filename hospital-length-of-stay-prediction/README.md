@@ -276,23 +276,27 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 ### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that model's predictions are on average only 1.45 days away from actual LOS. Due to its lowest RMSE, rf reflects that it has the least big errors. It also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
 
-### Random forest displays the lowest MAE, RMSE, and highest R² for training and validation sets among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
+### Random forest regressor displays the lowest MAE, RMSE, and highest R² for training and validation sets among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
 
 ### Non-linear models performed better than linear models in our results. All models are also better than the dummy regressor. 
 ### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization. The higher the alpha value the more regularization will be implemented. 
 
 
-### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
-- hgb_b at thre 0.20 showing recall 0.93. Its calibrated version is so tempting to choose showing the highest precision in the list at 0.42
-- rf_b at thre 0.30 showing recall 0.89
-- logr_b at thre 0.30 showing recall 0.89
-- dt_b at thre 0.30 showing recall 0.86
+### Other competitor models that are actually outperformed significantly by our selected models are: 
+
+| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| linr | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
+| dummy_med | 3.94 | 9.20 | -0.10 | 3.94 | 9.25 | -0.10 | 2.81 | 0 | 8.76 | 45.88 | 38.88 | 
+| dummy_mean | 4.64 | 8.76 | -2.12 | 4.64 | 8.82 | 0 | 0.012 | -2.80 | 8.76 | 29.28 | 70.71 | 
+
+- We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike the training set mean which they both approx. gave equal prediction to the validation set mean
+- However, they were both significantly outperformed by linear regression 
+
+
 ### Unfortunately, all of them show a weak precision at range of 0.18-0.20 which hgb outperforms. Also, hgb outperforms them in F1, specificity, ROC-AUC, Average precision, and Brier score. 
 
-### Other competitor models but are outperformed by hgb in most metrics are: 
-- logr thre 0.10 
-- rf thre 0.10
-- hgb_b thre 0.50
+
 
 ### All models however display good discrimination at ROC-AUC 0.88-0.89 for most models. 
 
