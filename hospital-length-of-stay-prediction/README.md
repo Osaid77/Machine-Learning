@@ -262,7 +262,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 # Results Interpretation
 
 - I prioritize RMSE due to its greater sensitivity to large errors of over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases.
-- The best models that combine lowest MAE, RMSE, and highest R² are:
+- The best models that combine lowest MAE, RMSE, and highest R² for experiment 1 are:
 
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
@@ -313,27 +313,20 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | hgb | 4.13 | 8.16 | 0.13 | 4.13 | 8.19 | 0.13 | 0.008 | -1.45 | 8.16 | 29.74 | 70.25 | 
 
 
+#### I would still choose random forest as my choice for experiment 2. However, we can see that for most models MAE and RMSE have increased significantly perhaps due to less features and information given as we decrease 13 features from experiment 1. R² also decreases significantly reflecting close to equal prediction to the validation set mean, unlike experiment 1 which performed better prediction than the mean. 
+#### Again non-linear models performed better than linear models and all outperformed dummy regressor. Ridge performed identically the same as linear regression indicating that there's no impact from regularization. 
 
 
 
-
-
-
-# Clinical deployment
-Choosing the best model depends on clinical engineering judgement and requirements like:
-- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our MAE for our selected model is 1.45 days i.e. on average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.   
-- Consequences of overpredictions and underpredictions. So, we need to know total number of under or overpredicted days that can be accommodated especially in such a sensitive case like LOS. Also, we need to know which is worse, Overprediction or underprediction? In our case there are slightly higher overpredictions than underpredictions.
-- External validation using patients from other hospitals.
-- Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
 
 
 
 # Hyperparamter Tuning
-- refit="mae" Mean Absolute Error is selected for refitting.  
+- refit="mae" Mean Absolute Error is selected for refitting. Both experiment 1 and experiment 2 use the same hyperparamters configurations.
 - The parameters of our top models that provided best scores are:
 - hgb: 'model__max_leaf_nodes': 15, 'model__max_iter': 100, 'model__learning_rate': 0.1. indicating that the higher balance is the best balance in gradient boosting for our 4 iterations in RandomizedSearchCV.
 - rf achieved best results at: 'model__n_estimators': 50, 'model__max_depth': 15. All these represent the highest values. This indicates the increase of trees and the more depth in random forests with our default minimum samples per leaf of 10, the more accurate results will be produced.
-- dt achieved best results at: 'model__max_depth': 15, 'model__min_samples_leaf': 10. This is the maximum depth and lowest samples per leaf I selected indicating that as we go with with higher depth, more learning could happen instead of overfitting. Also, preferring mixing max depth with lowest samples per leaf to learn more about the data.
+- dt achieved best results at: 'model__max_depth': 15, 'model__min_samples_leaf': 10. This is the maximum depth and lowest samples per leaf I selected indicating that as we go with with higher depth, more learning could happen instead of overfitting. Also, preferring mixing max depth with lowest samples per leaf to learn more about the data. Although experiment 2 uses min_samples_leaf 20 because it needs to see more information from the less features it has.
 - Ridge achieved best results at: 'model__alpha': 1.0. This is the highest alpha value implemented among 3 other values and it indicates the highest regularization implemented showing that linear regression models produce best results when regularized more.
 
 
@@ -343,7 +336,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # Linear regression & Ridge coef interpretation
 
-## Top and bottom features sorted by linr:
+## Top and bottom features sorted by linr for experiment 1 are:
 
 | Feature | linr_coeff | ridge_coeff |
 | :--- | :---: | ---: |
@@ -426,6 +419,33 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - Coefficients are slightly positive for both male and female, meaning both genders are slightly associated with LOS prediction i.e. gender plays a minor role in LOS prediction. However, male gender is more likely associated with LOS because it demonstrates slightly higher positive coefficients.
 - However, this is inconclusive and we still need to investigate permutation importance and tree importances. 
 
+
+
+
+### For experiment 2 coefficients, we have these top and bottom features sorted by linr:
+
+| Feature | linr_coeff | ridge_coeff |
+| :--- | :---: | ---: |
+| categorical__Type of Admission_Not Available | 2.179 | 2.196 |
+| high_cardinality__Permanent Facility Id | 1.129 | 1.129 | 
+| categorical__Zip Code_139 | 0.929 | 0.929 | 
+| categorical__Zip Code_138 | 0.811 | 0.811 | 
+| categorical__Type of Admission_Trauma | 0.624 | 0.623 | 
+| ordinal__Age Group | 0.609 | 0.609 | 
+| categorical__Type of Admission_Urgent | 0.597 | 0.597 | 
+| categorical__Health Service Area_Southern Tier | -0.613 | -0.613 | 
+| categorical__Zip Code_145 | -0.834 | -0.834 | 
+| numerical__Birth Weight | -1.152 | -1.152 | 
+| categorical__Type of Admission_Elective | -1.425 | -1.425 | 
+| categorical__Type of Admission_Newborn | -1.716 | -1.715 | 
+
+- Correlation score between linr & ridge is 0.9999 which indicates near identical coefficients. Again categorical features dominate the seen even in this experiment of only 13 features. Also noted is a big gender difference in experiment 2:
+
+                 linr_coef       ridge_coef
+      Male         0.545            0.544
+      Female      -0.272           -0.273
+
+- Males are associated with LOS. Meanwhile, females are not associated with it. 
 
 
 
@@ -535,6 +555,16 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 - Based on the results shown, we can see that testing and validation are pretty similar supporting consistency of results and good generalization with unseen patients within the same dataset.
 - External validation however is still required before considering clinical deployment.
+
+
+
+
+# Clinical deployment
+Choosing the best model depends on clinical engineering judgement and requirements like:
+- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our MAE for our selected model is 1.45 days i.e. on average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.   
+- Consequences of overpredictions and underpredictions. So, we need to know total number of under or overpredicted days that can be accommodated especially in such a sensitive case like LOS. Also, we need to know which is worse, Overprediction or underprediction? In our case there are slightly higher overpredictions than underpredictions.
+- External validation using patients from other hospitals.
+- Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
 
 
 
