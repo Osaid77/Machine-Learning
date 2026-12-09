@@ -304,8 +304,9 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 ### Experiment 2: Admission-time prediction 
 - All the above was for experiment 1 retrospective analysis. Let's look at experiment 2 prediction by admission time features results:
+
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | ridge | 4.38 | 8.39 | 0.08 | 4.39 | 8.43 | 0.08 | 0.01 | -1.77 | 8.39 | 31.67 | 68.32 | 
 | dt | 4.10 | 8.16 | 0.13 | 4.07 | 8.13 | 0.14 | -0.004 | -1.27 | 8.16 | 31.24 | 68.75 | 
 | rf | 4.06 | 8.11 | 0.14 | 4.05 | 8.11 | 0.15 | 0.01 | -1.32 | 8.11 | 30.58 | 69.41 | 
