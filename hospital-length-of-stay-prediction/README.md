@@ -439,7 +439,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | categorical__Type of Admission_Elective | -1.425 | -1.425 | 
 | categorical__Type of Admission_Newborn | -1.716 | -1.715 | 
 
-- Correlation score between linr & ridge in experiment 2 is 0.9999 which indicates near identical coefficients. Again categorical features dominate the seen even in this experiment of only 13 features. Also noted is a big gender difference in experiment 2:
+- Correlation score between linr & ridge in experiment 2 is 0.9999 which indicates near identical coefficients. Again categorical features dominate the seen even in this experiment of only 13 features. No conflicting features exist where a feature is positive for a model and negative for the other model. Also noted is a big gender difference in experiment 2:
 
                  linr_coef       ridge_coef
       Male         0.545            0.544
