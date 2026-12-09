@@ -325,37 +325,36 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-# Linear regression coef interpretation
+# Linear regression & Ridge coef interpretation
 
-## Top and bottom features sorted by logr:
+## Top and bottom features sorted by linr:
 
-| Feature | logr_coeff | logr_b_coeff |
+| Feature | linr_coeff | ridge_coeff |
 | :--- | :---: | ---: |
-| high_cardinality__apache_3j_diagnosis_401.01 | 0.725 | 0.756 |
-| high_cardinality__apache_3j_diagnosis_202.01 | 0.679 | 0.798 | 
-| high_cardinality__apache_3j_diagnosis_102.01 | 0.664 | 0.858 | 
-| binary__ventilated_apache | 0.594 | 0.583 | 
-| binary__solid_tumor_with_metastasis | 0.549 | 0.595 | 
-| high_cardinality__apache_3j_diagnosis_306.01 | -0.511 | -0.688 | 
-| binary__elective_surgery | -0.529 | -0.546 | 
-| high_cardinality__apache_3j_diagnosis_410.01 | -0.564 | -0.595 |
-| high_cardinality__apache_3j_diagnosis_1206.03 | -0.599 | -0.719 |
-| high_cardinality__apache_3j_diagnosis_407.01 | -0.728 | -0.689 |
+| categorical__APR MDC Description_MENTAL DISEASES AND DISORDERS | 3.615 | 3.615 |
+| categorical__Payment Typology 3_Department of Corrections | 3.552 | 3.350 | 
+| numerical__Total Costs | 3.344 | 3.344 | 
+| categorical__Patient Disposition_Psychiatric Hospital or Unit of Hosp | 2.243 | 2.242 | 
+| numerical__Total Charges | 2.050 | 2.050 | 
+| categorical__Patient Disposition_Skilled Nursing Home | 1.915 | 1.914 | 
+| categorical__APR MDC Description_ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS | 1.755 | 1.755 | 
+| categorical__APR MDC Description_PREGNANCY, CHILDBIRTH AND THE PUERPERIUM | 1.700 | 1.699 | 
+| APR MDC Description_NEWBORNS AND OTHER NEONATES WITH CONDTN ORIG IN PERINATAL PERIOD | 1.606 | 1.605 | 
+| categorical__Patient Disposition_Hosp Basd Medicare Approved Swing Bed | 1.279 | 1.277 | 
+| categorical__Health Service Area_Long Island | -1.345 | -1.344 |
+| categorical__APR MDC Description_MULTIPLE SIGNIFICANT TRAUMA | -1.352 | -1.352 |
+| categorical__Patient Disposition_Short-term Hospital | -1.410 | -1.410 |
+| categorical__APR MDC Description_BURNS | -1.414 | -1.413 |
+| categorical__Health Service Area_New York City | -1.512 | -1.511 |
+| categorical__Patient Disposition_Expired | -1.848 | -1.849 |
+| categorical__Patient Disposition_Critical Access Hospital | -2.054 | -2.043 |
+| categorical__Patient Disposition_Left Against Medical Advice | -2.087 | -2.087 |
+| categorical__APR MDC Description_LYMPHATIC, HEMATOPOIETIC, OTHER MALIGNANCIES, CHEMOTHERAPY AND RADIOTHERAPY | -2.304 | -2.304 |
 
-## Top and bottom features sorted by logr_b:
+## Top and bottom features sorted by Ridge are identical to sorting by linr
 
-| Feature | logr_coeff | logr_b_coeff |
-| :--- | :---: | ---: |
-| high_cardinality__apache_3j_diagnosis_102.01 | 0.664 | 0.858 |
-| high_cardinality__apache_3j_diagnosis_202.01 | 0.679 | 0.798 | 
-| high_cardinality__apache_3j_diagnosis_401.01 | 0.725 | 0.756 | 
-| high_cardinality__apache_3j_diagnosis_nan | 0.326 | 0.641 | 
-| high_cardinality__apache_3j_diagnosis_1204.02 | 0.370 | 0.614 | 
-| high_cardinality__apache_3j_diagnosis_306.01 | -0.511 | -0.688 | 
-| high_cardinality__apache_3j_diagnosis_407.01 | -0.728 | -0.689 | 
-| high_cardinality__apache_3j_diagnosis_1206.03 | -0.599 | -0.719 |
-| high_cardinality__apache_3j_diagnosis_1207.01 | -0.508 | -0.733 |
-| high_cardinality__apache_3j_diagnosis_209.01 | -0.414 | -0.805 |
+
+
 
 - high_cardinality__apache_3j_diagnosis_401.01: intracranial haemorrhage or haematoma
 - high_cardinality__apache_3j_diagnosis_202.01: Respiratory arrest
