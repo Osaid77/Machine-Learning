@@ -276,16 +276,16 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 #### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that model's predictions are on average only 1.45 days away from actual LOS. Due to its lowest RMSE, rf reflects that it has the least big errors. Higher RMSE means more big errors as RMSE squares big errors and punishes them
 
-#### It also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
+#### random forest also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
 
 
 
 ### Random forest regressor displays the lowest MAE, RMSE, and highest R² for training and validation sets among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
 
-### Non-linear models performed better than linear models in our results. Also, all models outperfom the dummy regressors. 
+#### Non-linear models performed better than linear models in our results. Also, all models outperfom the dummy regressors. 
 ### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization in Ridge. The higher the alpha value the more regularization will be implemented. 
 
-### Tree and ensemble models however display very similar performance across metrics, they differ only in decimal values. Underprediction and overprediction are also close to identical across these models. Overprediction percentage however is more than underprediction percentage by approx. 55% overprediction and 45% underprediction.
+#### Tree and ensemble models however display very similar performance across metrics, they differ only in decimal values. Underprediction and overprediction are also close to identical across these models. Overprediction percentage however is more than underprediction percentage by approx. 55% overprediction and 45% underprediction.
 
 
 
@@ -305,21 +305,23 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Clinical deployment
 Choosing the best model depends on clinical engineering judgement and requirements like:
-- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our MAE for our selected model is 1.45 days i.e. average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.   
-- Consequences of overpredictions and underpredictions. So, we need to know total number of under or overpredicted days that can be accommodated especially in such a sensitive case like LOS.
+- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our MAE for our selected model is 1.45 days i.e. on average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.   
+- Consequences of overpredictions and underpredictions. So, we need to know total number of under or overpredicted days that can be accommodated especially in such a sensitive case like LOS. Also, we need to know which is worse, Overprediction or underprediction? In our case there are slightly higher overpredictions than underpredictions.
 - External validation using patients from other hospitals.
 - Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
 
 
 
 # Hyperparamter Tuning
-- refit="ap" average precision is selected for refitting.  
+- refit="mae" Mean Absolute Error is selected for refitting.  
 - The parameters of our top models that provided best scores are:
-- hgb threshold 0.10: 'model__max_leaf_nodes': 30, 'model__max_iter': 150, 'model__learning_rate': 0.05. indicating that the middle balance is the best balance in gradient boosting for our 10 iterations in RandomizedSearchCV.
-- All other hgb original & calibrated achieved best results at: 'model__max_leaf_nodes': 20, 'model__max_iter': 100, 'model__learning_rate': 0.1. indicating the best balance is also the middle balance.
-- rf models all achieved best results at: 'model__n_estimators': 200, 'model__min_samples_leaf': 10, 'model__max_depth': 15. All these represent the highest values except min_samples_leaf which is the lowest value tested. This indicates the increase of trees and the more depth in rf with low minimum samples per leaf, the more accurate results will be produced.
-- Most dt models all achieved best results at: 'model__max_depth': 5, 'model__min_samples_leaf': 20. This is the lowest depth and highest samples per leaf in all decision tree models for both metrics indicating that as we go with with high depth, overfitting could happen. Also, preferring mixing low depth with highest samples per leaf to learn more about the data.
-- All logr models  achieved best results at: 'model__C': 0.1. This is the smallest C value implemented and it indicates the highest regularization implemented showing that all logistic regression models produce best results when regularized more.
+- hgb: 'model__max_leaf_nodes': 15, 'model__max_iter': 100, 'model__learning_rate': 0.1. indicating that the higher balance is the best balance in gradient boosting for our 4 iterations in RandomizedSearchCV.
+- rf achieved best results at: 'model__n_estimators': 50, 'model__max_depth': 15. All these represent the highest values. This indicates the increase of trees and the more depth in random forests with our default minimum samples per leaf of 10, the more accurate results will be produced.
+- dt achieved best results at: 'model__max_depth': 15, 'model__min_samples_leaf': 10. This is the maximum depth and lowest samples per leaf I selected indicating that as we go with with higher depth, more learning could happen instead of overfitting. Also, preferring mixing max depth with lowest samples per leaf to learn more about the data.
+- Ridge achieved best results at: 'model__alpha': 1.0. This is the highest alpha value implemented among 3 other values and it indicates the highest regularization implemented showing that linear regression models produce best results when regularized more.
+
+
+
 
 
 
