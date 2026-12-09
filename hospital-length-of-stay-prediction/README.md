@@ -272,42 +272,41 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 
-### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. When looking at training & validation metrics, we can see that no overfitting occured at any metric. Also, this indicates good generalisation on unseen data within the same dataset.
+### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. When looking at training & validation metrics, we can see that no overfitting occured at any metric. Also, this indicates good generalisation on unseen data within the same dataset of +2 million records.
 
-### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that model's predictions are on average only 1.45 days away from actual LOS. Due to its lowest RMSE, rf reflects that it has the least big errors. It also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
+#### The choice here is difficult because there are many good models with tempting low RMSE values but one that stands out is the random forest as the most promising. MAE of 1.45 tells us that model's predictions are on average only 1.45 days away from actual LOS. Due to its lowest RMSE, rf reflects that it has the least big errors. Higher RMSE means more big errors as RMSE squares big errors and punishes them
+
+#### It also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
+
+
 
 ### Random forest regressor displays the lowest MAE, RMSE, and highest R² for training and validation sets among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
 
-### Non-linear models performed better than linear models in our results. All models are also better than the dummy regressor. 
-### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization. The higher the alpha value the more regularization will be implemented. 
+### Non-linear models performed better than linear models in our results. Also, all models outperfom the dummy regressors. 
+### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization in Ridge. The higher the alpha value the more regularization will be implemented. 
+
+### Tree and ensemble models however display very similar performance across metrics, they differ only in decimal values. Underprediction and overprediction are also close to identical across these models. Overprediction percentage however is more than underprediction percentage by approx. 55% overprediction and 45% underprediction.
+
 
 
 ### Other competitor models that are actually outperformed significantly by our selected models are: 
 
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| lin_reg | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
-| dummy_med | 3.94 | 9.20 | -0.10 | 3.94 | 9.25 | -0.10 | 2.81 | 0 | 8.76 | 45.88 | 38.88 | 
+| linr_reg | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
+| dummy_med | 3.94 | 9.20 | -0.10 | 3.94 | 9.25 | -0.10 | 2.81 | 0 | 8.76 | 45.88 | 38.82 | 
 | dummy_mean | 4.64 | 8.76 | -2.12 | 4.64 | 8.82 | 0 | 0.012 | -2.80 | 8.76 | 29.28 | 70.71 | 
 
-- We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike R² of training set R²_T mean which they both approx. gave equal prediction to the training set mean demonstarted by 0 R² in the training set R²_T. Also, they both don't demonstrate overfitting 
-- However, they were both significantly outperformed by linear regression which shows an identical performance to the Ridge as discussed earlier 
+- We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike R² of training set (R²_T), which they both approx. gave equal prediction to the training set mean demonstarted by 0 R² in the training set R². They both however don't demonstrate overfitting 
+- They were both significantly outperformed by linear regression which shows an identical performance to the Ridge as discussed earlier 
 
-
-### Unfortunately, all of them show a weak precision at range of 0.18-0.20 which hgb outperforms. Also, hgb outperforms them in F1, specificity, ROC-AUC, Average precision, and Brier score. 
-
-
-
-### All models however display good discrimination at ROC-AUC 0.88-0.89 for most models. 
-
-### Dummy classifier was outperformed by all our models. Even though it displayed accuracy of 0.914 which is one of the highest accuracies among all models, it showed 0 recall and precision with 0.50 ROC-AUC which is also the lowest. That's why accuracy alone is misleading when interpreted alone. 
 
 
 
 # Clinical deployment
 Choosing the best model depends on clinical engineering judgement and requirements like:
-- highest accepted Positive alerts number that combines TP and FP, we need to understand what makes an alert fatigue from excessive FP alerts.
-- Consequences of missing TP cases i.e. higher FN cases. So, we need to know total number of missed positive cases that can be accommodated especially in such a sensitive case like mortality.
+- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our MAE for our selected model is 1.45 days i.e. average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.   
+- Consequences of overpredictions and underpredictions. So, we need to know total number of under or overpredicted days that can be accommodated especially in such a sensitive case like LOS.
 - External validation using patients from other hospitals.
 - Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
 
