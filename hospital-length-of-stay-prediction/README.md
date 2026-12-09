@@ -406,7 +406,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - INFECTIOUS AND PARASITIC DISEASES, SYSTEMIC OR UNSPECIFIED SITES
 - Type of Admission: Trauma
 
-#### Notice that all those features are categorical features.
+#### Notice that all those features are categorical features. Also, it's worth mentioning that there are no conflicting features where they're positive for linr and negative for ridge or vice versa. 
 
 
 
@@ -422,7 +422,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 
-### For experiment 2 coefficients, we have these top and bottom features sorted by linr:
+## For experiment 2 coefficients, we have these top and bottom features sorted by linr:
 
 | Feature | linr_coeff | ridge_coeff |
 | :--- | :---: | ---: |
@@ -439,7 +439,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | categorical__Type of Admission_Elective | -1.425 | -1.425 | 
 | categorical__Type of Admission_Newborn | -1.716 | -1.715 | 
 
-- Correlation score between linr & ridge is 0.9999 which indicates near identical coefficients. Again categorical features dominate the seen even in this experiment of only 13 features. Also noted is a big gender difference in experiment 2:
+- Correlation score between linr & ridge in experiment 2 is 0.9999 which indicates near identical coefficients. Again categorical features dominate the seen even in this experiment of only 13 features. Also noted is a big gender difference in experiment 2:
 
                  linr_coef       ridge_coef
       Male         0.545            0.544
