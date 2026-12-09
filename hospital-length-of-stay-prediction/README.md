@@ -32,7 +32,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 - Total Features in the dataset: 33 including the target and the identifiers
 - Examined each of the 33 features based on which ones are appropriate from clinical sense perspective, value counts, nunique, missingness percentage, skewness, equality, correlation, and mode i.e. most frequent category for each feature. Only kept the most relevant features for predictions.
 
-- Features used in this project are 31 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, statistics, scores, severity of illness, and diagnoses.
+- Features used in this project are 26 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, statistics, scores, severity of illness, and diagnoses.
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
@@ -339,7 +339,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | categorical__Patient Disposition_Skilled Nursing Home | 1.915 | 1.914 | 
 | categorical__APR MDC Description_ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS | 1.755 | 1.755 | 
 | categorical__APR MDC Description_PREGNANCY, CHILDBIRTH AND THE PUERPERIUM | 1.700 | 1.699 | 
-| APR MDC Description_NEWBORNS AND OTHER NEONATES WITH CONDTN ORIG IN PERINATAL PERIOD | 1.606 | 1.605 | 
+| categorical__APR MDC Description_NEWBORNS AND OTHER NEONATES WITH CONDTN ORIG IN PERINATAL PERIOD | 1.606 | 1.605 | 
 | categorical__Patient Disposition_Hosp Basd Medicare Approved Swing Bed | 1.279 | 1.277 | 
 | categorical__Health Service Area_Long Island | -1.345 | -1.344 |
 | categorical__APR MDC Description_MULTIPLE SIGNIFICANT TRAUMA | -1.352 | -1.352 |
@@ -351,128 +351,64 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | categorical__Patient Disposition_Left Against Medical Advice | -2.087 | -2.087 |
 | categorical__APR MDC Description_LYMPHATIC, HEMATOPOIETIC, OTHER MALIGNANCIES, CHEMOTHERAPY AND RADIOTHERAPY | -2.304 | -2.304 |
 
-## Top and bottom features sorted by Ridge are identical to sorting by linr
+### Top and bottom features sorted by Ridge are identical to sorting by linr
 
 
+### Among all 26 features including demographic, statistics, severity of illness, diagnoses and others, categorical features share the highest percentage & extremely dominated linear regression & ridge ranking especially the features "APR MDC Description" and "Patient Disposition". Also, there is an extreme correlation between linr & ridge with a correlation score of 0.999 which is very strong correlation.
 
 
-- high_cardinality__apache_3j_diagnosis_401.01: intracranial haemorrhage or haematoma
-- high_cardinality__apache_3j_diagnosis_202.01: Respiratory arrest
-- high_cardinality__apache_3j_diagnosis_102.01: Cardiac arrest
-- high_cardinality__apache_3j_diagnosis_306.01: Bleeding, lower GI
-- high_cardinality__apache_3j_diagnosis_410.01: Coma/change in level of consciousness
-- high_cardinality__apache_3j_diagnosis_1206.03: Coronary Artery Bypass Graft (CABG) with single valve repair or replacement
-- high_cardinality__apache_3j_diagnosis_407.01: Seizures (primary - no structural brain disease)
-- high_cardinality__apache_3j_diagnosis_nan: Missing/unrecorded diagnosis
-- high_cardinality__apache_3j_diagnosis_1204.02: Aneurysm, thoracic
-- high_cardinality__apache_3j_diagnosis_1207.01: Coronary artery bypass graft (CABG) with valve repair or replacement
-- high_cardinality__apache_3j_diagnosis_209.01: Asthma
+### Top positive features for linr & ridge in order are:
 
-### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr and the correlation score is 0.922 which is very strong correlation.
+- Mental diseases & disorders
+- Payment type department of correction
+- Total costs
+- Patient disposition to psychiatric Hospital or Unit of Hosp
+- Total charges
+- Patient disposition to skilled Nursing Home
+- ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS
+- PREGNANCY, CHILDBIRTH AND THE PUERPERIUM
+- NEWBORNS AND OTHER NEONATES WITH CONDTN ORIG IN PERINATAL PERIOD
+- It means they're associated with our target regression of LOS the most holding other features constant. As these features exist, so is the chance of mortality. The higher the coefficient number is, the more association with LOS. The lower the number is, the lower association.
 
-### logr top positive diagnoses in order are:
-
-- intracranial haemorrhage
-- respiratory arrest
-- cardiac arrest
-- ventilated apache/receiving ventilation
-- tumor with metastasis
-- It means they're associated with our target class of in-hospital mortality the most holding other features constant. As these features exist, so is the chance of mortality. The higher the number is, the more association with mortality. The lower the number is, the lower association.
 
   
-### logr top negative diagnoses in order are:
+### Top negative features for linr & ridge in order are:
 
-- seizure without structural brain disease
-- Coronary Artery Bypass Graft (CABG) with single valve repair or replacement
-- Coma/change in level of consciousness
-- elective/non-urgent surgery
-- bleeding/lower GI
-- Meaning they're the least associated with our target class of in-hospital mortality holding other features contant. The more negative the number is, the less the association with mortality. The less negative the number is, the less is the association. 
-
-#### logr_b top positive diagnoses are cardiac arrest, respiratory arrest, intracranial hemorrhage, Missing/unrecorded diagnosis, and Aneurysm, thoracic.
-#### logr_b top negative diagnoses are Asthma, Coronary artery bypass graft (CABG) with valve repair or replacement, CABG with single valve repair or replacement, Seizures without structural brain disease, Bleeding lower GI.
-
-  
-## Although both models share an extreme correlation in positive and negative features. However, they disagree on some features such as:
-
-| Feature | logr_coeff | logr_b_coeff |
-| :--- | :---: | ---: |
-| numerical__missingindicator_apache_4a_hospital_death_prob | 0.078 | -0.044 |
-| numerical__hematocrit_apache | 0.063 | -0.010 | 
-| numerical__missingindicator_d1_spo2_min | 0.017 | -0.003 | 
-| numerical__h1_glucose_max | 0.015 | -0.027 | 
-| numerical__bilirubin_apache | 0.015 | -0.009 | 
-| numerical__d1_potassium_min | 0.011 | -0.009 | 
-| numerical__missingindicator_d1_wbc_min | 0.008 | -0.060 | 
-| numerical__missingindicator_d1_resprate_max | 0.007 | -0.001 | 
-| numerical__missingindicator_d1_resprate_min | 0.007 | -0.001 | 
-| categorical__gender_F | -0.321 | 0.041 | 
-| categorical__gender_M | -0.289 | 0.093 | 
-| high_cardinality__apache_3j_diagnosis_211.09 | -0.232 | 0.037 | 
-| categorical__apache_3j_bodysystem_Sepsis | -0.115 | 0.003 | 
-| categorical__hospital_admit_source_Emergency Department | -0.107 | 0.013 | 
-| numerical__missingindicator_apache_4a_icu_death_prob | -0.094 | 0.012 | 
-| numerical__apache_4a_icu_death_prob | -0.077 | 0.014 | 
-| high_cardinality__apache_3j_diagnosis_204.01 | -0.061 | 0.092 | 
-
-- high_cardinality__apache_3j_diagnosis_204.01: ARDS — Acute Respiratory Distress Syndrome / non-cardiogenic pulmonary edema
-- high_cardinality__apache_3j_diagnosis_211.09: Respiratory disorder, other
-
-### Some of the most prominent positive features for logr and negative for logr_b are:
-- hematocrit_apache
-- bilirubin_apache
-- d1_spo2_min: lowest oxygen saturation measured in first 24 hours
-- h1_glucose_max: highest glucose measured in first hour
-- d1_potassium_min: lowest potassium measured in first 24 hours
-- Those features are more likely associated with mortality for original logr but NOT associated with mortality in balanced logr. However, small sign changes close to zero may not be practically meaningful.
+- LYMPHATIC, HEMATOPOIETIC, OTHER MALIGNANCIES, CHEMOTHERAPY AND RADIOTHERAPY
+- Patient Disposition: Left Against Medical Advice
+- Patient Disposition: Critical Access Hospital
+- Patient Disposition: Expired
+- Health Service Area: New York City
+- BURNS
+- Short-term Hospital
+- Area_Long Island
+- Meaning they're the least associated with our target regression of LOS holding other features constant. The more negative the number is, the less the association with LOS. The less negative the number is, the less is the association. 
 
 
-### Some of the most prominent negative features for logr and positive for logr_b are:
-- ARDS — Acute Respiratory Distress Syndrome / non-cardiogenic pulmonary edema
-- hospital_admit_source_Emergency Department
-- apache_3j_bodysystem_Sepsis: diagnosed as sepsis case
-- Respiratory disorder, other.
-- Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
+#### Other positive features agreed on by both models are: 
+- Medicare Cert Long Term Care Hospital
+- Patient Disposition_Hospice - Home
+- Health Service Area_Southern Tier
+- Type of Admission_Newborn, DISEASES AND DISORDERS OF THE FEMALE REPRODUCTIVE SYSTEM
+
+#### Other negative features agreed on by both models are:
+- Patient Disposition: Home or Self Care
+- DISEASES AND DISORDERS OF THE CIRCULATORY SYSTEM
+- INFECTIOUS AND PARASITIC DISEASES, SYSTEMIC OR UNSPECIFIED SITES
+- Type of Admission: Trauma
+
+#### Notice that all those features are categorical features.
+
+
 
 
 ### Gender difference is as follows:
-- Original logr: negative for both male and female, meaning neither genders is associated with increased mortality i.e. gender doesn't play a role in mortality prediction. However, male gender is more likely associated with mortality because it demonstrates less negative coefficient. 
-- Balanced logr: positive for both male and female, meaning both genders are associated with increased mortality i.e. gender plays a role in mortality prediction. However, male gender is more like associated with mortality because it demonstrates higher positive value.
+               linr_coef       ridge_coef
+    Male         0.222            0.222
+    Female       0.196            0.169
+
+- Coefficients are slightly positive for both male and female, meaning both genders are slightly associated with LOS prediction i.e. gender plays a minor role in LOS prediction. However, male gender is more likely associated with LOS because it demonstrates slightly higher positive coefficients.
 - However, this is inconclusive and we still need to investigate permutation importance and tree importances. 
-
-
-### Intracranial haemorrhage, respiratory arrest, cardiac arrest are the top 3 highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of mortality does.
-
-### Other features agreed on the most by the balanced and original models that also contribute to our positive target class are: 
-- ventilated_apache: whether the patient received ventilation or not
-- solid_tumor_with_metastasis: binary
-- Subdural/Epidural haematoma
-- Acute hepatic failure
-- Subarachnoid haemorrhage / intracranial aneurysm
-- Head (CNS) only trauma
-- arf_apache: Acute renal failure in first 24 hours of hospital admission
-- immunosuppression: binary feature
-- Head trauma +/- multi trauma
-- Acid-Base / electrolyte disturbance
-
-#### Notice that all those features are mostly derived from the high cardinality "apache_3j_diagnosis" feature. The presence of any of these reflects the most association with mortality.
-
-
-### On the other hand, the most negative features agreed on by both original and balanced logr are:
-- Seizures (primary-no structural brain disease)
-- Coma/change in level of consciousness
-- elective_surgery: Binary whether the patient was admitted for elective surgery
-- Bleeding, lower GI: like hemorrhoids, anal fistula/fissure
-- CABG alone, coronary artery bypass grafting
-- icu_admit_source_Operating Room / Recovery
-- Bleeding, upper GI: like Peptic ulcer disease
-- Asthma
-- Carbon monoxide, arsenic, or cyanide poisoning
-- Diabetic ketoacidosis (DKA)
-
-#### These features are the least associated with in-hospital mortality and they all belong to the high cardinality "apache_3j_diagnosis" feature. 
-
-
 
 
 
