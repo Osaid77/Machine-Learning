@@ -449,18 +449,19 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | Patient Disposition | 0.18 | 0.18 | 0.06 | 0.06 | 0.10 |
 | APR DRG Description | 0.13 | 0.13 | 0.20 | 0.15 | 0.15 |
 | APR Medical Surgical Description | 0.03 | 0.03 | 0.47 | 0.45 | 0.34 |
-| APR Medical Surgical Description | 0.03 | 0.03 | 0.47 | 0.45 | 0.34 |
 
-These are the means for MAE. Next I show the mean for RMSE:
+These are the means for MAE and all have negligeble std. Next I show the mean for RMSE:
+| Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
+| :--- | :---: | :---: | :---: | :---: | ---: |
+| Total charges | 0.74 | 0.74 | 1.83 | 2.03 | 1.93 |
+| Total costs | 1.75 | 1.75 | 6.82 | 5.00 | 4.51 |
+| Health Service Area | 0.13 | 0.13 | 1.14 | 0.47 | 0.54 |
+| APR MDC Description | 0.227 | 0.227 | 1.08 | 0.68 | 0.68 |
+| APR DRG Description | 0.17 | 0.17 | 0.39 | 0.27 | 0.23 |
 
 
 
 
-- logr + logr_b: age - apache_4a_hospital_death_prob - h1_mbp_noninvasive_min - d1_bun_max - d1_hemaglobin_min - apache_3j_diagnosis - d1_mbp_min 
-- dt + dt_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - d1_spo2_min - d1_lactate_max 
-- rf + rf_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache 
-- hgb + hgb_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache - d1_spo2_min
-- hgb is our model of choice and it uses apache_4a_hospital_death_prob the most for permutation importance. It's more important than any other individual feature. 
 
 
 #### However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
