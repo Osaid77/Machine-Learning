@@ -368,7 +368,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS
 - PREGNANCY, CHILDBIRTH AND THE PUERPERIUM
 - NEWBORNS AND OTHER NEONATES WITH CONDTN ORIG IN PERINATAL PERIOD
-- It means they're associated with our target regression of LOS the most holding other features constant. As these features exist, so is the chance of mortality. The higher the coefficient number is, the more association with LOS. The lower the number is, the lower association.
+- It means they're associated with our target regression of LOS the most holding other features constant. As these features exist, so is LOS prediction. The higher the coefficient number is, the more association with LOS. The lower the number is, the lower association.
 
 
   
@@ -413,7 +413,9 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-# Decision trees and random forests feature importances
+
+
+# Decision trees and random forests regressors feature importances
 
 #### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They both use these same features set the most:
 - apache_4a_icu_death_prob: probabilistic prediction of in ICU mortality for the patient based on Apache 4a. Original decision tree gives it 0.445 feature importance for homogenity.
