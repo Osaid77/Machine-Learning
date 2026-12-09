@@ -286,12 +286,12 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| linr | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
+| lin_reg | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
 | dummy_med | 3.94 | 9.20 | -0.10 | 3.94 | 9.25 | -0.10 | 2.81 | 0 | 8.76 | 45.88 | 38.88 | 
 | dummy_mean | 4.64 | 8.76 | -2.12 | 4.64 | 8.82 | 0 | 0.012 | -2.80 | 8.76 | 29.28 | 70.71 | 
 
 - We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike the training set mean which they both approx. gave equal prediction to the validation set mean
-- However, they were both significantly outperformed by linear regression 
+- However, they were both significantly outperformed by linear regression which shows an identical performance to the Ridge as discussed earlier 
 
 
 ### Unfortunately, all of them show a weak precision at range of 0.18-0.20 which hgb outperforms. Also, hgb outperforms them in F1, specificity, ROC-AUC, Average precision, and Brier score. 
