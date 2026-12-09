@@ -415,47 +415,29 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
+
 # Decision trees and random forests regressors feature importances
 
-#### Original and balanced decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. They both use these same features set the most:
-- apache_4a_icu_death_prob: probabilistic prediction of in ICU mortality for the patient based on Apache 4a. Original decision tree gives it 0.445 feature importance for homogenity.
-- apache_4a_hospital_death_prob: probabilistic prediction of in-hospital mortality based on Apache 4a. Balanced decision tree gives it 0.793 feature importance for homogenity.
-- d1_lactate_max: Highest lactate concentration in first 24 hours.
-- d1_heartrate_min: Lowest heart rate in first 24 hours.
-- d1_spo2_min: Lowest o2 saturation in first 24 hours.
-- d1_temp_max: Highest temperature recorded in first 24 hours.
-- d1_sysbp_min: Lowest systolic bp recorded in first 24 hours.
+#### decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. Correlation score is 0.898 which indicates very strong correlation. They both use these same features set the most:
 
-
-#### Original and balanced random forest models use the same features above for purity & homogeneity and even other features including:
-- numerical__d1_sysbp_noninvasive_min: Lowest systolic blood pressure in first 24 hours, non-invasively measured
-- numerical__d1_sysbp_min: Lowest systolic blood pressure during in first 24 hours, either non-invasively or invasively measured
-- d1_arterial_ph_min: Lowest arterial pH in first 24 hours
-- gcs_motor_apache: motor component of the Glasgow Coma Scale
-
-
-| Model | Feature | Tree importance |
+| Feature | dt_imp | rf_imp |
 | :--- | :---: | ---: |
-| dt | apache_4a_icu_death_prob | 0.445 |
-| dt_b | apache_4a_icu_death_prob | 0.058 |
-| rf | apache_4a_icu_death_prob | 0.083 |
-| rf_b | apache_4a_icu_death_prob | 0.091 |
-| dt | apache_4a_hospital_death_prob | 0.143 |
-| dt_b | apache_4a_hospital_death_prob | 0.793 |
-| rf | apache_4a_hospital_death_prob | 0.092 |
-| rf_b | apache_4a_hospital_death_prob | 0.093 |
+| numerical__Total Costs | 0.686 | 0.441 |
+| categorical__APR MDC Description_MENTAL DISEASES AND DISORDERS | 0.042 | 0.037 | 
+| high_cardinality__APR DRG Description | 0.040 | 0.050 | 
+| numerical__Total Charges | 0.038 | 0.244 | 
+| high_cardinality__Permanent Facility Id | 0.033 | 0.022 | 
+| high_cardinality__Operating Certificate Number | 0.027 | 0.027 | 
+| categorical__Type of Admission_Elective | 0.011 | 0.010 |
 
-We can see how the balanced dt model relies on apache_4a_hospital_death_prob the most for purity, and original dt relies the most on apache_4a_icu_death_prob. Meanwhile, original and balanced rf rely on many features for purity and both of these features are relied on a little for their purity. 
-
-
-
-
+- Some of these features aren't assuring as they indicate overfitting and inability of the model to generalize well. Those features include: facility_id, operating certificate number.
+- However, we cannot judge generalization until we first see the performance of our selected model on the testing set and validate it on external data. It's worth mentioning that there are great features to lower impurity such as total_costs, total_charges, mental diseases, and elective visits who actually hold the majority share in impurity reduction.
 
 
 
 # Permutation importances
 
-### ROC-AUC is used to measure performance changes between original validation ROC-AUC and mean shuffled ROC-AUC. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for ranking positive from negative classes including:
+### MAE and RMSE are used to measure performance changes between original validation MAE and RMSE and mean shuffled MAE and RMSE. All models linear regression, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error and Minimising large prediction errors:
 - logr + logr_b: age - apache_4a_hospital_death_prob - h1_mbp_noninvasive_min - d1_bun_max - d1_hemaglobin_min - apache_3j_diagnosis - d1_mbp_min 
 - dt + dt_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - d1_spo2_min - d1_lactate_max 
 - rf + rf_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache 
@@ -480,6 +462,20 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 
 
 #### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
+
+
+
+
+- Correlation score between linr & ridge MAE: 0.9999999706598232
+- Correlation score between linr & dt MAE: 0.9028148243697459
+- Correlation score between dt & rf MAE: 0.9924812395825069
+- Correlation score between rf & hgb MAE: 0.998115819910078
+____________________________________________
+____________________________________________
+- Correlation score between linr & ridge RMSE: 0.9999999967000752
+- Correlation score between linr & dt RMSE: 0.9644480512436515
+- Correlation score between dt & rf RMSE: 0.9835522041942674
+- Correlation score between rf & hgb RMSE: 0.9985343621614955
 
 
 
