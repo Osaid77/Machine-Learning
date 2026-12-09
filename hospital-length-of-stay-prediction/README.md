@@ -435,9 +435,18 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
+
+
 # Permutation importances
 
-### MAE and RMSE are used to measure performance changes between original validation MAE and RMSE and mean shuffled MAE and RMSE. All models linear regression, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error and Minimising large prediction errors:
+### MAE and RMSE are used to measure performance changes between original validation MAE and RMSE and mean shuffled MAE and RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error and Minimising large prediction errors:
+| Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
+| :--- | :---: | :---: | :---: | :---: | ---: |
+| Total charges | 0.44 | 0.44 | 0.93 | 1.00 | 0.96 |
+
+
+
+
 - logr + logr_b: age - apache_4a_hospital_death_prob - h1_mbp_noninvasive_min - d1_bun_max - d1_hemaglobin_min - apache_3j_diagnosis - d1_mbp_min 
 - dt + dt_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - d1_spo2_min - d1_lactate_max 
 - rf + rf_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache 
@@ -466,16 +475,18 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-- Correlation score between linr & ridge MAE: 0.9999999706598232
-- Correlation score between linr & dt MAE: 0.9028148243697459
-- Correlation score between dt & rf MAE: 0.9924812395825069
-- Correlation score between rf & hgb MAE: 0.998115819910078
+- Correlation score between linr & ridge MAE: 0.999
+- Correlation score between linr & dt MAE: 0.902
+- Correlation score between dt & rf MAE: 0.992
+- Correlation score between rf & hgb MAE: 0.998
+- This indicated extreme correlation among models in MAE to minimize average absolute error
 ____________________________________________
-____________________________________________
-- Correlation score between linr & ridge RMSE: 0.9999999967000752
-- Correlation score between linr & dt RMSE: 0.9644480512436515
-- Correlation score between dt & rf RMSE: 0.9835522041942674
-- Correlation score between rf & hgb RMSE: 0.9985343621614955
+- Correlation score between linr & ridge RMSE: 0.999
+- Correlation score between linr & dt RMSE: 0.964
+- Correlation score between dt & rf RMSE: 0.983
+- Correlation score between rf & hgb RMSE: 0.998
+- This indicated extreme correlation among models in RMSE to minimize large prediction errors
+
 
 
 
