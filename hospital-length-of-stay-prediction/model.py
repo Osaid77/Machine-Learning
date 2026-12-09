@@ -202,8 +202,8 @@ ordinal_pipeline = Pipeline([
     ("imputer", SimpleImputer(strategy="most_frequent")),       
     ("encoder", OrdinalEncoder(categories=[                   # The order of these lists must match ordinal_features list exactly. As below
         ["0-17", "18-29", "30-49", "50-69", "70 or Older"],       # value counts in order from small/unsure to bigger
-        ["Undetermined", "Minor", "Moderate", "Major", "Extreme"],
-        ["Undetermined", "Minor", "Moderate", "Major", "Extreme"],
+        ["Undetermined", "Minor", "Moderate", "Major", "Extreme"],        # remove for experiment 2
+        ["Undetermined", "Minor", "Moderate", "Major", "Extreme"],        # remove for experiment 2
         ], handle_unknown="use_encoded_value", unknown_value=-1))
 ])
 
