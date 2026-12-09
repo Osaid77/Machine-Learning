@@ -8,7 +8,7 @@ Data is split into 70% training, 15% validation, and 15% for testing and data is
 | | Experiment 1 | Experiment 2 |
 | :--- | :---: | ---: |
 | Name | Retrospective LOS | Admission-time LOS |
-| Features | All features in the dataset incl discharge info | Only features available at admission | 
+| Features | All features in the dataset including discharge info (26 features) | Only features available at admission (13 features) | 
 | Objective | Investigate factors associated with LOS | Predict LOS at admission | 
 | Application | Retrospective analysis | Prospective clinical decision support | 
 | Relevance | Operational analytics | Predictions | 
@@ -519,9 +519,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | underpred_% | 43.74 |  |
 | overpred_% | 56.25 |  |
 
-| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| rf | 1.45 | 3.21 | 0.86 | 1.41 | 3.05 | 0.87 | 0.021 | -0.10 | 3.21 | 43.74 | 56.25 | 
+
 
 - Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
 - External validation however is still required before considering clinical deployment.
@@ -541,20 +539,17 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
  # Future improvements
  - Additional clinical predictors
+ - More computational power might allow better results
  - More feature engineering and external validation
 
 
 # Abbreviation guide
 | Abbreviation | Guide |
 | :--- | ---: |
-| logr | Logistic Regression | 
+| linr | Linear Regression | 
 | dt | Decision Tree | 
 | rf | Random Forest | 
 | hgb | Histogram Gradient Boosting |
-| _b | balanced |
-| _c | calibrated |
-| _b_c | balanced & calibrated |
 | imp | tree importances |
 | imp_m | mean permutation importance |
-| imp_std | standard deviation permutation importance |
 
