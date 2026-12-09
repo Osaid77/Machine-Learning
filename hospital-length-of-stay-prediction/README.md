@@ -439,10 +439,19 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # Permutation importances
 
-### MAE and RMSE are used to measure performance changes between original validation MAE and RMSE and mean shuffled MAE and RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error and Minimising large prediction errors:
+### MAE and RMSE are used to measure performance changes between original validation MAE and RMSE and mean shuffled MAE and RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error and Minimising large prediction errors as shown:
 | Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
 | :--- | :---: | :---: | :---: | :---: | ---: |
 | Total charges | 0.44 | 0.44 | 0.93 | 1.00 | 0.96 |
+| Total costs | 0.87 | 0.87 | 3.09 | 2.59 | 2.24 |
+| APR MDC Description | 0.40 | 0.40 | 0.36 | 0.24 | 0.23 |
+| Health Service Area | 0.25 | 0.25 | 0.62 | 0.37 | 0.32 |
+| Patient Disposition | 0.18 | 0.18 | 0.06 | 0.06 | 0.10 |
+| APR DRG Description | 0.13 | 0.13 | 0.20 | 0.15 | 0.15 |
+| APR Medical Surgical Description | 0.03 | 0.03 | 0.47 | 0.45 | 0.34 |
+| APR Medical Surgical Description | 0.03 | 0.03 | 0.47 | 0.45 | 0.34 |
+
+These are the means for MAE. Next I show the mean for RMSE:
 
 
 
