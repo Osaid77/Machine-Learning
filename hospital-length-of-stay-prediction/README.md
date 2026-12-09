@@ -41,8 +41,8 @@ Hospital LOS should be both assessed retrospectively and predicted because it as
 | Binary | 1 | Emergency Department Indicator | 
 | Ordinal | 3 | Age group, APR Severity of Illness Description, APR Risk of Mortality | 
 | High-cardinality | 7 | Hospital County, CCSR Diagnosis Description, CCSR Procedure Description | 
-| Total experiment 1 | 26 |  | 
-| Total experiment 2 | 13 |  | 
+| Total features for experiment 1 | 26 |  | 
+| Total features for experiment 2 | 13 | Removed all features unavailable by the time of admission | 
 
 
 - The complete list of selected features can be found in model.py.
@@ -264,14 +264,12 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - I prioritize RMSE due to its greater sensitivity to large errors of over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases.
 - The best models that combine lowest MAE, RMSE, and highest R² are:
 
-
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
 | ridge | 2.59 | 5.34 | 0.62 | 2.60 | 5.45 | 0.61 | 0.018 | -0.36 | 5.34 | 43.09 | 56.90 | 
 | dt | 1.53 | 3.46 | 0.84 | 1.45 | 3.09 | 0.87 | 0.015 | -0.06 | 3.46 | 43.85 | 55.19 | 
 | rf | 1.45 | 3.21 | 0.86 | 1.41 | 3.05 | 0.87 | 0.021 | -0.10 | 3.21 | 43.74 | 56.25 | 
 | hgb | 1.73 | 3.55 | 0.83 | 1.72 | 3.53 | 0.83 | 0.012 | -0.17 | 3.55 | 44.88 | 55.11 | 
-
 
 
 ### I measure metrics on both validation and training partitions. Training partitions are represented with the T letter after a metric. When looking at training & validation metrics, we can see that no overfitting occured at any metric. Also, this indicates good generalisation on unseen data within the same dataset of +2 million records.
@@ -301,6 +299,21 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 - We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike R² of training set (R²_T), which they both approx. gave equal prediction to the training set mean demonstarted by 0 R² in the training set R². They both however don't demonstrate overfitting 
 - They were both significantly outperformed by linear regression which shows an identical performance to the Ridge as discussed earlier 
+
+
+
+### Experiment 2: Admission-time prediction 
+- All the above was for experiment 1 retrospective analysis. Let's look at experiment 2 prediction by admission time features results:
+| Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| ridge | 4.38 | 8.39 | 0.08 | 4.39 | 8.43 | 0.08 | 0.01 | -1.77 | 8.39 | 31.67 | 68.32 | 
+| dt | 4.10 | 8.16 | 0.13 | 4.07 | 8.13 | 0.14 | -0.004 | -1.27 | 8.16 | 31.24 | 68.75 | 
+| rf | 4.06 | 8.11 | 0.14 | 4.05 | 8.11 | 0.15 | 0.01 | -1.32 | 8.11 | 30.58 | 69.41 | 
+| hgb | 4.13 | 8.16 | 0.13 | 4.13 | 8.19 | 0.13 | 0.008 | -1.45 | 8.16 | 29.74 | 70.25 | 
+
+
+
+
 
 
 
