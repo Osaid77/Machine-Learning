@@ -227,6 +227,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 # Installation & usage
+
 | Step | Instruction |
 | :--- | ---: |
 | 1 | Download the dataset | 
@@ -437,9 +438,12 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
+
+
 # Permutation importances
 
-### MAE and RMSE are used to measure performance changes between original validation MAE and RMSE and mean shuffled MAE and RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error and Minimising large prediction errors as shown:
+### MAE is used to measure performance changes between original validation MAE and mean shuffled MAE. Same with RMSE, original validation RMSE minus mean shuffled RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error MAE and Minimising large prediction errors RMSE. These are the permutation importances for MAE and all have negligible std as shown:
+
 | Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
 | :--- | :---: | :---: | :---: | :---: | ---: |
 | Total charges | 0.44 | 0.44 | 0.93 | 1.00 | 0.96 |
@@ -450,7 +454,15 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | APR DRG Description | 0.13 | 0.13 | 0.20 | 0.15 | 0.15 |
 | APR Medical Surgical Description | 0.03 | 0.03 | 0.47 | 0.45 | 0.34 |
 
-These are the means for MAE and all have negligeble std. Next I show the mean for RMSE:
+- These correlation scores show extreme correlation among models indicating that models use the same features for MAE permutation importance to minimize average absolute error:
+- Correlation score between linr & ridge MAE: 0.999
+- Correlation score between linr & dt MAE: 0.902
+- Correlation score between dt & rf MAE: 0.992
+- Correlation score between rf & hgb MAE: 0.998
+
+
+### Next I show the permutation importances for RMSE:
+
 | Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
 | :--- | :---: | :---: | :---: | :---: | ---: |
 | Total charges | 0.74 | 0.74 | 1.83 | 2.03 | 1.93 |
@@ -459,43 +471,32 @@ These are the means for MAE and all have negligeble std. Next I show the mean fo
 | APR MDC Description | 0.227 | 0.227 | 1.08 | 0.68 | 0.68 |
 | APR DRG Description | 0.17 | 0.17 | 0.39 | 0.27 | 0.23 |
 
-
-
-
-
-
-#### However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
-
-| Model | Feature | Tree importance | Permutation importance |
-| :--- | :---: | :---: | ---: |
-| dt | apache_4a_hospital_death_prob | 0.143 | 0.11 |
-| dt | apache_4a_icu_death_prob | 0.445 | 0.038 |
-| dt | d1_spo2_min | 0.031 | 0.006 |
-| dt | d1_lactate_max | 0.066 | 0.006 |
-| dt | age | 0.005 | 0.000 |
-| dt | ventilated_apache | 0.001 | 0.000 |
-| rf | apache_4a_hospital_death_prob | 0.092 | 0.013 |
-| rf | apache_4a_icu_death_prob | 0.083 | 0.010 |
-| rf | age | 0.010 | 0.003 |
-| rf | ventilated_apache | 0.017 | 0.003 |
-
-
-#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
-
-
-
-
-- Correlation score between linr & ridge MAE: 0.999
-- Correlation score between linr & dt MAE: 0.902
-- Correlation score between dt & rf MAE: 0.992
-- Correlation score between rf & hgb MAE: 0.998
-- This indicated extreme correlation among models in MAE to minimize average absolute error
-____________________________________________
+- Next are correlation scores among models indicating that models use the same features for RMSE permutation importance to minimize large prediction errors:
 - Correlation score between linr & ridge RMSE: 0.999
 - Correlation score between linr & dt RMSE: 0.964
 - Correlation score between dt & rf RMSE: 0.983
 - Correlation score between rf & hgb RMSE: 0.998
-- This indicated extreme correlation among models in RMSE to minimize large prediction errors
+
+
+
+#### However, there is an agreement between trees feature importance and permutation importance. So, dt and rf tree importances and permutation importances are both positive. 
+
+| Model | Feature | Tree importance | Permutation importance MAE | Permutation importance RMSE |
+| :--- | :---: | :---: | :---: | ---: |
+| dt | Total Costs | 0.686 | 3.09 | 6.82 |
+| dt | Total Charges | 0.038 | 0.93 | 1.83 | 
+| dt | APR DRG Description | 0.040 | 0.20 | 0.39 | 
+| rf | Total Costs | 0.441 | 2.59 | 5.00 | 
+| rf | Total Charges | 0.244 | 1.00 | 2.03 | 
+| rf | APR DRG Description | 0.050 | 0.15 | 0.27 | 
+
+
+#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled MAE & RMSE than the original validation MAE & RMSE. Which means shuffling the feature hurts performance because shuffling harmed these metrics and made them lower. 
+
+
+
+
+
 
 
 
