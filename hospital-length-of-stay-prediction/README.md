@@ -1,6 +1,6 @@
 # Project overview
 
-A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset in this experiment. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission only, no other features were used to prevent temporal leakage. I use multiple regressors to predict our target including the dummy regressor.
+A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset in this experiment. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission, no other features were used to prevent temporal data leakage. I use multiple regressors to predict our target including the dummy regressor.
 Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient.
 
 
@@ -18,7 +18,7 @@ Data is split into 70% training, 15% validation, and 15% for testing and data is
 
 # Clinical problem & objective
 
-Hospital LOS should be predicted because it assists in hospital planning, logistics, dynamics, resource allocation, and management. I built a model to predict LOS using a variety of features including categorical, numerical, binary, ordinal, and high-cardinality features.
+Hospital LOS should be both assessed retrospectively and predicted because it assists in hospital planning, logistics, dynamics, resource allocation, and management. I built a model to predict LOS using a variety of features including categorical, numerical, binary, ordinal, and high-cardinality features.
 
 
 
@@ -32,7 +32,7 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 - Total Features in the dataset: 33 including the target and the identifiers
 - Examined each of the 33 features based on which ones are appropriate from clinical sense perspective, value counts, nunique, missingness percentage, skewness, equality, correlation, and mode i.e. most frequent category for each feature. Only kept the most relevant features for predictions.
 
-- Features used in this project are 26 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, statistics, scores, severity of illness, and diagnoses.
+- Features used in this project experiment 1 are 26 in total and in experiment 2 are 13 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, statistics, scores, severity of illness, and diagnoses.
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
@@ -41,7 +41,8 @@ Hospital LOS should be predicted because it assists in hospital planning, logist
 | Binary | 1 | Emergency Department Indicator | 
 | Ordinal | 3 | Age group, APR Severity of Illness Description, APR Risk of Mortality | 
 | High-cardinality | 7 | Hospital County, CCSR Diagnosis Description, CCSR Procedure Description | 
-| Total | 26 |  | 
+| Total experiment 1 | 26 |  | 
+| Total experiment 2 | 13 |  | 
 
 
 - The complete list of selected features can be found in model.py.
@@ -253,7 +254,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - Hyperparamter tuning
 - Computational optimization
 - Permutation importance
-- Linear regression coefficients
+- Linear regression & ridge coefficients
 - Decision tree and Random forests feature importances for impurity reduction
 
 
