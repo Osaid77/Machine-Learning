@@ -121,6 +121,8 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 
+<br>
+<br>
 
 ### Target feature (LOS) analysis reveals the following 
 
@@ -154,6 +156,8 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 - All statistics were calculated using the training partition.
 
 
+<br>
+<br>
 
 ### Numerical features summary
 
@@ -171,6 +175,8 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 - Imputation is unnecessary for total costs and charges since they're missing 0% each. However, they're both extremely right skewed and would benefit from median imputation if they had missing values.
 - Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset
 
+<br>
+<br>
 
 ### Categorical features summary
 
@@ -190,6 +196,8 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 - Number of unique values for each is <= 50, that's why they are not high-cardinality features. Mode tells us the most frequent value for each feature.
 
+<br>
+<br>
 
 ### High-cardinality features summary
 
@@ -203,6 +211,9 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
     APR DRG Description               336  NEONATE BIRTH WEIGHT > 2499 GRAMS, NORMAL NEWB...                  0.000000
 
 - They all have + 50 unique values, that's why I categorized them as high-cardinality categorical features. Mode tells us the most frequent value for each feature.
+
+<br>
+<br>
 
 ### Binary feature summary
 
