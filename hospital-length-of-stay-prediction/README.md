@@ -452,9 +452,11 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 
+
+
 # Decision trees and random forests regressors feature importances
 
-#### decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. Correlation score is 0.898 which indicates very strong correlation. They both use these same features set the most:
+### Retrospective Experiment 1: decision tree models are correlated in their choices of feature importance for purity and homogeneity and decreasing their impurity. Correlation score is 0.898 which indicates very strong correlation. They both use these same features set the most:
 
 | Feature | dt_imp | rf_imp |
 | :--- | :---: | ---: |
@@ -468,6 +470,21 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 - Some of these features aren't assuring as they indicate overfitting and inability of the model to generalize well. Those features include: facility_id, operating certificate number.
 - However, we cannot judge generalization until we first see the performance of our selected model on the testing set and validate it on external data. It's worth mentioning that there are great features to lower impurity such as total_costs, total_charges, mental diseases, and elective visits who actually hold the majority share in impurity reduction.
+
+
+### Admission prediction Experiment 2: Correlation score between decision tree and random forest is: 0.927 which indicates very strong correlation. Features for impurity reduction:
+| Feature | dt_imp | rf_imp |
+| :--- | :---: | ---: |
+| high_cardinality__Permanent Facility Id | 0.297 | 0.174 |
+| numerical__Birth Weight | 0.283 | 0.268 | 
+| ordinal__Age Group | 0.107 | 0.085 | 
+| high_cardinality__Facility Name | 0.045 | 0.136 | 
+| high_cardinality__Hospital County | 0.043 | 0.039 | 
+| high_cardinality__Operating Certificate Number | 0.035 | 0.069 | 
+| high_cardinality__Hospital County | 0.043 | 0.039 | 
+
+- A lot of these features also indicate overfitting as they are also specific to each patient
+
 
 
 
