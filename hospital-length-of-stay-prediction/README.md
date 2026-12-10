@@ -289,15 +289,19 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 #### random forest also has the closest R² to 1. R² indicates how much the model improves above the mean of the validation set. the closer to 1, the better. Generally, 0.8 value for R² indicates substantial improvement over the mean baseline
 
+<br>
+<br>
 
 
 ### Random forest regressor displays the lowest MAE, RMSE, and highest R² for training and validation sets among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
 
 #### Non-linear models performed better than linear models in our results. Also, all models outperfom the dummy regressors. 
-### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization in Ridge. The higher the alpha value the more regularization will be implemented. 
+#### Ridge performed identically the same as linear regression indicating that controlling model's complexity & coefficients with L2 regularization doesn't help in providing better results even though we used 4 different alpha values in hyperparameter tuning to control regularization in Ridge. The higher the alpha value the more regularization will be implemented. 
 
 #### Tree and ensemble models however display very similar performance across metrics, they differ only in decimal values. Underprediction and overprediction are also close to identical across these models. Overprediction percentage however is more than underprediction percentage by approx. 55% overprediction and 45% underprediction.
 
+<br>
+<br>
 
 
 ### Other competitor models that are actually outperformed significantly by our selected models are: 
@@ -311,6 +315,8 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - We can see that DummyRegressor mean has slightly lower RMSE than the median DummyRegressor. However, mean DummyRegressor performs worse MEA and R². Furthermore, they both have negative R² indicating they have worse prediction than the mean of the validation set. Unlike R² of training set (R²_T), which they both approx. gave equal prediction to the training set mean demonstarted by 0 R² in the training set R². They both however don't demonstrate overfitting 
 - They were both significantly outperformed by linear regression which shows an identical performance to the Ridge as discussed earlier 
 
+<br>
+<br>
 
 
 ### Experiment 2: Admission-time prediction 
@@ -324,11 +330,13 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | hgb | 4.13 | 8.16 | 0.13 | 4.13 | 8.19 | 0.13 | 0.008 | -1.45 | 8.16 | 29.74 | 70.25 | 
 
 
-#### I would still choose random forest as my choice for experiment 2. However, we can see that for most models MAE and RMSE have increased significantly perhaps due to less features and information given as we decrease 13 features from experiment 1. R² also decreases significantly reflecting close to equal prediction to the validation set mean, unlike experiment 1 which performed better prediction than the mean. 
+#### I would still choose random forest as my choice for experiment 2. However, we can see that for most models MAE and RMSE have increased significantly due to less features and information given as we go from 26 features in experiment 1 to 13 features in experiment 2. R² also decreases significantly reflecting close to equal prediction to the validation set mean, unlike experiment 1 which performed better prediction than the mean. 
 #### Again non-linear models performed better than linear models and all outperformed dummy regressor. Ridge performed identically the same as linear regression indicating that there's no impact from regularization. 
 
 
 
+<br>
+<br>
 
 
 
