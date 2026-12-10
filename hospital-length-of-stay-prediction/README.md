@@ -494,7 +494,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Permutation importances
 
-### MAE is used to measure performance changes between original validation MAE and mean shuffled MAE. Same with RMSE, original validation RMSE minus mean shuffled RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error MAE and Minimising large prediction errors RMSE. These are the permutation importances for MAE and all have negligible std as shown:
+### Experiment 1: MAE is used to measure performance changes between original validation MAE and mean shuffled MAE. Same with RMSE, original validation RMSE minus mean shuffled RMSE. All models linear regression, ridge, decision trees, random forests, and gradient boosting regressors rely on similar set of features for Minimising average absolute error MAE and Minimising large prediction errors RMSE. These are the permutation importances for MAE and all have negligible std as shown:
 
 | Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
 | :--- | :---: | :---: | :---: | :---: | ---: |
@@ -547,6 +547,47 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 
+## Experiment 2 permutation importance:
+
+### MAE permutation importance
+
+| Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
+| :--- | :---: | :---: | :---: | :---: | ---: |
+| Permanent Facility Id | 0.32 | 0.32 | 0.59 | 0.37 | 0.14 |
+| Facility Name | 0.025 | 0.025 | 0.156 | 0.217 | 0.068 |
+| Type of Admission | 0.02 | 0.02 | 0.60 | 0.38 | 0.10 |
+| Birth Weight | 0.01 | 0.01 | 0.42 | 0.13 | 0.08 |
+| Age Group | 0.09 | 0.09 | 0.52 | 0.34 | 0.20 |
+| Emergency Department Indicator | -0.01 | -0.01 | 0.31 | 0.17 | 0.03 |
+| Operating Certificate Number | -0.01 | -0.01 | 0.26 | 0.18 | 0.02 |
+
+- These correlation score reveal an extreme correlation in MAE permutation importance for experiment 2:
+- Corr score between linr & ridge MAE: 0.999
+- Corr score between linr & dt MAE: 0.611
+- Corr score between dt & rf MAE: 0.920
+- Corr score between rf & hgb MAE: 0.839
+
+
+
+### RMSE permutation importance
+
+
+| Feature | linr_imp | ridge_imp | dt_imp | rf_imp | hgb_imp | 
+| :--- | :---: | :---: | :---: | :---: | ---: |
+| Permanent Facility Id | 0.48 | 0.48 | 0.68 | 0.23 | 0.15 |
+| Birth Weight | 0.15 | 0.15 | 0.61 | 0.30 | 0.28 |
+| Operating Certificate Number | -0.02 | -0.02 | 0.24 | 0.07 | 0.02 |
+| Type of Admission | 0.02 | 0.02 | 0.45 | 0.19 | 0.10 |
+| Hospital County | -0.02 | -0.02 | 0.16 | 0.036 | 0.036 |
+| Age Group | 0.06 | 0.06 | 0.35 | 0.19 | 0.12 |
+
+
+
+- These correlation score reveal an extreme correlation in RMSE permutation importance for experiment 2:
+- Corr score between linr & ridge RMSE: 0.999
+- Corr score between linr & dt RMSE: 0.783
+- Corr score between dt & rf RMSE: 0.952
+- Corr score between rf & hgb RMSE: 0.957
 
 
 
@@ -555,9 +596,10 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Test set evaluation
 
-### Our model of choice is: random forest regressor.
+### Our model of choice is: random forest regressor for both experiments as mentioned.
 
-| Metric | Validation | Test |
+### Experiment 1                                                     
+| Metric | Validation | Test |                                      
 | :--- | :---: | ---: |
 | MAE | 1.45 | 1.46 | 
 | RMSE | 3.21 | 3.26 | 
@@ -569,8 +611,22 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | overpred_% | 56.25 | 56.50 |
 
 
+ ### Experiment 2
 
-- Based on the results shown, we can see that testing and validation are pretty similar supporting consistency of results and good generalization with unseen patients within the same dataset.
+| Metric | Validation | Test |                                      
+| :--- | :---: | ---: |
+| MAE | 4.064 | 4.092 | 
+| RMSE | 8.112 | 8.251 | 
+| R² | 0.143 | 0.143 | 
+| mean_resid | 0.019 | 0.032 |
+| med_resid | -1.321 | -1.335 |
+| std_resid | 8.112 | 8.251 |
+| underpred_% | 30.589 | 30.455 |
+| overpred_% | 69.411 | 69.545 |
+
+
+
+- Based on the results shown, we can see that testing and validation are pretty similar for both experiments supporting consistency of results and good generalization with unseen patients within the same dataset.
 - External validation however is still required before considering clinical deployment.
 
 
