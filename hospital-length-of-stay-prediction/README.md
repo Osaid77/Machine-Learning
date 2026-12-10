@@ -324,14 +324,19 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| dummy_med | 3.49 | 9.20 | -0.1 | 3.94 | 9.25 | -0.10 | 2.81 | 0 | 8.76 | 45.88 | 38.82 | 
+| dummy_mean | 4.64 | 8.76 | -2.12 | 4.64 | 8.82 | 0 | 0.01 | -2.80 | 8.76 | 29.28 | 70.71 | 
 | ridge | 4.38 | 8.39 | 0.08 | 4.39 | 8.43 | 0.08 | 0.01 | -1.77 | 8.39 | 31.67 | 68.32 | 
 | dt | 4.10 | 8.16 | 0.13 | 4.07 | 8.13 | 0.14 | -0.004 | -1.27 | 8.16 | 31.24 | 68.75 | 
 | rf | 4.06 | 8.11 | 0.14 | 4.05 | 8.11 | 0.15 | 0.01 | -1.32 | 8.11 | 30.58 | 69.41 | 
 | hgb | 4.13 | 8.16 | 0.13 | 4.13 | 8.19 | 0.13 | 0.008 | -1.45 | 8.16 | 29.74 | 70.25 | 
 
 
-#### I would still choose random forest as my choice for experiment 2. However, we can see that for most models MAE and RMSE have increased significantly due to less features and information given as we go from 26 features in experiment 1 to 13 features in experiment 2. R² also decreases significantly reflecting close to equal prediction to the validation set mean, unlike experiment 1 which performed better prediction than the mean. 
-#### Again non-linear models performed better than linear models and all outperformed dummy regressor. Ridge performed identically the same as linear regression indicating that there's no impact from regularization. 
+#### I would still choose random forest as my choice for experiment 2. However, we can see that for most models MAE and RMSE have increased significantly due to less features and information given as we go from 26 features in experiment 1 to 13 features in experiment 2. R² also decreases significantly reflecting close to equal prediction to the validation set mean, unlike experiment 1 which performed better prediction than the mean.
+
+#### This reveals how retrospective (Experiment 1) access to information can create an overly optimistic impression of what a model could achieve in prospective (Experiment 2) clinical practice.
+
+#### Again non-linear models performed better than linear models. Ridge performed identically the same as linear regression indicating that there's no impact from regularization. In this experiment, we can see that dummy regressors median have lower MAE than all models. So, simply predicting median is better than training ML models. However, ML models have lower RMSE, and higher R² than the dummy regressors. 
 
 
 
@@ -341,7 +346,8 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 
 # Hyperparamter Tuning
-- refit="mae" Mean Absolute Error is selected for refitting. Both experiment 1 and experiment 2 use the same hyperparamters configurations.
+- refit="mae" Mean Absolute Error is selected for refitting, meaning hyperparameters were selected by minimising MAE. The final model above was selected based on lowest RMSE while considering other metrics.
+- Both experiment 1 and experiment 2 use the same hyperparamters configurations.
 - The parameters of our top models that provided best scores are:
 - hgb: 'model__max_leaf_nodes': 15, 'model__max_iter': 100, 'model__learning_rate': 0.1. indicating that the higher balance is the best balance in gradient boosting for our 4 iterations in RandomizedSearchCV.
 - rf achieved best results at: 'model__n_estimators': 50, 'model__max_depth': 15. All these represent the highest values. This indicates the increase of trees and the more depth in random forests with our default minimum samples per leaf of 10, the more accurate results will be produced.
@@ -396,7 +402,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - ALCOHOL/DRUG USE AND ALCOHOL/DRUG INDUCED ORGANIC MENTAL DISORDERS
 - PREGNANCY, CHILDBIRTH AND THE PUERPERIUM
 - NEWBORNS AND OTHER NEONATES WITH CONDTN ORIG IN PERINATAL PERIOD
-- It means they're associated with our target regression of LOS the most holding other features constant. As these features exist, so is LOS prediction. The higher the coefficient number is, the more association with LOS. The lower the number is, the lower association.
+- It means they're associated with our target regression of LOS the most holding other features constant. As these features exist, so is LOS prediction. The higher the coefficient number is, the more association with LOS. The lower the number is, the lower association. For example, An increase of one encoded unit of Mental diseases & disorders is associated with 3.615 additional predicted days.
 
 
   
@@ -410,7 +416,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - BURNS
 - Short-term Hospital
 - Area_Long Island
-- Meaning they're the least associated with our target regression of LOS holding other features constant. The more negative the number is, the less the association with LOS. The less negative the number is, the less is the association. 
+- Meaning they're negatively associated with our target regression of LOS holding other features constant. The more negative the number is, the less the LOS will be. For example, An increase of one encoded unit of Critical Access Hospital is associated with 2.054 fewer predicted days.
 
 
 #### Other positive features agreed on by both models are: 
@@ -464,7 +470,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
       Male         0.545            0.544
       Female      -0.272           -0.273
 
-- Males are associated with LOS. Meanwhile, females are not associated with it. 
+- Males are associated with LOS and they increase it. Meanwhile, females go in opposite direction and actually decrease it. 
 
 
 
@@ -562,7 +568,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | rf | APR DRG Description | 0.050 | 0.15 | 0.27 | 
 
 
-#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled MAE & RMSE than the original validation MAE & RMSE. Which means shuffling the feature hurts performance because shuffling harmed these metrics and made them lower. 
+#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided higher shuffled MAE & RMSE than the original validation MAE & RMSE. Which means shuffling the feature hurts performance because shuffling harmed these metrics and made them lower. 
 
 
 
