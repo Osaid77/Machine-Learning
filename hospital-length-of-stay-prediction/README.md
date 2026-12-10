@@ -3,7 +3,8 @@
 A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset in this experiment. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission, no other features were used to prevent temporal data leakage. I use multiple regressors to predict our target including the dummy regressor.
 Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient.
 
-
+<br>
+<br>
 
 | | Experiment 1 | Experiment 2 |
 | :--- | :---: | ---: |
