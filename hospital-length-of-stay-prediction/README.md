@@ -122,7 +122,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 
-# Target feature (LOS) analysis reveals the following 
+### Target feature (LOS) analysis reveals the following 
 
 
 | Statistic | Value |
@@ -138,7 +138,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | 95th_percentile | 19.000 | 
 | 99th_percentile | 42.000 | 
 
-### these information tell us:
+##### these information tell us:
 - Average hospital stay in the dataset is 5 days
 - Median tell us at least 50% of encounters last 3 days. We can notice how long stays affect the mean/average above by making it higher than the median.
 - Std tells us there's a high variation in LOS 
@@ -155,7 +155,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 
-# Numerical features summary
+### Numerical features summary
 
                       mean          median     skewness      missing_%
                       
@@ -172,7 +172,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 - Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset
 
 
-# Categorical features summary
+### Categorical features summary
 
                                          nunique                                              mode        missing_%
     Health Service Area                     8                                           New York City     0.240682
@@ -191,7 +191,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 - Number of unique values for each is <= 50, that's why they are not high-cardinality features. Mode tells us the most frequent value for each feature.
 
 
-# High-cardinality features summary
+### High-cardinality features summary
 
                                      nunique                                          mode                   missing_%
     Hospital County                    57                                           New York                  0.240682
@@ -204,7 +204,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 - They all have + 50 unique values, that's why I categorized them as high-cardinality categorical features. Mode tells us the most frequent value for each feature.
 
-# Binary feature summary
+### Binary feature summary
 
                                        nunique    count_0    count_1    percentage_0    percentage_1    missing_%
     Emergency Department Indicator        2       574169      963546       37.339          62.661          0.0
