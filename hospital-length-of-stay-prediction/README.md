@@ -1,7 +1,7 @@
 # Project overview
 
 A machine learning model to Predict hospital Length of Stay (LOS) using clinical information collected about the patient. It includes two experiments, first is retrospective experiment that includes all the clinical information about the patient by the time of their discharge, I use all features in the dataset in this experiment. Second is an admission experiment to predict LOS by the time of admission only using information available by the time of admission, no other features were used to prevent temporal data leakage. I use multiple regressors to predict our target including the dummy regressor.
-Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient.
+Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a hospital discharge encounter. Repeat patients cannot be ruled out.
 
 
 
@@ -14,6 +14,11 @@ Data is split into 70% training, 15% validation, and 15% for testing and data is
 | Relevance | Operational analytics | Predictions | 
 
 ### To ensure fair comparison, I preserved the same partitions split, metrics, models, parameter grids, and cross validation. 
+
+
+# Summary
+
+
 
 
 # Clinical problem & objective
@@ -89,7 +94,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | :--- | ---: |
 | Redundant features removed | Removed equivalent features that are only codes and and do not carry meaning and kept their descriptive features only as discussed earlier |
 | Target encoding for high-cardinality features | We have 7 high-cardinality features with +1000 categories in all of them when combined. TargetEncoder preprocessing is used in such a case to minimize computational cost instead of one-hot-encoding thousands of columns |
-| random forest and gradient boosting: max_features=0.5 | Using only half of the total features available randomly. So, total features: 26, here only 13 random features will be used at each split. This also enhances generalization by reducing correlation between trees |
+| random forest and gradient boosting: max_features=0.5 | Randomly using only half of the total transformed features available after encoding will be used at each split. This also enhances generalization by reducing correlation between trees |
 | gradient boosting early_stopping=True | reduces unnecessary training iterations. It terminates boosting when validation performance no longer improves, reducing unnecessary computational costs and helping mitigate overfitting. |
 | random forest: max_samples=0.25 | Each tree in the random forest takes random observations from training partition that equal 25% of the training partitions i.e. Training set = 1,537,715 instances. Take 0.25 x 1,537,715 = 384,428 instances will be taken randomly from the full partition and used for training each random forest. Default is taking the whole training partition which is computationally expensive for our case instead of the random 384,428 which is more reasonable | 
 | random forest: bootstrap=True | Ensured the default bootstrapping technique of randomly sampling observations for each tree in the random forest | 
@@ -141,11 +146,11 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 | 99th_percentile | 42.000 | 
 
 ##### these information tell us:
-- Average hospital stay in the dataset is 5 days
-- Median tell us at least 50% of encounters last 3 days. We can notice how long stays affect the mean/average above by making it higher than the median.
+- Mean LOS in the dataset is 5.804 days
+- Median tell us at least 50% of encounters last 3 days or less. We can notice how long stays affect the mean/average above by making it higher than the median.
 - Std tells us there's a high variation in LOS 
 - Minimum stay is 1 day
-- Maximum stay is 120 days
+- Maximum stay is capped at 120 days
 - Skewness tells us there is an extremely right skewed distribution
 - 25th percentile: at least 25% of stays last 2 days or less
 - 75th percentile: at least 75% of stays last 6 days or less
@@ -173,7 +178,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 - Imputation is unnecessary for total costs and charges since they're missing 0% each. However, they're both extremely right skewed and would benefit from median imputation if they had missing values.
-- Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset
+- Birth weight is moderately left skewed, that's why I implemented median imputation which is better for such a case. We can see that 90% of birth weights are missing in the dataset this reflects that neonates only represent 10% of the dataset. Missingness reflects non-applicability to non-neonatal encounters. Exact neonatal prevalence requires verification.
 
 <br>
 <br>
@@ -250,7 +255,7 @@ New York State Department of Health. (2025). Hospital inpatient discharges (SPAR
 
 
 # Reproducibility
-rnadom_state=42 was implemented across training, validation, and testing splitting. It's also implemented in all models training, hyperparameter tuning and stratification, and permutation importance.
+random_state=42 was implemented across training, validation, and testing splitting. It's also implemented in all models training, hyperparameter tuning and stratification, and permutation importance.
 
 
 
@@ -262,7 +267,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - Metrics including Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R squared
 - Dealing with a huge dataset of +2 million records
 - Cross validation
-- Hyperparamter tuning
+- Hyperparameter tuning
 - Computational optimization
 - Permutation importance
 - Linear regression & ridge coefficients
@@ -272,7 +277,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Results Interpretation
 
-- I prioritize RMSE due to its greater sensitivity to large errors of over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases.
+- I prioritize RMSE because it gives greater weight to large errors of over and underpredictions as this is a LOS prediction so we should prioritize not having large over or underpredictions cases.
 - The best models that combine lowest MAE, RMSE, and highest R² for experiment 1 are:
 
 | Model | MAE | RMSE | R² | MAE_T | RMSE_T | R²_T | mean_resid | med_resid | std_resid | underpred_% | overpred_% |
@@ -495,6 +500,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 - Some of these features aren't assuring as they indicate overfitting and inability of the model to generalize well. Those features include: facility_id, operating certificate number.
 - However, we cannot judge generalization until we first see the performance of our selected model on the testing set and validate it on external data. It's worth mentioning that there are great features to lower impurity such as total_costs, total_charges, mental diseases, and elective visits who actually hold the majority share in impurity reduction.
+- We can see that our model of choice the rf relies heavily on financial information for impurity reduction as total costs & charges make up 68.5% of the impurity reduction. This will not be seen next in experiment 2.
 
 
 ### Admission prediction Experiment 2: Correlation score between decision tree and random forest is: 0.927 which indicates very strong correlation. Features for impurity reduction:
@@ -508,7 +514,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | high_cardinality__Operating Certificate Number | 0.035 | 0.069 | 
 | high_cardinality__Hospital County | 0.043 | 0.039 | 
 
-- A lot of these features also indicate overfitting as they are also specific to each patient
+- A lot of these features also indicate overfitting as they are also specific to each patient and hospital. There are 4 hospital identification features. So, model relies on hospital-specific info. 
 
 
 
@@ -659,7 +665,9 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Clinical deployment
 Choosing the best model depends on clinical engineering judgement and requirements like:
-- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our MAE for our selected model is 1.45 days i.e. on average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.   
+- Accepted error boundary. We need to understand what makes the error boundary intolerable. Our experiment 1 MAE for our selected rf model is 1.45 days i.e. on average only 1.45 days away from actual LOS. RMSE is 3.21 days reflecting slight increase from MAE and slightly more big errors by approx. 1 day.
+- The retrospective experiment above demonstrated strong predictive performance when discharge information were available. However, this performance should not be interpreted as achievable at hospital admission. Our experiment 2 admission prediction MAE for rf is 4.06 i.e. on average only 4.06 days away from actual LOS. RMSE is 8.112 reflecting high increase from MAE and more big errors by approx. 4 day.
+- These findings reveal the limited predictive information contained in admission features in this dataset and motivate the inclusion of additional clinical predictors, such as vital signs, laboratory results and initial clinical assessments.
 - Consequences of overpredictions and underpredictions. So, we need to know total number of under or overpredicted days that can be accommodated especially in such a sensitive case like LOS. Also, we need to know which is worse, Overprediction or underprediction? In our case there are slightly higher overpredictions than underpredictions.
 - External validation using patients from other hospitals.
 - Clinical deployment also relies on data quality and representativeness, security & trustworthy ML, hospital requirements and more validation procedures.
@@ -678,7 +686,13 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
  # Future improvements
- - Additional clinical predictors
+ - Additional clinical predictors for the admission prediction experiment 2
+ - Absence of detailed physiological and laboratory predictors.
+ - Limited admission-time predictive performance.
+ - Failure to outperform the median DummyRegressor in admission-time MAE of all our models.
+ - Discharge-related information are unsuitable for prospective admission time prediction.
+ - Top-coding of hospital stays at 120 days.
+ - Possible dependence on hospital-specific characteristics especially for dt, rf and permutation importance. 
  - More computational power might allow better results
  - More feature engineering and external validation
 
