@@ -18,6 +18,15 @@ Data is split into 70% training, 15% validation, and 15% for testing and data is
 
 # Summary
 
+| | Experiment 1 | Experiment 2 |
+| :--- | :---: | ---: |
+| Name | Retrospective LOS | Admission-time LOS |
+| Dataset | +2.19M | +2.19M |
+| Predictors | 26 | 13 | 
+| Chosen model | Random forest | Random forest | 
+| Test MAE | 1.463 | 4.092 | 
+| Test RMSE | 3.260 | 8.251 | 
+| Test R² | 0.866 | 0.143 | 
 
 
 
