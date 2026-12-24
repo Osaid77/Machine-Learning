@@ -193,7 +193,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # logistic regression coef interpretation
 
-## Top and bottom features sorted by logr:
+## Top and bottom features sorted by MEL:
 
 | Feature | logr_coeff | logr_b_coeff |
 | :--- | :---: | ---: |
@@ -223,17 +223,17 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 | high_cardinality__apache_3j_diagnosis_1207.01 | -0.508 | -0.733 |
 | high_cardinality__apache_3j_diagnosis_209.01 | -0.414 | -0.805 |
 
-- high_cardinality__apache_3j_diagnosis_401.01: intracranial haemorrhage or haematoma
-- high_cardinality__apache_3j_diagnosis_202.01: Respiratory arrest
-- high_cardinality__apache_3j_diagnosis_102.01: Cardiac arrest
-- high_cardinality__apache_3j_diagnosis_306.01: Bleeding, lower GI
-- high_cardinality__apache_3j_diagnosis_410.01: Coma/change in level of consciousness
-- high_cardinality__apache_3j_diagnosis_1206.03: Coronary Artery Bypass Graft (CABG) with single valve repair or replacement
-- high_cardinality__apache_3j_diagnosis_407.01: Seizures (primary - no structural brain disease)
-- high_cardinality__apache_3j_diagnosis_nan: Missing/unrecorded diagnosis
-- high_cardinality__apache_3j_diagnosis_1204.02: Aneurysm, thoracic
-- high_cardinality__apache_3j_diagnosis_1207.01: Coronary artery bypass graft (CABG) with valve repair or replacement
-- high_cardinality__apache_3j_diagnosis_209.01: Asthma
+
+- We can see that logistic regression relies on different features for each diagnosis. I will show top 3 features relied on for each dianosis:
+- ACK
+- BCC
+- MEL
+- NEV
+- SCC
+- SEK
+
+
+
 
 ### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr and the correlation score is 0.922 which is very strong correlation.
 
