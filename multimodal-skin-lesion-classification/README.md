@@ -1,41 +1,58 @@
 # Project overview
 
-A machine learning model to Predict in-hospital mortality using clinical information collected within first 24 hours of hospitalization. I use multiple classifiers to predict our target including the dummy classifier.
-Data is split into 70% training, 15% validation, and 15% for testing and data is already unique i.e. each record represents a different patient because of unique patient_id
-Class imbalance is spotted as the positive class labels represents only 8.63% of the dataset.
+A machine learning multi-class model to Predict skin lesion using clinical information collected about the patient. It includes two experiments, first is a unimodal experiment that includes all the clinical information about the patient, I use all features in the dataset in this experiment. Second is a multimodal experiment to predict skin lesion using all data + images available. I use multiple classifiers to predict our target including the dummy classifier. Data is split into 70% training, 15% validation, and 15% for testing. data is already unique i.e. each record represents a hospital discharge encounter. Repeat patients cannot be ruled out.
+A patient could have multiple rows/records, that's why I used patient-level stratified splitting to ensure that a patient doesn't get mixed between partitions e.g. a patient with all his/her record must be in training partition not in validation or testing. 
+
+| Comparison | Experiment 1 | Experiment 2 |
+| :--- | :---: | ---: |
+| Experiment type | Unimodal | Multimodal |
+| Clinical metadata | Included | Included | 
+| Images | Excluded | Included | 
+| Features | 21 metadata features | 21 metadata features + images | 
+| Target | Diagnosis | Diagnosis | 
+| Classification | Multiclass (6 classes) | Multiclass (6 classes) | 
+| Patient-level splitting | 70/15/15 | Identical partitions | 
+| CV | 5-fold StratifiedGroupKFold | 5-fold StratifiedGroupKFold | 
+| Primary evaluation metric | Macro F1 | Macro F1 | 
+| Objective | Establish metadata-only baseline | Evaluate the additional predictive value of images | 
+
+
 
 
 # Clinical problem & objective
 
-In-hospital mortality is widely common after being hospitalized for certain amount of time. I built a model to predict whether a patient will experience in-hospital mortality using a variety of features including categorical, numerical, binary, ordinal, and high-cardinality features.
+Skin lesions are widely common. I built a model to predict what skin lesion the patient has using a variety of features including categorical, numerical, binary, and ordinal features.
 
 
 
 # Dataset description
 
-- Dataset: WiDS Datathon 2020: ICU Mortality Prediction. 
-- Instances: 91713
-- No duplicates exist
-- Total Features in the dataset: 186 including the target and the identifiers
-- Examined each of the 186 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions.
-- Features used in this project are 109 in total including categorical, numerical, binary, high-cardinality, and ordinal features. They span demographic, lab, vitals, probabilities, and diagnoses.
+- Dataset: PAD-UFES-20: a skin lesion dataset composed of patient data and clinical images collected from smartphones
+- Instances: 2,298
+- A patient could have multiple rows/records
+- Total Features in the dataset: 26 including the target and the identifiers
+- Examined each of the 26 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions.
+- Features used in this project are 21 in total including categorical, numerical, binary, and ordinal features. They span demographic, medical history, lesion characteristics, image of the lesion, and Fitzpatrick score.
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
-| Categorical | 5 | gender, admission source, body system |
-| Numerical | 86 | age, creatinine, lactate, blood pressure, glucose, sodium | 
-| Binary | 14 | Ventilation, intubation, comorbidities | 
-| Ordinal | 3 | GCS eye, verbal and motor scores | 
-| High-cardinality | 1 | APACHE III diagnosis | 
-| Total | 109 |  | 
+| Categorical | 4 | gender, region |
+| Numerical | 3 | age, diameter | 
+| Binary | 13 | smoking, drinking, skin_cancer_history, has_piped_water, itch, bleed, hurt | 
+| Ordinal | 1 | fitspatrick | 
+| Total | 21 |  | 
 
-- The complete list of selected features can be found in mortality_model.py.
-- Limitation: There is a very minor redundancy within the selected features e.g. "h1_diasbp_noninvasive_max" & "h1_diasbp_max" but generally there's low correlation between them i.e. in the ranges of 0.30 - 0.60
-- Target: Mortality within hospitalization
-- Target percentage: 8.63%
-- Features like "apache_4a_icu_death_prob" and "apache_4a_hospital_death_prob" included -1 probability for approx. 2000 records for each. I replaced -1 with NaN and then filled these NaN values with training-fitted median imputation i.e. used the median probability for NaN as there was some skewness spotted and mean was inappropriate to be used
+- The complete list of selected features can be found in model.py.
+
+- The skin lesions are: Basal Cell Carcinoma (BCC), Squamous Cell Carcinoma (SCC), Actinic Keratosis (ACK), Seborrheic Keratosis (SEK), Bowen’s disease (BOD), Melanoma (MEL), and Nevus (NEV). As the Bowen’s disease is considered SCC in situ, it's clustered them together, which results in six skin lesions in the dataset, three skin cancers (BCC, MEL, and SCC) and three skin disease (ACK, NEV, and SEK)
+
+- Target: Diagnosis
+- I removed the feature "biopsed" which indicates that the lesion has been biopsied because it introduces temporal data leakage.  
+
+
 - Citation:
-Lee, Meredith, et al. "WiDS (Women in Data Science) Datathon 2020: ICU Mortality Prediction" (version 1.0.0). PhysioNet (2020). RRID:SCR_007345. https://doi.org/10.13026/vc0e-th79
+Pacheco, Andre G. C.; Lima, Gustavo R.; Salomão, Amanda S.; Krohling, Breno; Biral, Igor P.; de Angelo, Gabriel G. ; Alves Jr, Fábio  C. R. ; Esgario, José G. M.; Simora, Alana C. ; Castro, Pedro B. C. ; Rodrigues, Felipe B.; Frasson, Patricia H. L. ; Krohling, Renato A.; Knidel, Helder ; Santos, Maria C. S. ; Espírito Santo, Rachel B.; Macedo, Telma L. S. G.; Canuto, Tania R. P. ; de Barros, Luíz F. S. (2020), “PAD-UFES-20: a skin lesion dataset composed of patient data and clinical images collected from smartphones”, Mendeley Data, V1, doi: 10.17632/zr7vgbcyr2.1 
+
 
 # Data preparation & leakage prevention
 
