@@ -126,31 +126,25 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 | hgb_b | 0.611 | 0.663 | 0.627 | 0.910 | 0.669 | 0.212 |
 
 
-### The choice here is difficult because there are many good models with tempting high recall values but generally the original hgb at threshold 0.10 with its calibrated version is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
-### It displays the highest F1, ROC-AUC, Average prec, and specificity, and lowest Brier score among all competitor models shown. It's the model of choice as it balances all metrics perfectly. Its calibrated version just below it competes strongly with it as it provides slightly higher ROC-AUC and AP and slightly lower Brier score.
-
-### Other competitor models include the highest recall models, outperforming the recall of hgb are: 
-- hgb_b at thre 0.20 showing recall 0.93. Its calibrated version is so tempting to choose showing the highest precision in the list at 0.42
-- rf_b at thre 0.30 showing recall 0.89
-- logr_b at thre 0.30 showing recall 0.89
-- dt_b at thre 0.30 showing recall 0.86
-### Unfortunately, all of them show a weak precision at range of 0.18-0.20 which hgb outperforms. Also, hgb outperforms them in F1, specificity, ROC-AUC, Average precision, and Brier score. 
-
-### Other competitor models but are outperformed by hgb in most metrics are: 
-- logr thre 0.10 
-- rf thre 0.10
-- hgb_b thre 0.50
-
-### All models however display good discrimination at ROC-AUC 0.88-0.89 for most models. 
-
-### Dummy classifier was outperformed by all our models. Even though it displayed accuracy of 0.914 which is one of the highest accuracies among all models, it showed 0 recall and precision with 0.50 ROC-AUC which is also the lowest. That's why accuracy alone is misleading when interpreted alone. 
+### The choice here is difficult because there are many good models with tempting high metrics combinations especially for precision but generally the balanced hgb is the most promising, at 0.611 precision, 0.663 recall, 0.627 F1, 0.910 ROC-AUC, 0.669 Average precision, and 0.212 Brier score. 
+### It displays the highest F1 score, among all competitor models shown. It's the model of choice as it balances all metrics perfectly.
 
 
-## Threshold Interpretation
-- Thresholds 0.10, and 0.30 show the best performance among all thresholds across all models especially our selected shortlisted models.
-- 0.10 threshold in particular shows the highest recall among other thresholds within same model e.g. hgb threshold 0.10 has higher recall than hgb thresholds 0.20, 0.30, and 0.50.
-- However, as the threshold increases, the precision increases, specificity increases, but recall decreases. This applies to all models. 
-- Generally, all balanced models achieved best results with thresholds 0.30 and 0.50. Meanwhile, original models achieved best results at thresholds 0.10 and 0.20. 
+### Dummy classifier was outperformed by all our models. 
+
+## Confusion matrix for hgb_b:
+
+| ACK | BCC | MEL | NEV | SCC | SEK |
+| :--- | :---: | :---: | :---: | :---: | ---: |
+| ACK | 81 | 11 | 1 | 3 | 9 | 5 | 
+| BCC | 7 | 95 | 6 | 2 | 17 | 0 | 
+| MEL | 2 | 0 | 5 | 0 | 1 | 0 | 
+| NEV | 0 | 1 | 0 | 29 | 0 | 6 | 
+| SCC | 4 | 11 | 3 | 0 | 11 | 0 |
+| SEK | 5 | 1 | 1 | 4 | 0 | 24 | 
+
+
+
 
 
 
