@@ -118,12 +118,12 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - The best models that combine highest recall, precision, specificity, f1, ROC-AUC, AP, and Brier are:
 
 
-| Model | Thresh | Prc | Rec | F1 | Spec | ROC-AUC | AvgPrc | Brier |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
-| logr | 0.30 | 0.20 | 0.89 | 0.33 | 0.67 | 0.88 | 0.50 | 0.12 |
-| rf_b | 0.30 | 0.218 | 0.89 | 0.35 | 0.699 | 0.886 | 0.51 | 0.10 |
-| hgb | 0.10 | 0.32 | 0.777 | 0.457 | 0.847 | 0.894 | 0.56 | 0.054 |
-| hgb_b | 0.20 | 0.185 | 0.93 | 0.309 | 0.61 | 0.89 | 0.55 | 0.11 |
+| Model | Prc | Rec | F1 | ROC-AUC | AvgPrc | Brier |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| logr | 0.30 | 0.20 | 0.89 | 0.33 | 0.67 | 0.88 |
+| rf_b | 0.30 | 0.218 | 0.89 | 0.35 | 0.699 | 0.886 |
+| hgb | 0.10 | 0.32 | 0.777 | 0.457 | 0.847 | 0.894 |
+| hgb_b | 0.20 | 0.185 | 0.93 | 0.309 | 0.61 | 0.89 |
 
 
 ### The choice here is difficult because there are many good models with tempting high recall values but generally the original hgb at threshold 0.10 with its calibrated version is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
