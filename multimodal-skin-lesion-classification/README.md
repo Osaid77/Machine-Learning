@@ -193,120 +193,36 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 # logistic regression coef interpretation
 
-## Top and bottom features sorted by MEL:
 
-| Feature | logr_coeff | logr_b_coeff |
-| :--- | :---: | ---: |
-| high_cardinality__apache_3j_diagnosis_401.01 | 0.725 | 0.756 |
-| high_cardinality__apache_3j_diagnosis_202.01 | 0.679 | 0.798 | 
-| high_cardinality__apache_3j_diagnosis_102.01 | 0.664 | 0.858 | 
-| binary__ventilated_apache | 0.594 | 0.583 | 
-| binary__solid_tumor_with_metastasis | 0.549 | 0.595 | 
-| high_cardinality__apache_3j_diagnosis_306.01 | -0.511 | -0.688 | 
-| binary__elective_surgery | -0.529 | -0.546 | 
-| high_cardinality__apache_3j_diagnosis_410.01 | -0.564 | -0.595 |
-| high_cardinality__apache_3j_diagnosis_1206.03 | -0.599 | -0.719 |
-| high_cardinality__apache_3j_diagnosis_407.01 | -0.728 | -0.689 |
+### We can see that logistic regression relies on different features for each diagnosis. I will show top features relied on for each dianosis:
+- ACK: tertiary__itch, categorical__background_father_UNK, categorical__region_HAND, categorical__region_FOREARM
+- BCC: categorical__region_NOSE, tertiary__bleed, tertiary__elevation, categorical__region_FACE
+- MEL: tertiary__changed, tertiary__grew, categorical__background_father_SPAIN
+- NEV: tertiary__missingindicator_hurt, categorical__region_SCALP, categorical__region_BACK
+- SCC: tertiary__itch, categorical__background_father_BRAZIL, binary__smoke
+- SEK: binary__has_sewage_system, tertiary__elevation, numerical__age
 
-## Top and bottom features sorted by logr_b:
-
-| Feature | logr_coeff | logr_b_coeff |
-| :--- | :---: | ---: |
-| high_cardinality__apache_3j_diagnosis_102.01 | 0.664 | 0.858 |
-| high_cardinality__apache_3j_diagnosis_202.01 | 0.679 | 0.798 | 
-| high_cardinality__apache_3j_diagnosis_401.01 | 0.725 | 0.756 | 
-| high_cardinality__apache_3j_diagnosis_nan | 0.326 | 0.641 | 
-| high_cardinality__apache_3j_diagnosis_1204.02 | 0.370 | 0.614 | 
-| high_cardinality__apache_3j_diagnosis_306.01 | -0.511 | -0.688 | 
-| high_cardinality__apache_3j_diagnosis_407.01 | -0.728 | -0.689 | 
-| high_cardinality__apache_3j_diagnosis_1206.03 | -0.599 | -0.719 |
-| high_cardinality__apache_3j_diagnosis_1207.01 | -0.508 | -0.733 |
-| high_cardinality__apache_3j_diagnosis_209.01 | -0.414 | -0.805 |
+#### We can see hand and forearm and itchy are more associated with ACK. Face, nose, and bleeding elevated lesions are more likely with BCC. Associated changes and growth are demonstrated with MEL. Scalp & back regions that hurt are NEV. Itchy skin lesion with smoking history is a SCC, and finally elevated lesion with sewage system is a SEK.
 
 
-- We can see that logistic regression relies on different features for each diagnosis. I will show top 3 features relied on for each dianosis:
-- ACK
-- BCC
-- MEL
-- NEV
-- SCC
-- SEK
+
+### Some of the most prominent negative features for logr:
+- ACK: tertiary__itch, categorical__background_father_UNK, categorical__region_HAND, categorical__region_FOREARM
+- BCC: categorical__region_NOSE, tertiary__bleed, tertiary__elevation, categorical__region_FACE
+- MEL: tertiary__changed, tertiary__grew, categorical__background_father_SPAIN
+- NEV: tertiary__missingindicator_hurt, categorical__region_SCALP, categorical__region_BACK
+- SCC: tertiary__itch, categorical__background_father_BRAZIL, binary__smoke
+- SEK: binary__has_sewage_system, tertiary__elevation, numerical__age
+
+#### Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
 
 
 
 
-### Among all 109 features including labs, vitals, probabilities, demographics and others, the high-cardinality feature "apache_3j_diagnosis" share the highest percentage in logistic regression ranking. Generally, there is a high correlation between the original and the balanced logr and the correlation score is 0.922 which is very strong correlation.
-
-### logr top positive diagnoses in order are:
-
-- intracranial haemorrhage
-- respiratory arrest
-- cardiac arrest
-- ventilated apache/receiving ventilation
-- tumor with metastasis
-- It means they're associated with our target class of in-hospital mortality the most holding other features constant. As these features exist, so is the chance of mortality. The higher the number is, the more association with mortality. The lower the number is, the lower association.
-
-  
-### logr top negative diagnoses in order are:
-
-- seizure without structural brain disease
-- Coronary Artery Bypass Graft (CABG) with single valve repair or replacement
-- Coma/change in level of consciousness
-- elective/non-urgent surgery
-- bleeding/lower GI
-- Meaning they're the least associated with our target class of in-hospital mortality holding other features contant. The more negative the number is, the less the association with mortality. The less negative the number is, the less is the association. 
-
-#### logr_b top positive diagnoses are cardiac arrest, respiratory arrest, intracranial hemorrhage, Missing/unrecorded diagnosis, and Aneurysm, thoracic.
-#### logr_b top negative diagnoses are Asthma, Coronary artery bypass graft (CABG) with valve repair or replacement, CABG with single valve repair or replacement, Seizures without structural brain disease, Bleeding lower GI.
-
-  
-## Although both models share an extreme correlation in positive and negative features. However, they disagree on some features such as:
-
-| Feature | logr_coeff | logr_b_coeff |
-| :--- | :---: | ---: |
-| numerical__missingindicator_apache_4a_hospital_death_prob | 0.078 | -0.044 |
-| numerical__hematocrit_apache | 0.063 | -0.010 | 
-| numerical__missingindicator_d1_spo2_min | 0.017 | -0.003 | 
-| numerical__h1_glucose_max | 0.015 | -0.027 | 
-| numerical__bilirubin_apache | 0.015 | -0.009 | 
-| numerical__d1_potassium_min | 0.011 | -0.009 | 
-| numerical__missingindicator_d1_wbc_min | 0.008 | -0.060 | 
-| numerical__missingindicator_d1_resprate_max | 0.007 | -0.001 | 
-| numerical__missingindicator_d1_resprate_min | 0.007 | -0.001 | 
-| categorical__gender_F | -0.321 | 0.041 | 
-| categorical__gender_M | -0.289 | 0.093 | 
-| high_cardinality__apache_3j_diagnosis_211.09 | -0.232 | 0.037 | 
-| categorical__apache_3j_bodysystem_Sepsis | -0.115 | 0.003 | 
-| categorical__hospital_admit_source_Emergency Department | -0.107 | 0.013 | 
-| numerical__missingindicator_apache_4a_icu_death_prob | -0.094 | 0.012 | 
-| numerical__apache_4a_icu_death_prob | -0.077 | 0.014 | 
-| high_cardinality__apache_3j_diagnosis_204.01 | -0.061 | 0.092 | 
-
-- high_cardinality__apache_3j_diagnosis_204.01: ARDS — Acute Respiratory Distress Syndrome / non-cardiogenic pulmonary edema
-- high_cardinality__apache_3j_diagnosis_211.09: Respiratory disorder, other
-
-### Some of the most prominent positive features for logr and negative for logr_b are:
-- hematocrit_apache
-- bilirubin_apache
-- d1_spo2_min: lowest oxygen saturation measured in first 24 hours
-- h1_glucose_max: highest glucose measured in first hour
-- d1_potassium_min: lowest potassium measured in first 24 hours
-- Those features are more likely associated with mortality for original logr but NOT associated with mortality in balanced logr. However, small sign changes close to zero may not be practically meaningful.
 
 
-### Some of the most prominent negative features for logr and positive for logr_b are:
-- ARDS — Acute Respiratory Distress Syndrome / non-cardiogenic pulmonary edema
-- hospital_admit_source_Emergency Department
-- apache_3j_bodysystem_Sepsis: diagnosed as sepsis case
-- Respiratory disorder, other.
-- Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
 
-
-### Gender difference is as follows:
-- Original logr: negative for both male and female, meaning neither genders is associated with increased mortality i.e. gender doesn't play a role in mortality prediction. However, male gender is more likely associated with mortality because it demonstrates less negative coefficient. 
-- Balanced logr: positive for both male and female, meaning both genders are associated with increased mortality i.e. gender plays a role in mortality prediction. However, male gender is more like associated with mortality because it demonstrates higher positive value.
-- However, this is inconclusive and we still need to investigate permutation importance and tree importances. 
-
+# hna
 
 ### Intracranial haemorrhage, respiratory arrest, cardiac arrest are the top 3 highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of mortality does.
 
@@ -412,18 +328,13 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
-| Acc | 0.841 | 0.846 |
 | Prc | 0.324 | 0.334 | 
 | Rec | 0.778 | 0.788 | 
 | F1 | 0.458 | 0.469 | 
-| Spc | 0.847 | 0.852 | 
 | Roc | 0.894 | 0.904 | 
 | AP | 0.561 | 0.602 | 
 | Brier | 0.054 | 0.051 |
-| TP | 923 | 935 |
-| FP | 1923 | 1862 |
-| TN | 10647 | 10708 |
-| FN | 264 | 252 |
+
 
 - Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
 - External validation however is still required before considering clinical deployment.
@@ -432,19 +343,17 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 
 
 # Project limitations
-- Imbalanced dataset with the positive class representing only 8.63% of the entire dataset.
-- A historical dataset: WiDS Datathon 2020: ICU Mortality Prediction. 
+- A historical dataset: PAD-UFES-20: a skin lesion dataset composed of patient data and clinical images collected from smartphones
 - Lack of external validation
-- Strong reliance on APACHE mortality probabilities
 - Some missingness in lab measurements
 - Some feature redundancy
 - Possible hospital-specific measurement practices
-- Limited threshold exploration
+
+
 
 
  # Future improvements
  - Additional clinical predictors
- - More thresholds to be selected like [0.07, 0.15, 0.25]
  - More feature engineering and external validation
 
 
@@ -456,8 +365,6 @@ We can see how the balanced dt model relies on apache_4a_hospital_death_prob the
 | rf | Random Forest | 
 | hgb | Histogram Gradient Boosting |
 | _b | balanced |
-| _c | calibrated |
-| _b_c | balanced & calibrated |
 | imp | tree importances |
 | imp_m | mean permutation importance |
 | imp_std | standard deviation permutation importance |
