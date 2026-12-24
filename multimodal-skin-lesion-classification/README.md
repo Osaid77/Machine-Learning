@@ -1,7 +1,6 @@
 # Project overview
 
-A machine learning multi-class model to Predict skin lesion using clinical information collected about the patient. It includes two experiments, first is a unimodal experiment that includes all the clinical information about the patient, I use all features in the dataset in this experiment. Second is a multimodal experiment to predict skin lesion using all data + images available. I use multiple classifiers to predict our target including the dummy classifier. Data is split into 70% training, 15% validation, and 15% for testing. data is already unique i.e. each record represents a hospital discharge encounter. Repeat patients cannot be ruled out.
-A patient could have multiple rows/records, that's why I used patient-level stratified splitting to ensure that a patient doesn't get mixed between partitions e.g. a patient with all his/her record must be in training partition not in validation or testing. 
+A machine learning multi-class model to Predict skin lesion using clinical information collected about the patient. It includes two experiments, first is a unimodal experiment that includes all the clinical information about the patient, I use all features in the dataset in this experiment. Second is a multimodal experiment to predict skin lesion using all data + images available. I use multiple classifiers to predict our target including the dummy classifier. Data is split into 70% training, 15% validation, and 15% for testing. A patient could have multiple rows/records, that's why I used patient-level stratified splitting to ensure that a patient doesn't get mixed between partitions e.g. a patient with all his/her records must be in training partition not in validation or testing and another patient must only be in validation set, not in training or testing sets.
 
 | Comparison | Experiment 1 | Experiment 2 |
 | :--- | :---: | ---: |
@@ -21,7 +20,7 @@ A patient could have multiple rows/records, that's why I used patient-level stra
 
 # Clinical problem & objective
 
-Skin lesions are widely common. I built a model to predict what skin lesion the patient has using a variety of features including categorical, numerical, binary, and ordinal features.
+Skin lesions are widely common and dermatology clinics are among the most sought after clinics. I built a model to predict what skin lesion the patient has using a variety of features including categorical, numerical, binary, and ordinal features. And for experiment 2, add images to these features. 
 
 
 
@@ -56,8 +55,8 @@ Pacheco, Andre G. C.; Lima, Gustavo R.; Salomão, Amanda S.; Krohling, Breno; Bi
 
 # Data preparation & leakage prevention
 
-- No duplicates exist in the data 
-- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set. So, the positive class becomes 8.63% among all sets.
+- A patient could have multiple rows/records, that's why I used patient-level stratified splitting to ensure that a patient doesn't get mixed between partitions e.g. a patient with all his/her records must be in training partition not in validation or testing and another patient must only be in validation set, not in training or testing sets. 
+- Splitting before preprocessing as I do stratification which preserves approximately the same class proportions among training, validation and testing set.
 - fitting transformation on training data only
 - Separated the preprocessing of each of the feature categories: numerical, categorical, binary, high-cardinality, and ordinal features. Each in its own preprocessing pipeline as shown:
 
@@ -67,7 +66,6 @@ Pacheco, Andre G. C.; Lima, Gustavo R.; Salomão, Amanda S.; Krohling, Breno; Bi
 | Numerical | Median imputation, missing indicators & scaling | 
 | Binary | Most-frequent imputation & missing indicators | 
 | Ordinal | Most-frequent imputation & missing indicators with original ordering preserved | 
-| High-cardinality | One-hot encoding with rare-category grouping | 
 
 
 
@@ -86,9 +84,9 @@ Pacheco, Andre G. C.; Lima, Gustavo R.; Salomão, Amanda S.; Krohling, Breno; Bi
 | Step | Instruction |
 | :--- | ---: |
 | 1 | Download the dataset | 
-| 2 | Place training_v2.csv inside the project folder | 
+| 2 | Place metadata.csv inside the project folder | 
 | 3 | Install dependencies using pip install numpy pandas scikit-learn joblib | 
-| 4 | Execute the script using Python mortality_model.py
+| 4 | Execute the script using Python model.py
 
 
 
@@ -104,8 +102,7 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 - Pipelines and Columntransformers
 - Metrics including precision, recall, f1 score, ROC-AUC, and Average precision
 - Confusion Matrix
-- Dealing with an imbalanced dataset
-- Calibration
+- Multi-class classification with 6 classes
 - Cross validation
 - Hyperparamter tuning
 - Permutation importance
