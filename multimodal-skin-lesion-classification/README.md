@@ -134,16 +134,33 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 ## Confusion matrix for hgb_b:
 
-| ACK | BCC | MEL | NEV | SCC | SEK |
-| :--- | :---: | :---: | :---: | :---: | ---: |
-| ACK | 81 | 11 | 1 | 3 | 9 | 5 | 
-| BCC | 7 | 95 | 6 | 2 | 17 | 0 | 
-| MEL | 2 | 0 | 5 | 0 | 1 | 0 | 
-| NEV | 0 | 1 | 0 | 29 | 0 | 6 | 
-| SCC | 4 | 11 | 3 | 0 | 11 | 0 |
-| SEK | 5 | 1 | 1 | 4 | 0 | 24 | 
+Rows represent actual diagnoses and columns represent predicted diagnoses.
+Bold values indicate correctly classified observations.
+
+| Actual / Predicted | ACK | BCC | MEL | NEV | SCC | SEK |
+|--------------------|----:|----:|----:|----:|----:|----:|
+| **ACK** | **81** | 11 | 1 | 3 | 9 | 5 |
+| **BCC** | 7 | **95** | 6 | 2 | 17 | 0 |
+| **MEL** | 2 | 0 | **5** | 0 | 1 | 0 |
+| **NEV** | 0 | 1 | 0 | **29** | 0 | 6 |
+| **SCC** | 4 | 11 | 3 | 0 | **11** | 0 |
+| **SEK** | 5 | 1 | 1 | 4 | 0 | **24** |
 
 
+## Classification report for hgb_b:
+
+
+| Diagnosis | Precision | Recall | F1-score | Support |
+|-----------|----------:|-------:|---------:|--------:|
+| ACK | 0.818 | 0.736 | 0.775 | 110 |
+| BCC | 0.798 | 0.748 | 0.772 | 127 |
+| MEL | 0.312 | 0.625 | 0.417 | 8 |
+| NEV | 0.763 | 0.806 | 0.784 | 36 |
+| SCC | 0.289 | 0.379 | 0.328 | 29 |
+| SEK | 0.686 | 0.686 | 0.686 | 35 |
+| **Accuracy** | — | — | **0.710** | **345** |
+| **Macro Average** | **0.611** | **0.663** | **0.627** | **345** |
+| **Weighted Average** | **0.736** | **0.710** | **0.720** | **345** |
 
 
 
