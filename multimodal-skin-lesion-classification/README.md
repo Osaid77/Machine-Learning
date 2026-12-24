@@ -115,15 +115,15 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 # Results Interpretation
 
 - I prioritzed precision because I need a stronger accuracy among positive cases
-- The best models that combine highest recall, precision, specificity, f1, ROC-AUC, AP, and Brier are:
+- The best models that combine highest recall, precision, f1, ROC-AUC, AP, and Brier are:
 
 
 | Model | Prc | Rec | F1 | ROC-AUC | AvgPrc | Brier |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: |
-| logr | 0.30 | 0.20 | 0.89 | 0.33 | 0.67 | 0.88 |
-| rf_b | 0.30 | 0.218 | 0.89 | 0.35 | 0.699 | 0.886 |
-| hgb | 0.10 | 0.32 | 0.777 | 0.457 | 0.847 | 0.894 |
-| hgb_b | 0.20 | 0.185 | 0.93 | 0.309 | 0.61 | 0.89 |
+| logr | 0.576 | 0.542 | 0.554 | 0.909 | 0.652 | 0.198 |
+| rf_b | 0.585 | 0.627 | 0.567 | 0.892 | 0.635 | 0.280 |
+| hgb | 0.625 | 0.546 | 0.567 | 0.920 | 0.670 | 0.198 |
+| hgb_b | 0.611 | 0.663 | 0.627 | 0.910 | 0.669 | 0.212 |
 
 
 ### The choice here is difficult because there are many good models with tempting high recall values but generally the original hgb at threshold 0.10 with its calibrated version is the most promising, at 0.77 recall, 0.32 precision, 0.45 F1, 0.84 specificity, 0.89 ROC-AUC, 0.56 Average precision, and 0.054 Brier score. 
