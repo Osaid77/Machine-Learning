@@ -260,31 +260,17 @@ Age, itching and lesion elevation all appeared across the 5 most important featu
 
 # Permutation importances
 
-### ROC-AUC is used to measure performance changes between original validation ROC-AUC and mean shuffled ROC-AUC. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for ranking positive from negative classes including:
-- logr + logr_b: age - apache_4a_hospital_death_prob - h1_mbp_noninvasive_min - d1_bun_max - d1_hemaglobin_min - apache_3j_diagnosis - d1_mbp_min 
-- dt + dt_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - d1_spo2_min - d1_lactate_max 
-- rf + rf_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache 
-- hgb + hgb_b: apache_4a_hospital_death_prob - apache_4a_icu_death_prob - age - ventilated_apache - d1_spo2_min
-- hgb is our model of choice and it uses apache_4a_hospital_death_prob the most for permutation importance. It's more important than any other individual feature. 
+### F1 Macro is used to measure performance changes between original validation F1 and mean shuffled F1. All models logistic regression, decision trees, random forests, and gradient boosting originals and balanced rely on similar set of features for balancing precision & recall including:
 
+- **Logistic Regression (r = 0.811):** `age`, `itch`, `region`, `elevation`.
+- **Decision Tree (r = 0.830):** `background_mother`, `age`, `itch`, `bleed`.
+- **Random Forest (r = 0.869):** `age`, `itch`, `region`, `bleed`.
+- **Gradient Boosting (r = 0.803):** `age`, `elevation`, `background_mother`, `region`.
 
-#### However, there is an agreement between trees feature importance and permutation importance. So, original & balanced dt tree importances and permutation importances are both positive. 
+#### Age consistently ranked among the five most important features across all eight models. Random forests demonstrated the highest correlation between original and balanced feature importances.
 
-| Model | Feature | Tree importance | Permutation importance |
-| :--- | :---: | :---: | ---: |
-| dt | apache_4a_hospital_death_prob | 0.143 | 0.11 |
-| dt | apache_4a_icu_death_prob | 0.445 | 0.038 |
-| dt | d1_spo2_min | 0.031 | 0.006 |
-| dt | d1_lactate_max | 0.066 | 0.006 |
-| dt | age | 0.005 | 0.000 |
-| dt | ventilated_apache | 0.001 | 0.000 |
-| rf | apache_4a_hospital_death_prob | 0.092 | 0.013 |
-| rf | apache_4a_icu_death_prob | 0.083 | 0.010 |
-| rf | age | 0.010 | 0.003 |
-| rf | ventilated_apache | 0.017 | 0.003 |
+#### For the selected balanced gradient boosting model, age produced the largest mean decrease in macro F1 (0.125), followed by elevation (0.103), maternal background (0.093), itching (0.087), and anatomical region (0.075).
 
-
-#### This means these features contribute a lot in purity of the decision trees and random forests and actually provided lower shuffled ROC-AUC than the original validation ROC-AUC. Which means shuffling the feature hurts performance because shuffling harmed ROC-AUC and made it lower. 
 
 
 
