@@ -280,15 +280,19 @@ Age, itching and lesion elevation all appeared across the 5 most important featu
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
-| Prc | 0.324 | 0.334 | 
-| Rec | 0.778 | 0.788 | 
-| F1 | 0.458 | 0.469 | 
-| Roc | 0.894 | 0.904 | 
-| AP | 0.561 | 0.602 | 
-| Brier | 0.054 | 0.051 |
+| Prc | 0.611 | 0.734 | 
+| Rec | 0.663 | 0.761 | 
+| F1 | 0.627 | 0.745 | 
+| Roc | 0.910 | 0.937 | 
+| AP | 0.669 | 0.791 | 
+| Brier | 0.212 | 0.176 |
 
 
-- Based on the results shown, we can see that testing and validation are pretty similar and there's a slight improvement on the testing set supporting consistency and slight improvement of results and good generalization with unseen patients within the same dataset. Discrimination also remains strong, actually, average precision has increased in testing set and Brier decreased indicating better probability prediction quality.
+
+
+
+- Based on the results shown, we can see that testing has improved substantially from validation and this reflects excellent generalization on unseen data within the same dataset. 
+- Discrimination is also stronger, actually, average precision and ROC-AUC have increased in testing set and Brier decreased indicating better probability prediction quality.
 - External validation however is still required before considering clinical deployment.
 
 
@@ -297,8 +301,7 @@ Age, itching and lesion elevation all appeared across the 5 most important featu
 # Project limitations
 - A historical dataset: PAD-UFES-20: a skin lesion dataset composed of patient data and clinical images collected from smartphones
 - Lack of external validation
-- Some missingness in lab measurements
-- Some feature redundancy
+- Some missingness in the data
 - Possible hospital-specific measurement practices
 
 
