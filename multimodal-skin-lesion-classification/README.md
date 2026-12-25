@@ -206,54 +206,27 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 
 
-### Some of the most prominent negative features for logr:
-- ACK: tertiary__itch, categorical__background_father_UNK, categorical__region_HAND, categorical__region_FOREARM
-- BCC: categorical__region_NOSE, tertiary__bleed, tertiary__elevation, categorical__region_FACE
-- MEL: tertiary__changed, tertiary__grew, categorical__background_father_SPAIN
-- NEV: tertiary__missingindicator_hurt, categorical__region_SCALP, categorical__region_BACK
-- SCC: tertiary__itch, categorical__background_father_BRAZIL, binary__smoke
-- SEK: binary__has_sewage_system, tertiary__elevation, numerical__age
+### Top 3 most prominent negative features for logr:
+- ACK: missingindicator_changed, region_BACK, grew
+- BCC: region_FOOT, background_mother_nan, region_THIGH
+- MEL: elevation, bleed, itch
+- NEV: age, itch, region_NOSE
+- SCC: missingindicator_bleed, missingindicator_hurt, region_SCALP
+- SEK: region_HAND, changed, background_father_ITALY
 
-#### Those features are more likely associated with mortality for balanced logr but NOT associated with mortality in original logr. However, small sign changes close to zero may not be practically meaningful.
-
-
+#### These are the features that are least associated with their respective diagnoses. 
 
 
+#### Correlation score between logr and log_b: 
+    ACK    0.974586
+    BCC    0.969642
+    MEL    0.954077
+    NEV    0.965630
+    SCC    0.964316
+    SEK    0.978011
 
+#### This indicates extremely strong correlation between both the original and the balanced version 
 
-
-# hna
-
-### Intracranial haemorrhage, respiratory arrest, cardiac arrest are the top 3 highest positive features for both logr and logr_b indicating that these conditions are associated with our target class the most, as they exist, so is the chance of mortality does.
-
-### Other features agreed on the most by the balanced and original models that also contribute to our positive target class are: 
-- ventilated_apache: whether the patient received ventilation or not
-- solid_tumor_with_metastasis: binary
-- Subdural/Epidural haematoma
-- Acute hepatic failure
-- Subarachnoid haemorrhage / intracranial aneurysm
-- Head (CNS) only trauma
-- arf_apache: Acute renal failure in first 24 hours of hospital admission
-- immunosuppression: binary feature
-- Head trauma +/- multi trauma
-- Acid-Base / electrolyte disturbance
-
-#### Notice that all those features are mostly derived from the high cardinality "apache_3j_diagnosis" feature. The presence of any of these reflects the most association with mortality.
-
-
-### On the other hand, the most negative features agreed on by both original and balanced logr are:
-- Seizures (primary-no structural brain disease)
-- Coma/change in level of consciousness
-- elective_surgery: Binary whether the patient was admitted for elective surgery
-- Bleeding, lower GI: like hemorrhoids, anal fistula/fissure
-- CABG alone, coronary artery bypass grafting
-- icu_admit_source_Operating Room / Recovery
-- Bleeding, upper GI: like Peptic ulcer disease
-- Asthma
-- Carbon monoxide, arsenic, or cyanide poisoning
-- Diabetic ketoacidosis (DKA)
-
-#### These features are the least associated with in-hospital mortality and they all belong to the high cardinality "apache_3j_diagnosis" feature. 
 
 
 
