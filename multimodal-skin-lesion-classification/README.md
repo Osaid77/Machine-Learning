@@ -114,14 +114,14 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Results Interpretation
 
-- I prioritzed precision because I need a stronger accuracy among positive cases
+- I prioritzed macro F1 because I need a stronger accuracy among positive cases and stronger recall
 - The best models that combine highest recall, precision, f1, ROC-AUC, AP, and Brier are:
 
 
 | Model | Prc | Rec | F1 | ROC-AUC | AvgPrc | Brier |
 | :--- | :---: | :---: | :---: | :---: | :---: | ---: |
 | logr | 0.576 | 0.542 | 0.554 | 0.909 | 0.652 | 0.198 |
-| rf_b | 0.585 | 0.627 | 0.567 | 0.892 | 0.635 | 0.280 |
+| rf_b | 0.585 | 0.672 | 0.567 | 0.892 | 0.635 | 0.280 |
 | hgb | 0.625 | 0.546 | 0.567 | 0.920 | 0.670 | 0.198 |
 | hgb_b | 0.611 | 0.663 | 0.627 | 0.910 | 0.669 | 0.212 |
 
@@ -276,7 +276,7 @@ Age, itching and lesion elevation all appeared across the 5 most important featu
 
 # Test set evaluation
 
-### Our model of choice is: gradient boosting at threshold 0.10.
+### Our model of choice is: balanced gradient boosting.
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
