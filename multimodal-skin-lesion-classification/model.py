@@ -20,10 +20,21 @@ from sklearn.inspection import permutation_importance
 
 import sklearn
 
+# For experiment 2:
+# from PIL import Image
+# import matplotlib.pyplot as plt
+
+# from pathlib import Path
+# from image_features import get_image_features
 
 
 
 
+# For experiment 2
+# image_folder = Path("multimodal")
+
+# output = Path("experiment_2_results")
+# output.mkdir(exist_ok=True)
 
 patients = pd.read_csv("multimodal/metadata.csv")
 
@@ -75,6 +86,27 @@ patients[tertiary_features] = patients[tertiary_features].replace({
 # print(patients["smoke"].value_counts())    # making sure binary features became binary
 # print(patients["itch"].value_counts())    # making sure tertiary features became binary
 
+
+
+
+# Image feature extraction for experiment 2:
+
+# image_features = get_image_features(
+#     patients["img_id"], image_folder, output
+# )
+
+# image_numerical_features = (
+#     image_features.drop(columns="img_id").columns.tolist()
+# )
+
+# patients = patients.merge(
+#     image_features,
+#     on="img_id",
+#     how="left",
+#     validate="one_to_one"
+# )
+
+# numerical_features = numerical_features + image_numerical_features
 
 
 
