@@ -338,9 +338,32 @@ Clinical metadata remains dominant in both decision tree and random forest model
 
 
 
+
+
+### For experiment 2, Original and balanced models demonstrate varying degrees of agreement in their permutation importances, with the following shared important features:
+
+- **Logistic Regression (r = 0.386):** `age`, `region`, `itch`.
+- **Decision Tree (r = 0.912):** `background_mother`, `elevation`, `age`, `itch`, `bleed`.
+- **Random Forest (r = 0.711):** `age`, `elevation`, `itch`, `region`.
+- **Gradient Boosting (r = 0.643):** `age`, `background_mother`, `glcm_energy`, `diameter_1`, `itch`.
+
+#### Age consistently ranked among the five most important features across all eight models. Decision trees demonstrated the highest correlation between original and balanced feature importances, while logistic regression demonstrated the lowest.
+
+#### For the selected balanced gradient boosting model, age produced the largest mean decrease in macro F1 (0.115), followed by maternal background (0.112), itching (0.086), red channel standard deviation (0.074), and lesion elevation (0.073).
+
+#### Image-derived features contributed to the predictive performance of balanced gradient boosting, particularly red channel standard deviation (0.074), GLCM energy (0.063), value standard deviation (0.054), hue standard deviation (0.043), and saturation standard deviation (0.043).
+
+
+
+
+
+
+
 # Test set evaluation
 
-### Our model of choice is: balanced gradient boosting.
+### Our model of choice for both experiments: balanced gradient boosting.
+
+#### Experiment 1:
 
 | Metric | Validation | Test |
 | :--- | :---: | ---: |
@@ -352,11 +375,22 @@ Clinical metadata remains dominant in both decision tree and random forest model
 | Brier | 0.212 | 0.176 |
 
 
+#### Experiment 2:
+
+| Metric | Validation | Test |
+| :--- | :---: | ---: |
+| Prc | 0.707 | 0.732 | 
+| Rec | 0.610 | 0.719 | 
+| F1 | 0.634 | 0.722 | 
+| Roc | 0.910 | 0.939 | 
+| AP | 0.669 | 0.773 | 
+| Brier | 0.209 | 0.173 |
 
 
 
 - Based on the results shown, we can see that testing has improved substantially from validation and this reflects excellent generalization on unseen data within the same dataset. 
 - Discrimination is also stronger, actually, average precision and ROC-AUC have increased in testing set and Brier decreased indicating better probability prediction quality.
+- Both experiments are extremely close to each other. We can see that experiment 2 which includes images + metadata has given slightly lower F1 which is our main performance metric. 
 - External validation however is still required before considering clinical deployment.
 
 
