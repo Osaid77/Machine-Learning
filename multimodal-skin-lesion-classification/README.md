@@ -31,7 +31,8 @@ Skin lesions are widely common and dermatology clinics are among the most sought
 - A patient could have multiple rows/records
 - Total Features in the dataset: 26 including the target and the identifiers
 - Examined each of the 26 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions.
-- Features used in this project are 21 in total for both experiments, including categorical, numerical, binary, and ordinal features. They span demographic, medical history, lesion characteristics, image of the lesion, and Fitzpatrick score.
+- Features used in this project are 21 in total for both experiment 1, including categorical, numerical, binary, and ordinal features. They span demographic, medical history, lesion characteristics, image of the lesion, and Fitzpatrick score.
+- For experiment 2, I used the 21 features + 27 image-derived features
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
@@ -85,7 +86,7 @@ Pacheco, Andre G. C.; Lima, Gustavo R.; Salomão, Amanda S.; Krohling, Breno; Bi
 | :--- | ---: |
 | 1 | Download the dataset | 
 | 2 | Place metadata.csv inside the project folder | 
-| 3 | Install dependencies using pip install numpy pandas scikit-learn joblib | 
+| 3 | Install dependencies using pip install numpy pandas scikit-learn Pillow Scikit-image joblib | 
 | 4 | Execute the script using Python model.py
 
 
@@ -390,7 +391,7 @@ Clinical metadata remains dominant in both decision tree and random forest model
 
 - Based on the results shown, we can see that testing has improved substantially from validation and this reflects excellent generalization on unseen data within the same dataset. 
 - Discrimination is also stronger, actually, average precision and ROC-AUC have increased in testing set and Brier decreased indicating better probability prediction quality.
-- Both experiments are extremely close to each other. We can see that experiment 2 which includes images + metadata has given slightly lower F1 which is our main performance metric. 
+- Both experiments are extremely close to each other. We can see that experiment 2 which includes images + metadata has given slightly lower F1 which is our main performance metric. This reflects that adding image features doesn't add performance benefit for our model. 
 - External validation however is still required before considering clinical deployment.
 
 
