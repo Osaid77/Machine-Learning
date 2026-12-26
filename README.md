@@ -23,6 +23,3 @@ A machine learning model to Predict hospital Length of Stay (LOS) using clinical
 A machine learning multi-class model to Predict skin lesion using clinical information collected about the patient. It includes two experiments, first is a unimodal experiment that includes all the clinical information about the patient, I use all features in the dataset in this experiment. Second is a multimodal experiment to predict skin lesion using all data + images available. I use multiple classifiers to predict our target including the dummy classifier. Data is split into 70% training, 15% validation, and 15% for testing. A patient could have multiple rows/records, that's why I used patient-level stratified splitting to ensure that a patient doesn't get mixed between partitions e.g. a patient with all his/her records must be in training partition not in validation or testing and another patient must only be in validation set, not in training or testing sets. [View project](./multimodal-skin-lesion-classification)
 
 
-
-
-
