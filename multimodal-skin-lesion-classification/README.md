@@ -31,7 +31,7 @@ Skin lesions are widely common and dermatology clinics are among the most sought
 - A patient could have multiple rows/records
 - Total Features in the dataset: 26 including the target and the identifiers
 - Examined each of the 26 features based on which ones are appropriate from clinical sense perspective, value counts, missingness percentage, skewness, equality, and correlation. Only kept the most relevant ones for predictions.
-- Features used in this project are 21 in total including categorical, numerical, binary, and ordinal features. They span demographic, medical history, lesion characteristics, image of the lesion, and Fitzpatrick score.
+- Features used in this project are 21 in total for both experiments, including categorical, numerical, binary, and ordinal features. They span demographic, medical history, lesion characteristics, image of the lesion, and Fitzpatrick score.
 
 | Feature group | Count | Examples |
 | :--- | :---: | ---: |
@@ -114,7 +114,9 @@ rnadom_state=42 was implemented across training, validation, and testing splitti
 
 # Results Interpretation
 
-- I prioritzed macro F1 because I need a stronger accuracy among positive cases and stronger recall
+## Experiment 1:
+
+- I prioritzed macro F1 for both experiments because I need a stronger accuracy among positive cases and stronger recall
 - The best models that combine highest recall, precision, f1, ROC-AUC, AP, and Brier are:
 
 
@@ -164,8 +166,23 @@ Bold values indicate correctly classified observations.
 
 
 
+## Experiment 2:
 
-## Class balancing Interpretation
+- Best models are:
+
+| Model | Prc | Rec | F1 | ROC-AUC | AvgPrc | Brier |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: |
+| logr_b | 0.559 | 0.564 | 0.551 | 0.914 | 0.641 | 0.223 |
+| rf_b | 0.590 | 0.663 | 0.582 | 0.897 | 0.627 | 0.265 |
+| hgb | 0.636 | 0.485 | 0.499 | 0.909 | 0.644 | 0.235 |
+| hgb_b | 0.707 | 0.610 | 0.634 | 0.910 | 0.669 | 0.209 |
+
+- The choice for experiment 2 will also be hgb_b as it displays the best performance combination of metrics. 
+
+
+
+
+# Class balancing Interpretation
 - Class balance gives more attention & weight contribution to minority positive class and they generally have higher recall & precision, balanced models tend to perform pretty similar to original models in our project.
 
 
@@ -187,14 +204,14 @@ Choosing the best model depends on clinical engineering judgement and requiremen
   
 - Most dt models all achieved best results at: 'model__max_depth': 10, 'model__min_samples_leaf': 20. This is the lowest depth and highest samples per leaf in all decision tree models for both metrics indicating that as we go with with high depth, overfitting could happen. Also, preferring mixing low depth with highest samples per leaf to learn more about the data.
   
-- All logr models  achieved best results at: 'model__C': 1.0. This is the largest C value implemented and it indicates the lowest regularization implemented showing that all logistic regression models produce best results when regularized the least.
+- All logr models  achieved best results at: 'model__C': 1.0. This is the largest C value implemented and it indicates the lowest regularization implemented showing that all logistic regression models produce best results when regularized the least. But foe experiment 2, C value of 0.1 is the one the achieved best results indicating that highest regularization achieves best results experiment 2.
 
 
 
 # logistic regression coef interpretation
 
 
-### We can see that logistic regression relies on different features for each diagnosis. I will show top features relied on for each dianosis:
+### We can see that logistic regression relies on different features for each diagnosis for experiment 1. I will show top features relied on for each dianosis:
 - ACK: tertiary__itch, categorical__background_father_UNK, categorical__region_HAND, categorical__region_FOREARM
 - BCC: categorical__region_NOSE, tertiary__bleed, tertiary__elevation, categorical__region_FACE
 - MEL: tertiary__changed, tertiary__grew, categorical__background_father_SPAIN
@@ -217,7 +234,7 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 #### These are the features that are least associated with their respective diagnoses. 
 
 
-#### Correlation score between logr and log_b: 
+#### Correlation score between logr and log_b for experiment 1: 
     ACK    0.974586
     BCC    0.969642
     MEL    0.954077
@@ -227,6 +244,26 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 
 #### This indicates extremely strong correlation between both the original and the balanced version 
 
+
+
+### For experiment 2, We can see that logistic regression relies on different features for each diagnosis. I will show top features relied on for each dianosis:
+
+- ACK: tertiary__itch, categorical__region_FOREARM, categorical__region_HAND, categorical__background_father_UNK
+- BCC: categorical__region_NOSE, tertiary__bleed, tertiary__elevation, numerical__green_std
+- MEL: tertiary__changed, numerical__red_std, tertiary__grew, numerical__glcm_energy
+- NEV: categorical__region_BACK, tertiary__missingindicator_hurt, numerical__green_mean, numerical__lbp_7
+- SCC: tertiary__itch, categorical__background_father_BRAZIL, binary__smoke, categorical__region_THIGH
+- SEK: numerical__age, tertiary__elevation, binary__has_sewage_system, categorical__region_FACE
+
+#### Correlation scores for logr and logr_b are:
+    ACK    0.952016
+    BCC    0.946371
+    MEL    0.982149
+    NEV    0.969706
+    SCC    0.963449
+    SEK    0.973591
+
+#### This also indicates the extreme correlation between them
 
 
 
@@ -250,7 +287,34 @@ Choosing the best model depends on clinical engineering judgement and requiremen
 - `numerical__missingindicator_diameter_1`
 - `tertiary__itch`
 
-Age, itching and lesion elevation all appeared across the 5 most important features across all four models. Interestingly, class balancing substantially increased the importance of reported lesion changes in both decision trees (0.023 to 0.149) and random forests (0.007 to 0.085).
+#### Age, itching and lesion elevation all appeared across the 5 most important features across all four models. Interestingly, class balancing substantially increased the importance of reported lesion changes in both decision trees (0.023 to 0.149) and random forests (0.007 to 0.085).
+
+
+
+### For experiment 2, Original and balanced decision tree models demonstrate strong agreement in their impurity feature importances, with a correlation score of 0.883. Both models prioritize the following features:
+
+- `categorical__background_mother_nan`
+- `numerical__age`
+- `tertiary__itch`
+- `tertiary__elevation`
+- `tertiary__bleed`
+
+#### Original and balanced random forest models demonstrate a similar agreement, with an approximate correlation score of 0.856. Both models assign high importance to the following features:
+
+- `numerical__age`
+- `tertiary__elevation`
+- `tertiary__itch`
+- `categorical__background_mother_nan`
+- `tertiary__bleed`
+
+#### Unlike Experiment 1, random forest models also incorporate image-derived colour and texture features into their decision-making, particularly:
+
+- `numerical__hue_std`
+- `numerical__lbp_8`
+- `numerical__glcm_energy`
+- `numerical__red_std`
+
+Clinical metadata remains dominant in both decision tree and random forest models, while image-derived features provide additional predictive information.
 
 
 
